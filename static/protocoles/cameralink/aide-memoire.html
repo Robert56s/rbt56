@@ -6,7 +6,7 @@
 <title>Aide-mémoire | Camera Link</title>
 <meta name="description" content="Les tables du standard sur une page : les 28 bits, le brochage des deux côtés, les chiffres à connaître et les sources.">
 <link rel="icon" href="/favicon.svg">
-<link rel="stylesheet" href="../assets/style.css?v=10">
+<link rel="stylesheet" href="../assets/style.css?v=11">
 <script>try{var t=JSON.parse(localStorage.getItem('proto:theme'));if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body data-file="aide-memoire.html" data-root="../">
@@ -38,6 +38,7 @@
 <h3>Ordre des bits sur les paires</h3>
 <p class="small muted">Case 1 = premier bit envoyé dans une période de l'horloge pixel. Entre parenthèses : l'entrée de la puce (TxIN) ou la sortie du récepteur (RxOUT).</p>
 <div class="table-wrap"><table id="t-slots"></table></div>
+<p class="small">Xclk fait une période par mot : front montant au début de la case 6, puis 4 cases hautes (6 et 7, puis 1 et 2 du mot suivant) et 3 cases basses (3, 4 et 5).</p>
 
 <h3>Rôle des 28 entrées</h3>
 <div class="table-wrap"><table id="t-ports"></table></div>
@@ -81,11 +82,11 @@
   <a class="btn" href="index.html">Plan du cours</a>
 </div>
 </main>
-<script src="../assets/app.js?v=10"></script>
-<script src="course.js?v=10"></script>
-<script src="../assets/demos-base.js?v=10"></script>
-<script src="demos-cl.js?v=10"></script>
-<script src="sheet.js?v=10"></script>
+<script src="../assets/app.js?v=11"></script>
+<script src="course.js?v=11"></script>
+<script src="../assets/demos-base.js?v=11"></script>
+<script src="demos-cl.js?v=11"></script>
+<script src="sheet.js?v=11"></script>
 <footer class="site-footer">
 <p>Site d'apprentissage. Pour un vrai câblage, la référence reste la spécification Camera Link et la fiche technique de la caméra. Voir aussi la page <a href="aide-memoire.html">Aide-mémoire</a>.</p>
 </footer>

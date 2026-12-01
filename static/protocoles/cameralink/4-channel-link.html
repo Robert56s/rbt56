@@ -6,7 +6,7 @@
 <title>Channel Link : 28 bits sur 5 paires | Camera Link</title>
 <meta name="description" content="Comprendre comment 28 signaux tiennent sur 4 paires de données et 1 paire d'horloge.">
 <link rel="icon" href="/favicon.svg">
-<link rel="stylesheet" href="../assets/style.css?v=10">
+<link rel="stylesheet" href="../assets/style.css?v=11">
 <script>try{var t=JSON.parse(localStorage.getItem('proto:theme'));if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body data-file="4-channel-link.html" data-root="../">
@@ -23,17 +23,30 @@
 <p>Il coupe la période d'horloge en 7 cases. Dans chaque case, chacune des 4 paires de données envoie un bit : 4 paires x 7 cases = 28 bits. L'horloge voyage sur une cinquième paire.</p>
 <div class="demo" data-demo="serializer"></div>
 <p>L'ordre des bits a l'air désordonné, mais il est fixé par la puce. Le récepteur fait le chemin inverse et rend chaque bit à sa place. Il n'y a pas besoin de le retenir.</p>
+<p>Dans cette vue d'un seul mot, Xclk a l'air de faire deux impulsions. L'étape suivante montre que c'est une seule période.</p>
 <div class="check" data-num="5" data-tol="0" data-unit="paires">
 <p class="q-text">Combien de paires LVDS faut-il pour les 28 bits et leur horloge ?</p>
 <p class="why">4 paires de données (X0, X1, X2, X3) et 1 paire d'horloge (Xclk).</p>
 </div>
 </section>
 
+<section class="step" data-id="periode">
+<h2>Une seule période d'horloge par mot</h2>
+<p>Les 28 bits envoyés à chaque coup de l'horloge pixel forment un mot. Dans la démo précédente, Xclk semblait faire deux impulsions par mot. Ce n'est pas le cas.</p>
+<p>Xclk fait une seule période par mot : elle monte, reste haute 4 cases, puis reste basse 3 cases. Mais cette période est décalée par rapport aux mots : un mot commence 2 cases après le front montant, au milieu du niveau haut.</p>
+<div class="demo" data-demo="clock-period"></div>
+<p class="small muted">Pourquoi 4 et 3 : un mot fait 7 cases, un nombre impair, et l'horloge ne peut changer qu'à une frontière de case. Elle ne peut donc pas être haute exactement la moitié du temps. Le récepteur ne se sert que du front montant, alors ça ne le gêne pas.</p>
+<div class="check" data-num="4" data-tol="0" data-unit="cases" data-hint="Regarder la vue découpée par périodes.">
+<p class="q-text">Pendant combien de cases de suite Xclk reste-t-elle haute ?</p>
+<p class="why">4 cases : les cases 6 et 7 d'un mot, puis les cases 1 et 2 du mot suivant.</p>
+</div>
+</section>
+
 <section class="step" data-id="mot">
 <h2>L'horloge marque le début de chaque mot</h2>
-<p>Les 28 bits d'un coup d'horloge forment un mot. Le récepteur reçoit un flot continu de bits : il doit savoir où un mot finit et où le suivant commence.</p>
-<p>C'est le rôle de la paire d'horloge. Sur les 7 cases d'un mot, elle vaut : haut, haut, bas, bas, bas, haut, haut. Elle remonte donc 2 cases avant la fin du mot.</p>
-<p>Le récepteur se cale sur ce front montant. Il fabrique une horloge 7 fois plus rapide pour lire chaque case, et il sait où couper.</p>
+<p>Le récepteur reçoit un flot continu de bits : il doit savoir où un mot finit et où le suivant commence.</p>
+<p>Il se cale sur le front montant de Xclk, compte 2 cases, et coupe là. Il fabrique aussi une horloge 7 fois plus rapide pour lire chaque case.</p>
+<p>Ce décalage de 2 cases est fixé par les puces Channel Link. Les deux côtés le connaissent d'avance.</p>
 <div class="demo" data-demo="clock-word"></div>
 <div class="check" data-custom>
 <p class="q-text">Dans le signal ci-dessus, cliquer sur la première case d'un mot.</p>
@@ -53,17 +66,17 @@
 </section>
 <div class="chapter-end box key" hidden>
   <span class="label">Chapitre terminé : à retenir</span>
-  <ul><li>Un mot = 28 bits = 4 paires x 7 cases, à chaque coup de l'horloge pixel.</li><li>5 paires LVDS : X0, X1, X2, X3 et Xclk.</li><li>L'horloge a une forme précise (haut, haut, bas, bas, bas, haut, haut) qui dit où commence le mot.</li><li>Une paire va 7 fois plus vite que l'horloge pixel : 595 Mbit/s à 85 MHz.</li></ul>
+  <ul><li>Un mot = 28 bits = 4 paires x 7 cases, à chaque coup de l'horloge pixel.</li><li>5 paires LVDS : X0, X1, X2, X3 et Xclk.</li><li>L'horloge Xclk fait une période par mot : 4 cases hautes, puis 3 basses. Le mot commence 2 cases après son front montant.</li><li>Une paire va 7 fois plus vite que l'horloge pixel : 595 Mbit/s à 85 MHz.</li></ul>
 </div>
 <div class="page-nav">
   <a class="btn" href="3-lvds.html">Chapitre précédent</a>
   <a class="btn primary" href="5-signaux.html">Chapitre suivant</a>
 </div>
 </main>
-<script src="../assets/app.js?v=10"></script>
-<script src="course.js?v=10"></script>
-<script src="../assets/demos-base.js?v=10"></script>
-<script src="demos-cl.js?v=10"></script>
+<script src="../assets/app.js?v=11"></script>
+<script src="course.js?v=11"></script>
+<script src="../assets/demos-base.js?v=11"></script>
+<script src="demos-cl.js?v=11"></script>
 <footer class="site-footer">
 <p>Site d'apprentissage. Pour un vrai câblage, la référence reste la spécification Camera Link et la fiche technique de la caméra. Voir aussi la page <a href="aide-memoire.html">Aide-mémoire</a>.</p>
 </footer>

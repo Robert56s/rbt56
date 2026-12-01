@@ -14,7 +14,7 @@
       { file: '1-image.html', short: '1', title: 'Une image, ce sont des bits', steps: 3 },
       { file: '2-vitesse.html', short: '2', title: 'Envoyer des bits vite', steps: 3 },
       { file: '3-lvds.html', short: '3', title: 'LVDS : la paire différentielle', steps: 4 },
-      { file: '4-channel-link.html', short: '4', title: 'Channel Link : 28 bits sur 5 paires', steps: 3 },
+      { file: '4-channel-link.html', short: '4', title: 'Channel Link : 28 bits sur 5 paires', steps: 4 },
       { file: '5-signaux.html', short: '5', title: 'Les 28 bits de Camera Link', steps: 4 },
       { file: '6-commande.html', short: '6', title: 'Parler à la caméra', steps: 3 },
       { file: '7-cable.html', short: '7', title: 'Câble et connecteur', steps: 4 },

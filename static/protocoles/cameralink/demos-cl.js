@@ -98,6 +98,33 @@
     fresh();
   };
 
+  /* ---------- 4. une periode d'horloge par mot ---------- */
+  P.demos['clock-period'] = function (el) {
+    title(el, 'La même horloge, découpée de deux façons');
+    var holder = h('div', { class: 'scroll' }), out = h('p', { class: 'out' }), N = 21, slotW = 28, labelW = 52;
+    function draw(byPeriod) {
+      var clk = [], i;
+      for (i = 0; i < N; i++) clk.push(cl.clk[i % 7]);
+      var svg = P.waveSvg({ lanes: [{ label: 'Xclk', cls: 'sclk', bits: clk }], slotW: slotW, laneH: 48, labelW: labelW, top: 36 });
+      var first = svg.firstChild;
+      /* bande de fond des cases a (comprise) a b (exclue) */
+      function band(a, b, k, text) {
+        svg.insertBefore(s('rect', { x: labelW + a * slotW, y: 16, width: (b - a) * slotW, height: 70, rx: 4, style: 'fill:var(--' + (k % 2 ? 'surface-2' : 'accent-soft') + ')' }), first);
+        if (text) svg.appendChild(s('text', { x: labelW + (a + b) / 2 * slotW, y: 12, 'text-anchor': 'middle', class: 'b', text: text }));
+      }
+      if (byPeriod) { band(0, 5, 1, ''); band(5, 12, 0, 'une période'); band(12, 19, 1, 'une période'); band(19, 21, 0, ''); }
+      else { band(0, 7, 0, 'mot 1'); band(7, 14, 1, 'mot 2'); band(14, 21, 0, 'mot 3'); }
+      for (i = 0; i < N; i++) svg.appendChild(s('text', { class: 'mut', x: labelW + (i + 0.5) * slotW, y: 31, 'text-anchor': 'middle', text: String(i % 7 + 1) }));
+      P.clear(holder); holder.appendChild(svg);
+      out.textContent = byPeriod
+        ? 'Découpée par périodes, l\'horloge est simple : un front montant, 4 cases hautes, puis 3 cases basses. Une période dure 7 cases, comme un mot, mais elle commence 2 cases plus tôt.'
+        : 'Découpée par mots, l\'horloge semble faire deux petites impulsions : la fin d\'un niveau haut (cases 1 et 2) et le début du suivant (cases 6 et 7). Ce sont deux moitiés du même niveau haut.';
+    }
+    el.appendChild(P.buttons([{ label: 'Découper par mots' }, { label: 'Découper par périodes' }], function (it, i) { draw(i === 1); }, 0));
+    el.appendChild(holder); el.appendChild(out);
+    el.appendChild(h('p', { class: 'note', text: 'Les chiffres sont les numéros de case dans chaque mot. Le signal est le même dans les deux vues : seul le découpage change.' }));
+  };
+
   /* ---------- 4. vitesses ---------- */
   P.demos['clock-rate'] = function (el) {
     title(el, 'Horloge pixel et débits');
