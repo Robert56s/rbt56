@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deux fils, pas d'horloge | UART</title>
+<meta name="description" content="Savoir brancher deux appareils en UART et comprendre comment ils se passent d'une horloge.">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css?v=10">
+<script>try{var t=JSON.parse(localStorage.getItem('proto:theme'));if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-file="1-fils.html" data-root="../">
+<main class="single">
+<div class="hero">
+  <div class="kicker">UART | Chapitre 1 sur 5</div>
+  <h1>Deux fils, pas d'horloge</h1>
+  <p class="goal">Savoir brancher deux appareils en UART et comprendre comment ils se passent d'une horloge.</p>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt"></span></div>
+</div>
+<section class="step" data-id="fils">
+<h2>TX, RX et la masse</h2>
+<p>UART veut dire Universal Asynchronous Receiver-Transmitter. Il relie deux appareils, et seulement deux. Chacun a une sortie, TX (transmit), et une entrée, RX (receive).</p>
+<p>Le TX de l'un va sur le RX de l'autre : les deux fils se croisent. Un troisième fil relie les masses.</p>
+<div class="demo" data-demo="uart-wires"></div>
+<div class="check" data-answer="1">
+<p class="q-text">Le TX de la carte A se branche sur quelle broche de la carte B ?</p>
+<ul class="opts"><li>TX</li><li>RX</li><li>GND</li></ul>
+<p class="why">Ce que A transmet, B doit le recevoir. Les deux sens sont indépendants : chacun peut parler quand il veut.</p>
+</div>
+</section>
+
+<section class="step" data-id="baud">
+<h2>Pas d'horloge : le baud rate</h2>
+<p>Aucun fil ne dit quand lire. Les deux côtés se mettent d'accord à l'avance sur la durée d'un bit, et chacun compte le temps avec sa propre horloge. C'est le sens du mot asynchrone.</p>
+<p>Cette vitesse s'appelle le baud rate : le nombre de bits par seconde. À 9600 bauds, un bit dure 1 / 9600 seconde.</p>
+<div class="demo" data-demo="uart-baud"></div>
+<div class="check" data-num="8.68" data-tol="0.02" data-unit="µs" data-hint="1 divisé par 115 200, en microsecondes.">
+<p class="q-text">À 115 200 bauds, combien de temps dure un bit ?</p>
+<p class="why">1 / 115 200 = 8,68 µs. Les deux côtés doivent être réglés sur la même valeur, sinon rien n'est lisible (chapitre 3).</p>
+</div>
+</section>
+
+<section class="step" data-id="repos">
+<h2>Au repos, la ligne est à 1</h2>
+<p>Quand personne n'envoie rien, TX reste à 1. Ce choix a une raison : le récepteur guette la première descente à 0 pour savoir qu'un caractère commence.</p>
+<p>Conséquence utile au dépannage : une ligne TX qui reste à 0 est une ligne en panne, débranchée ou inversée.</p>
+<div class="check" data-answer="1">
+<p class="q-text">Rien n'est envoyé depuis une minute. À quel niveau est la ligne TX ?</p>
+<ul class="opts"><li>0</li><li>1</li><li>Elle flotte</li></ul>
+<p class="why">Le repos est à 1. L'émetteur tient toujours sa ligne, même quand il se tait.</p>
+</div>
+</section>
+<div class="chapter-end box key" hidden>
+  <span class="label">Chapitre terminé : à retenir</span>
+  <ul><li>Deux appareils, trois fils : TX, RX et la masse.</li><li>TX de l'un sur RX de l'autre.</li><li>Pas d'horloge : les deux côtés règlent le même baud rate.</li><li>Au repos, la ligne est à 1.</li></ul>
+</div>
+<div class="page-nav">
+  <a class="btn" href="index.html">Plan du cours</a>
+  <a class="btn primary" href="2-trame.html">Chapitre suivant</a>
+</div>
+</main>
+<script src="../assets/app.js?v=10"></script>
+<script src="course.js?v=10"></script>
+<script src="../assets/demos-base.js?v=10"></script>
+<script src="demos-uart.js?v=10"></script>
+<footer class="site-footer">
+<p>Site d'apprentissage. Pour un vrai montage, la référence reste la fiche technique de chaque appareil. Voir aussi la page <a href="aide-memoire.html">Aide-mémoire</a>.</p>
+</footer>
+</body>
+</html>

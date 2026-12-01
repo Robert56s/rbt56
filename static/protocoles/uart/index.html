@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script>if(location.pathname==='/protocoles/uart')location.replace('/protocoles/uart/');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UART | Protocoles de communication</title>
+<meta name="description" content="Deux fils et pas d'horloge : baud rate, bit de start, bit de stop, parité, lecture au milieu du bit, niveaux RS-232 et RS-485, contrôle de flux.">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css?v=10">
+<script>try{var t=JSON.parse(localStorage.getItem('proto:theme'));if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-file="index.html" data-root="../">
+<main class="single">
+<div class="hero">
+  <div class="kicker">Protocole</div>
+  <h1>UART</h1>
+  <p class="goal">Le UART est la liaison série la plus simple : deux fils, pas d'horloge. C'est elle qui affiche les messages d'un microcontrôleur dans un terminal. Ce cours part des deux fils et finit au dépannage.</p>
+  <p>Chaque chapitre avance par petites étapes : une idée, une démo à manipuler, une question. La progression est gardée dans le navigateur.</p>
+  <div class="progress" data-course><div class="bar"><i></i></div><span class="txt"></span></div>
+</div>
+
+<h3>Les chapitres</h3>
+<div class="cards">
+  <a class="card" href="1-fils.html" data-chap="1-fils.html">
+    <div class="kicker">Chapitre 1</div>
+    <h3>Deux fils, pas d'horloge</h3>
+    <p>TX, RX, la masse, et le baud rate qui remplace l'horloge.</p>
+    <div class="prog"></div>
+  </a>
+  <a class="card" href="2-trame.html" data-chap="2-trame.html">
+    <div class="kicker">Chapitre 2</div>
+    <h3>La trame</h3>
+    <p>Start, données, parité, stop : lire un caractère sur un chronogramme.</p>
+    <div class="prog"></div>
+  </a>
+  <a class="card" href="3-reception.html" data-chap="3-reception.html">
+    <div class="kicker">Chapitre 3</div>
+    <h3>Comment le récepteur lit</h3>
+    <p>Lire au milieu de chaque bit, et ce qui arrive quand les vitesses diffèrent.</p>
+    <div class="prog"></div>
+  </a>
+  <a class="card" href="4-cablage.html" data-chap="4-cablage.html">
+    <div class="kicker">Chapitre 4</div>
+    <h3>Niveaux et câblage</h3>
+    <p>Logique 3,3 V, RS-232, RS-485, contrôle de flux, et le choix entre UART, SPI et I2C.</p>
+    <div class="prog"></div>
+  </a>
+  <a class="card" href="5-pannes.html" data-chap="5-pannes.html">
+    <div class="kicker">Chapitre 5</div>
+    <h3>Laboratoire de pannes</h3>
+    <p>Reconnaître une panne à ce que le récepteur affiche, puis le quiz final.</p>
+    <div class="prog"></div>
+  </a>
+</div>
+<div class="cards">
+  <a class="card" href="aide-memoire.html">
+    <div class="kicker">Référence</div>
+    <h3>Aide-mémoire</h3>
+    <p>Le UART sur une page : la trame, les baud rates, les niveaux, les symptômes de panne.</p>
+  </a>
+</div>
+<div class="page-nav">
+  <a class="btn" href="../index.html">Tous les protocoles</a>
+</div>
+</main>
+<script src="../assets/app.js?v=10"></script>
+<script src="course.js?v=10"></script>
+<script src="../assets/demos-base.js?v=10"></script>
+<script src="demos-uart.js?v=10"></script>
+<footer class="site-footer">
+<p>Site d'apprentissage. Pour un vrai montage, la référence reste la fiche technique de chaque appareil. Voir aussi la page <a href="aide-memoire.html">Aide-mémoire</a>.</p>
+</footer>
+</body>
+</html>

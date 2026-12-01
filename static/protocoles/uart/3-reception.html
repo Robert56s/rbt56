@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comment le récepteur lit | UART</title>
+<meta name="description" content="Comprendre comment le récepteur retrouve les bits sans horloge, et pourquoi le baud rate doit être juste.">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css?v=10">
+<script>try{var t=JSON.parse(localStorage.getItem('proto:theme'));if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-file="3-reception.html" data-root="../">
+<main class="single">
+<div class="hero">
+  <div class="kicker">UART | Chapitre 3 sur 5</div>
+  <h1>Comment le récepteur lit</h1>
+  <p class="goal">Comprendre comment le récepteur retrouve les bits sans horloge, et pourquoi le baud rate doit être juste.</p>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt"></span></div>
+</div>
+<section class="step" data-id="milieu">
+<h2>Lire au milieu de chaque bit</h2>
+<p>Le récepteur attend la descente du bit de start. À partir de là, il compte : un demi-bit pour arriver au milieu du start, puis un bit entier à chaque fois. Il lit ainsi la ligne au milieu de chaque bit, là où elle est la plus stable.</p>
+<p>Il se recale à chaque nouveau bit de start. Une petite erreur ne s'accumule donc que sur un seul caractère.</p>
+<div class="demo" data-demo="uart-sampling"></div>
+<div class="check" data-answer="1">
+<p class="q-text">À quel endroit de chaque bit le récepteur lit-il la ligne ?</p>
+<ul class="opts"><li>Au début</li><li>Au milieu</li><li>À la fin</li></ul>
+<p class="why">Au milieu, il reste une marge d'un demi-bit de chaque côté avant de tomber dans le bit voisin.</p>
+</div>
+</section>
+
+<section class="step" data-id="tolerance">
+<h2>La marge d'erreur sur la vitesse</h2>
+<p>Deux horloges ne sont jamais exactement à la même fréquence. Le point de lecture glisse donc un peu plus à chaque bit. Le dernier bit, le stop, est lu 9,5 bits après la descente du start : c'est là que le glissement est le plus grand.</p>
+<p>Tant que le glissement reste sous un demi-bit, tout va bien. Ça donne environ 5 % d'écart au total entre les deux côtés. En pratique, chaque côté vise moins de 2 %.</p>
+<div class="demo" data-demo="uart-sampling" data-start="4"></div>
+<div class="check" data-num="0.38" data-tol="0.03" data-unit="bit" data-hint="9,5 multiplié par 0,04.">
+<p class="q-text">Le stop est lu 9,5 bits après le début. Avec 4 % d'écart de vitesse, de combien le point de lecture a-t-il glissé ?</p>
+<p class="why">9,5 x 0,04 = 0,38 bit. C'est encore sous 0,5 bit, donc le caractère est lu correctement, mais la marge est mince.</p>
+</div>
+</section>
+
+<section class="step" data-id="erreurs">
+<h2>Quand les baud rates ne sont pas les mêmes</h2>
+<p>Si les deux côtés ne sont pas réglés sur le même baud rate, le récepteur découpe la ligne aux mauvais endroits. Il fabrique quand même des octets, mais ils sont faux : c'est l'origine des caractères bizarres dans un terminal.</p>
+<p>Le récepteur signale parfois le problème. Quand il lit un 0 là où il attend le bit de stop, c'est une erreur de trame (framing error).</p>
+<div class="demo" data-demo="uart-garble"></div>
+<div class="check" data-answer="0">
+<p class="q-text">Le terminal affiche des caractères sans aucun sens. Que vérifier en premier ?</p>
+<ul class="opts"><li>Le baud rate des deux côtés</li><li>La longueur du câble</li><li>La tension d'alimentation</li></ul>
+<p class="why">Des caractères faux mais réguliers sont presque toujours un problème de baud rate ou de format.</p>
+</div>
+</section>
+<div class="chapter-end box key" hidden>
+  <span class="label">Chapitre terminé : à retenir</span>
+  <ul><li>Le récepteur se cale sur la descente du start et lit au milieu de chaque bit.</li><li>Il se recale à chaque caractère.</li><li>Écart de vitesse permis : environ 5 % au total, viser moins de 2 % de chaque côté.</li><li>Baud rate faux : des octets faux et des erreurs de trame.</li></ul>
+</div>
+<div class="page-nav">
+  <a class="btn" href="2-trame.html">Chapitre précédent</a>
+  <a class="btn primary" href="4-cablage.html">Chapitre suivant</a>
+</div>
+</main>
+<script src="../assets/app.js?v=10"></script>
+<script src="course.js?v=10"></script>
+<script src="../assets/demos-base.js?v=10"></script>
+<script src="demos-uart.js?v=10"></script>
+<footer class="site-footer">
+<p>Site d'apprentissage. Pour un vrai montage, la référence reste la fiche technique de chaque appareil. Voir aussi la page <a href="aide-memoire.html">Aide-mémoire</a>.</p>
+</footer>
+</body>
+</html>

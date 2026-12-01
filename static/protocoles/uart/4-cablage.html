@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Niveaux et câblage | UART</title>
+<meta name="description" content="Savoir quelles tensions circulent sur les fils, câbler sans rien abîmer, et choisir entre UART, SPI et I2C.">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css?v=10">
+<script>try{var t=JSON.parse(localStorage.getItem('proto:theme'));if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-file="4-cablage.html" data-root="../">
+<main class="single">
+<div class="hero">
+  <div class="kicker">UART | Chapitre 4 sur 5</div>
+  <h1>Niveaux et câblage</h1>
+  <p class="goal">Savoir quelles tensions circulent sur les fils, câbler sans rien abîmer, et choisir entre UART, SPI et I2C.</p>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt"></span></div>
+</div>
+<section class="step" data-id="niveaux">
+<h2>La même trame, plusieurs tensions</h2>
+<p>Le UART décrit la trame, pas les tensions. La même suite de bits peut voyager de plusieurs façons, et elles ne sont pas compatibles entre elles.</p>
+<div class="demo" data-demo="uart-levels"></div>
+<div class="check" data-answer="1">
+<p class="q-text">Une sortie RS-232 est branchée directement sur une entrée de microcontrôleur 3,3 V. Que risque-t-il de se passer ?</p>
+<ul class="opts"><li>Rien, c'est la même trame</li><li>L'entrée reçoit des tensions négatives et jusqu'à 15 V : elle peut être détruite</li><li>La communication est seulement plus lente</li></ul>
+<p class="why">Entre RS-232 et la logique, il faut une puce de conversion de niveaux. Elle remet aussi les bits dans le bon sens, puisque RS-232 les inverse.</p>
+</div>
+</section>
+
+<section class="step" data-id="liste">
+<h2>Avant de brancher</h2>
+<p>Une liste à cocher pour le câblage. Les cases cochées sont gardées dans le navigateur.</p>
+<ul class="todo" data-todo="uart-cablage">
+<li><span class="t">TX sur RX, RX sur TX</span><span class="d">Les deux fils se croisent. Certains adaptateurs nomment leurs broches du point de vue de l'autre appareil : vérifier sur la fiche technique.</span></li>
+<li><span class="t">Une masse commune</span><span class="d">Sans fil de masse entre les deux appareils, les niveaux ne veulent rien dire.</span></li>
+<li><span class="t">Les mêmes niveaux</span><span class="d">Logique 3,3 V, logique 5 V, RS-232 ou RS-485 : le même des deux côtés, ou une puce de conversion entre les deux.</span></li>
+<li><span class="t">Le même baud rate</span><span class="d">Exactement la même valeur des deux côtés.</span></li>
+<li><span class="t">Le même format</span><span class="d">Bits de données, parité et bits de stop identiques. Dans le doute, 8N1.</span></li>
+<li><span class="t">Un seul émetteur par fil</span><span class="d">Jamais deux TX reliés ensemble.</span></li>
+</ul>
+<div class="check" data-answer="2">
+<p class="q-text">Deux cartes sont reliées TX sur TX et RX sur RX. Que se passe-t-il ?</p>
+<ul class="opts"><li>Ça marche, mais dans un seul sens</li><li>Les caractères arrivent inversés</li><li>Les deux sorties se battent sur un fil et personne ne reçoit rien</li></ul>
+<p class="why">Les deux TX pilotent le même fil, et les deux RX écoutent un fil que personne ne pilote.</p>
+</div>
+</section>
+
+<section class="step" data-id="flux">
+<h2>Le contrôle de flux</h2>
+<p>Un UART n'a pas d'accusé de réception. Si le récepteur n'a pas le temps de traiter ce qui arrive, son tampon se remplit, puis les octets suivants sont perdus.</p>
+<p>Le contrôle de flux ajoute deux fils pour l'éviter : RTS (Request To Send) et CTS (Clear To Send). Le récepteur s'en sert pour dire "attends" quand son tampon est presque plein.</p>
+<div class="demo" data-demo="uart-flow"></div>
+<div class="check" data-answer="1">
+<p class="q-text">Sans contrôle de flux, que deviennent les octets qui arrivent quand le tampon du récepteur est plein ?</p>
+<ul class="opts"><li>Ils attendent sur le fil</li><li>Ils sont perdus</li><li>L'émetteur les renvoie tout seul</li></ul>
+<p class="why">Un fil ne garde rien en mémoire, et l'émetteur ne sait pas que le récepteur déborde.</p>
+</div>
+</section>
+
+<section class="step" data-id="choisir">
+<h2>UART, SPI ou I2C</h2>
+<p>Les trois liaisons série de base ne servent pas aux mêmes choses.</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>UART</th><th>SPI</th><th>I2C</th></tr></thead>
+<tbody>
+<tr><th>Fils de signal</th><td>2</td><td>3, plus 1 par peripheral</td><td>2</td></tr>
+<tr><th>Horloge</th><td>aucune</td><td>un fil</td><td>un fil</td></tr>
+<tr><th>Appareils</th><td>2</td><td>1 controller, plusieurs peripherals</td><td>1 controller, plusieurs targets</td></tr>
+<tr><th>Vitesse courante</th><td>9600 à 921 600 bauds</td><td>1 à 50 MHz</td><td>100 kHz à 1 MHz</td></tr>
+<tr><th>Qui peut commencer</th><td>les deux</td><td>le controller</td><td>le controller</td></tr>
+</tbody></table></div>
+<p>Les cours <a href="../spi/index.html">SPI</a> et <a href="../i2c/index.html">I2C</a> détaillent les deux autres colonnes.</p>
+<div class="check" data-answer="0">
+<p class="q-text">Afficher sur un ordinateur les messages de débogage d'un microcontrôleur. Quelle liaison ?</p>
+<ul class="opts"><li>UART</li><li>SPI</li><li>I2C</li></ul>
+<p class="why">Deux appareils, du texte, pas de contrainte de vitesse, et chacun parle quand il veut : c'est le terrain du UART.</p>
+</div>
+</section>
+<div class="chapter-end box key" hidden>
+  <span class="label">Chapitre terminé : à retenir</span>
+  <ul><li>La trame est la même partout, pas les tensions : logique, RS-232 (inversé, jusqu'à 15 V), RS-485 (différentiel).</li><li>TX sur RX, une masse commune, les mêmes niveaux, le même baud rate, le même format.</li><li>Sans contrôle de flux, un récepteur débordé perd des octets.</li></ul>
+</div>
+<div class="page-nav">
+  <a class="btn" href="3-reception.html">Chapitre précédent</a>
+  <a class="btn primary" href="5-pannes.html">Chapitre suivant</a>
+</div>
+</main>
+<script src="../assets/app.js?v=10"></script>
+<script src="course.js?v=10"></script>
+<script src="../assets/demos-base.js?v=10"></script>
+<script src="demos-uart.js?v=10"></script>
+<footer class="site-footer">
+<p>Site d'apprentissage. Pour un vrai montage, la référence reste la fiche technique de chaque appareil. Voir aussi la page <a href="aide-memoire.html">Aide-mémoire</a>.</p>
+</footer>
+</body>
+</html>

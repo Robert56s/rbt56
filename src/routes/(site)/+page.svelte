@@ -113,11 +113,12 @@
 				<h2>Communication Protocols</h2>
 				<p>
 					How circuits talk to each other, one small step at a time: a short explanation, a demo to
-					play with, a question. Three courses so far: SPI, I2C and Camera Link, each one from the
-					wires up to the wiring checklist, with a fault lab at the end.
+					play with, a question. Four courses so far: UART, SPI, I2C and Camera Link, each one
+					from the wires up to the wiring checklist, with a fault lab at the end.
 				</p>
 				<ul class="tags">
 					<li>electronics</li>
+					<li>uart</li>
 					<li>spi</li>
 					<li>i2c</li>
 					<li>camera link</li>

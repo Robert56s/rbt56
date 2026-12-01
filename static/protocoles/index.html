@@ -5,9 +5,9 @@
 <script>if(location.pathname==='/protocoles')location.replace('/protocoles/');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Protocoles de communication</title>
-<meta name="description" content="Cours interactifs pour comprendre les protocoles de communication en électronique, une idée à la fois : SPI, I2C, Camera Link.">
+<meta name="description" content="Cours interactifs pour comprendre les protocoles de communication en électronique, une idée à la fois : UART, SPI, I2C, Camera Link.">
 <link rel="icon" href="/favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=7">
+<link rel="stylesheet" href="assets/style.css?v=10">
 <script>try{var t=JSON.parse(localStorage.getItem('proto:theme'));if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body data-file="index.html" data-root="">
@@ -20,6 +20,13 @@
 
 <h3>Protocoles</h3>
 <div class="cards">
+  <a class="card" href="uart/index.html" data-course-id="uart" data-files="1-fils.html,2-trame.html,3-reception.html,4-cablage.html,5-pannes.html" data-steps="16">
+    <div class="kicker">Série | sans horloge</div>
+    <h3>UART</h3>
+    <p>Deux fils et pas d'horloge : baud rate, bit de start, bit de stop, parité, lecture au milieu du bit, niveaux RS-232 et RS-485, contrôle de flux.</p>
+    <p class="small muted">5 chapitres | 16 étapes | un laboratoire de pannes</p>
+    <div class="prog"></div>
+  </a>
   <a class="card" href="spi/index.html" data-course-id="spi" data-files="1-fils.html,2-echange.html,3-modes.html,4-plusieurs.html,5-cablage.html" data-steps="16">
     <div class="kicker">Série | 4 fils</div>
     <h3>SPI</h3>
@@ -43,7 +50,7 @@
   </a>
 </div>
 </main>
-<script src="assets/app.js?v=7"></script>
+<script src="assets/app.js?v=10"></script>
 <footer class="site-footer"><p><a href="/">rbt56.com</a></p></footer>
 </body>
 </html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La trame | UART</title>
+<meta name="description" content="Lire un caractère UART sur un chronogramme et comprendre un réglage comme 8N1.">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css?v=10">
+<script>try{var t=JSON.parse(localStorage.getItem('proto:theme'));if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-file="2-trame.html" data-root="../">
+<main class="single">
+<div class="hero">
+  <div class="kicker">UART | Chapitre 2 sur 5</div>
+  <h1>La trame</h1>
+  <p class="goal">Lire un caractère UART sur un chronogramme et comprendre un réglage comme 8N1.</p>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt"></span></div>
+</div>
+<section class="step" data-id="start">
+<h2>Start, données, stop</h2>
+<p>Chaque caractère voyage dans une trame. Elle commence par un bit de start, toujours à 0 : c'est la descente que le récepteur attendait. Viennent ensuite les bits de données, puis un bit de stop, toujours à 1, qui ramène la ligne au repos.</p>
+<div class="demo" data-demo="uart-frame"></div>
+<div class="check" data-answer="0">
+<p class="q-text">Combien vaut le bit de start ?</p>
+<ul class="opts"><li>Toujours 0</li><li>Toujours 1</li><li>Ça dépend du caractère</li></ul>
+<p class="why">La ligne est à 1 au repos. Seul un 0 peut signaler que quelque chose commence.</p>
+</div>
+</section>
+
+<section class="step" data-id="ordre">
+<h2>Le bit 0 part en premier</h2>
+<p>Les bits de données partent du plus petit au plus grand : le bit 0 d'abord, le bit 7 en dernier. C'est l'inverse de SPI et de I2C.</p>
+<div class="demo" data-demo="uart-order"></div>
+<p>Sur un oscilloscope, un octet UART se lit donc à l'envers de l'écriture habituelle.</p>
+<div class="check" data-answer="1">
+<p class="q-text">L'octet 0x01 (0000 0001) est envoyé. Que vaut le premier bit de données sur le fil ?</p>
+<ul class="opts"><li>0</li><li>1</li></ul>
+<p class="why">Le premier bit de données est le bit 0, et il vaut 1.</p>
+</div>
+</section>
+
+<section class="step" data-id="format">
+<h2>Parité, bits de stop et 8N1</h2>
+<p>Trois réglages décrivent une trame, et les deux côtés doivent avoir les mêmes.</p>
+<ul>
+<li>Le nombre de bits de données : presque toujours 8.</li>
+<li>La parité : un bit en plus qui permet de repérer un bit faux. Parité paire (E, even) : le nombre total de 1 doit être pair. Parité impaire (O, odd) : impair. N : pas de parité.</li>
+<li>Le nombre de bits de stop : 1 ou 2.</li>
+</ul>
+<p>Le tout s'écrit en trois signes. 8N1 veut dire 8 bits de données, pas de parité, 1 bit de stop : c'est le réglage le plus courant.</p>
+<div class="demo" data-demo="uart-format"></div>
+<div class="check" data-num="10" data-tol="0" data-unit="bits" data-hint="Compter le start, les données et le stop.">
+<p class="q-text">En 8N1, combien de bits passent sur le fil pour un octet ?</p>
+<p class="why">1 start + 8 données + 1 stop = 10 bits. À 115 200 bauds, ça fait 11 520 octets par seconde.</p>
+</div>
+</section>
+
+<section class="step" data-id="decoder">
+<h2>Décoder une trame</h2>
+<p>Pour lire une trame sur un oscilloscope : repérer la descente du bit de start, sauter ce bit, puis lire 8 bits.</p>
+<div class="demo" data-demo="uart-decode"></div>
+<div class="check" data-custom>
+<p class="q-text">Retrouver l'octet envoyé dans cette trame.</p>
+<p class="why">Le bit qui suit le start est le bit 0. Le chronogramme se lit de gauche à droite, mais les cases se remplissent de droite à gauche.</p>
+</div>
+</section>
+<div class="chapter-end box key" hidden>
+  <span class="label">Chapitre terminé : à retenir</span>
+  <ul><li>Trame : 1 bit de start à 0, les données, une parité en option, 1 ou 2 bits de stop à 1.</li><li>Le bit 0 part en premier.</li><li>8N1 : 8 bits de données, pas de parité, 1 bit de stop. 10 bits par octet.</li></ul>
+</div>
+<div class="page-nav">
+  <a class="btn" href="1-fils.html">Chapitre précédent</a>
+  <a class="btn primary" href="3-reception.html">Chapitre suivant</a>
+</div>
+</main>
+<script src="../assets/app.js?v=10"></script>
+<script src="course.js?v=10"></script>
+<script src="../assets/demos-base.js?v=10"></script>
+<script src="demos-uart.js?v=10"></script>
+<footer class="site-footer">
+<p>Site d'apprentissage. Pour un vrai montage, la référence reste la fiche technique de chaque appareil. Voir aussi la page <a href="aide-memoire.html">Aide-mémoire</a>.</p>
+</footer>
+</body>
+</html>

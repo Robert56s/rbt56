@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratoire de pannes | UART</title>
+<meta name="description" content="Reconnaître les pannes UART les plus courantes à ce que le récepteur affiche.">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css?v=10">
+<script>try{var t=JSON.parse(localStorage.getItem('proto:theme'));if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-file="5-pannes.html" data-root="../">
+<main class="single">
+<div class="hero">
+  <div class="kicker">UART | Chapitre 5 sur 5</div>
+  <h1>Laboratoire de pannes</h1>
+  <p class="goal">Reconnaître les pannes UART les plus courantes à ce que le récepteur affiche.</p>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt"></span></div>
+</div>
+<section class="step" data-id="essayer">
+<h2>Ce que le récepteur affiche</h2>
+<p>Une carte envoie le texte "Salut" à 115 200 bauds, en 8N1. Choisir une panne et regarder ce qui arrive de l'autre côté.</p>
+<div class="demo" data-demo="uart-faults"></div>
+<div class="check" data-answer="2">
+<p class="q-text">Le texte arrive intact, mais le récepteur signale des erreurs de parité. Quelle est la cause ?</p>
+<ul class="opts"><li>Le baud rate</li><li>Les fils TX et RX</li><li>La parité n'est pas réglée pareil des deux côtés</li></ul>
+<p class="why">Des données justes prouvent que le baud rate et le câblage sont bons. Il reste le format.</p>
+</div>
+</section>
+
+<section class="step" data-id="diagnostic">
+<h2>Reconnaître une panne</h2>
+<p>À l'envers maintenant : voici ce que le récepteur a reçu, et il faut trouver pourquoi.</p>
+<div class="demo" data-demo="uart-fault-quiz"></div>
+<div class="check" data-custom>
+<p class="q-text">Trouver 3 pannes du premier coup.</p>
+<p class="why">Rien du tout : le câblage. Texte juste avec erreurs de parité : le format. Octets faux et ligne au repos à 1 : le baud rate. Ligne au repos à 0 : les niveaux sont inversés.</p>
+</div>
+</section>
+<div class="chapter-end box key" hidden>
+  <span class="label">Chapitre terminé : à retenir</span>
+  <ul><li>Rien ne s'affiche : TX et RX, ou la masse.</li><li>Des caractères faux : le baud rate d'abord, puis le format.</li><li>Une ligne à 0 au repos : niveaux inversés ou fil coupé.</li></ul>
+</div>
+<section class="quiz panel" data-quiz="uart-final">
+<h2>Quiz final</h2>
+<p class="muted">Huit questions, une seule tentative par question.</p>
+<div class="q" data-answer="1">
+<p class="q-text">Combien d'appareils une liaison UART relie-t-elle ?</p>
+<ul class="opts"><li>1</li><li>2</li><li>Jusqu'à 112</li></ul>
+<p class="why">Un UART est une liaison entre deux appareils.</p>
+</div>
+<div class="q" data-answer="0">
+<p class="q-text">Comment le récepteur sait-il quand lire chaque bit ?</p>
+<ul class="opts"><li>Il compte le temps depuis le bit de start, avec le baud rate convenu</li><li>Il suit un fil d'horloge</li><li>L'émetteur le lui dit par un ACK</li></ul>
+<p class="why">Il n'y a ni horloge ni accusé de réception.</p>
+</div>
+<div class="q" data-answer="1">
+<p class="q-text">À quel niveau est la ligne au repos ?</p>
+<ul class="opts"><li>0</li><li>1</li></ul>
+<p class="why">Le repos est à 1, et le bit de start est le premier 0.</p>
+</div>
+<div class="q" data-answer="0">
+<p class="q-text">Quel bit de données part en premier ?</p>
+<ul class="opts"><li>Le bit 0</li><li>Le bit 7</li></ul>
+<p class="why">Le plus petit d'abord, à l'inverse de SPI et de I2C.</p>
+</div>
+<div class="q" data-answer="2">
+<p class="q-text">Que veut dire 8N1 ?</p>
+<ul class="opts"><li>8 fils, 1 horloge</li><li>8 bauds, 1 stop</li><li>8 bits de données, pas de parité, 1 bit de stop</li></ul>
+<p class="why">Données, parité, stop, dans cet ordre.</p>
+</div>
+<div class="q" data-answer="1">
+<p class="q-text">À 9600 bauds en 8N1, combien d'octets par seconde ?</p>
+<ul class="opts"><li>9600</li><li>960</li><li>1200</li></ul>
+<p class="why">Chaque octet coûte 10 bits : 9600 / 10 = 960.</p>
+</div>
+<div class="q" data-answer="1">
+<p class="q-text">En RS-232, comment est codé un 1 ?</p>
+<ul class="opts"><li>Par 3,3 V</li><li>Par une tension négative</li><li>Par 0 V</li></ul>
+<p class="why">De -3 à -15 V pour un 1, de +3 à +15 V pour un 0.</p>
+</div>
+<div class="q" data-answer="0">
+<p class="q-text">Le terminal n'affiche rien du tout, sans erreur. Que vérifier en premier ?</p>
+<ul class="opts"><li>Que TX va bien sur RX, et la masse</li><li>La parité</li><li>Le nombre de bits de stop</li></ul>
+<p class="why">Un mauvais réglage donne des caractères faux. Le silence complet vient du câblage.</p>
+</div>
+</section>
+
+<div class="page-nav">
+  <a class="btn" href="4-cablage.html">Chapitre précédent</a>
+  <a class="btn primary" href="aide-memoire.html">Aide-mémoire</a>
+</div>
+</main>
+<script src="../assets/app.js?v=10"></script>
+<script src="course.js?v=10"></script>
+<script src="../assets/demos-base.js?v=10"></script>
+<script src="demos-uart.js?v=10"></script>
+<footer class="site-footer">
+<p>Site d'apprentissage. Pour un vrai montage, la référence reste la fiche technique de chaque appareil. Voir aussi la page <a href="aide-memoire.html">Aide-mémoire</a>.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aide-mémoire | UART</title>
+<meta name="description" content="Le UART sur une page : la trame, les baud rates, les niveaux, les symptômes de panne.">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css?v=10">
+<script>try{var t=JSON.parse(localStorage.getItem('proto:theme'));if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-file="aide-memoire.html" data-root="../">
+<main class="single">
+<div class="hero">
+  <div class="kicker">UART | Référence</div>
+  <h1>Aide-mémoire</h1>
+  <p class="goal">Le UART sur une page. La page s'imprime.</p>
+</div>
+
+<h3>La trame</h3>
+<div class="table-wrap"><table>
+<tbody>
+<tr><th>Repos</th><td>ligne à 1</td></tr>
+<tr><th>Start</th><td>1 bit à 0</td></tr>
+<tr><th>Données</th><td>5 à 9 bits, presque toujours 8, le bit 0 en premier</td></tr>
+<tr><th>Parité</th><td>en option : paire (E), impaire (O) ou aucune (N)</td></tr>
+<tr><th>Stop</th><td>1 ou 2 bits à 1</td></tr>
+</tbody></table></div>
+<p>8N1 : 8 bits de données, pas de parité, 1 bit de stop. 10 bits sur le fil par octet.</p>
+
+<h3>Baud rates courants</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Baud rate</th><th>Durée d'un bit</th><th>Octets par seconde en 8N1</th></tr></thead>
+<tbody>
+<tr><th>9 600</th><td>104 µs</td><td>960</td></tr>
+<tr><th>19 200</th><td>52,1 µs</td><td>1 920</td></tr>
+<tr><th>38 400</th><td>26,0 µs</td><td>3 840</td></tr>
+<tr><th>57 600</th><td>17,4 µs</td><td>5 760</td></tr>
+<tr><th>115 200</th><td>8,68 µs</td><td>11 520</td></tr>
+<tr><th>230 400</th><td>4,34 µs</td><td>23 040</td></tr>
+<tr><th>921 600</th><td>1,09 µs</td><td>92 160</td></tr>
+</tbody></table></div>
+<p>Écart de vitesse permis entre les deux côtés : environ 5 % au total. Viser moins de 2 % de chaque côté.</p>
+
+<h3>Les niveaux</h3>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Un 1</th><th>Un 0</th><th>Portée</th></tr></thead>
+<tbody>
+<tr><th>Logique 3,3 V ou 5 V</th><td>la tension d'alimentation</td><td>0 V</td><td>quelques dizaines de centimètres</td></tr>
+<tr><th>RS-232</th><td>de -3 à -15 V</td><td>de +3 à +15 V</td><td>quelques mètres</td></tr>
+<tr><th>RS-485</th><td colspan="2">différence entre deux fils</td><td>des dizaines ou des centaines de mètres, plusieurs appareils</td></tr>
+</tbody></table></div>
+
+<h3>Câblage</h3>
+<ul>
+<li>TX de l'un sur RX de l'autre, et une masse commune.</li>
+<li>Les mêmes niveaux des deux côtés, ou une puce de conversion.</li>
+<li>Le même baud rate et le même format.</li>
+<li>Contrôle de flux en option : RTS et CTS, croisés eux aussi.</li>
+</ul>
+
+<h3>Symptômes et causes</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Ce que le récepteur affiche</th><th>Cause probable</th></tr></thead>
+<tbody>
+<tr><td>Rien du tout</td><td>TX et RX non croisés, fil coupé, masse absente</td></tr>
+<tr><td>Des caractères faux, des erreurs de trame</td><td>baud rate différent des deux côtés</td></tr>
+<tr><td>Le bon texte, avec des erreurs de parité</td><td>parité réglée d'un seul côté</td></tr>
+<tr><td>Des caractères faux, ligne à 0 au repos</td><td>niveaux inversés : RS-232 branché sur de la logique</td></tr>
+<tr><td>Des caractères qui manquent dans un long envoi</td><td>récepteur débordé : ajouter un contrôle de flux ou ralentir</td></tr>
+</tbody></table></div>
+<p class="small muted">Le UART n'a pas de spécification unique. Les niveaux RS-232 et RS-485 viennent des standards TIA-232 et TIA-485. La fiche technique de chaque appareil donne ses réglages.</p>
+
+<div class="page-nav">
+  <a class="btn" href="index.html">Plan du cours</a>
+</div>
+</main>
+<script src="../assets/app.js?v=10"></script>
+<script src="course.js?v=10"></script>
+<script src="../assets/demos-base.js?v=10"></script>
+<script src="demos-uart.js?v=10"></script>
+<footer class="site-footer">
+<p>Site d'apprentissage. Pour un vrai montage, la référence reste la fiche technique de chaque appareil. Voir aussi la page <a href="aide-memoire.html">Aide-mémoire</a>.</p>
+</footer>
+</body>
+</html>
