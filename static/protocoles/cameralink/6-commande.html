@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parler à la caméra | Camera Link</title>
+<meta name="description" content="Connaître les fils qui vont dans l'autre sens, du frame grabber vers la caméra.">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css?v=6">
+<script>try{var t=JSON.parse(localStorage.getItem('proto:theme'));if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-file="6-commande.html" data-root="../">
+<main class="single">
+<div class="hero">
+  <div class="kicker">Camera Link | Chapitre 6 sur 9</div>
+  <h1>Parler à la caméra</h1>
+  <p class="goal">Connaître les fils qui vont dans l'autre sens, du frame grabber vers la caméra.</p>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt"></span></div>
+</div>
+<section class="step" data-id="cc">
+<h2>Quatre lignes de commande : CC1 à CC4</h2>
+<p>Le frame grabber a 4 paires LVDS pour piloter la caméra : CC1, CC2, CC3 et CC4 (Camera Control). Ce sont de simples signaux à 0 ou à 1.</p>
+<p>Le standard ne dit pas à quoi elles servent : chaque fabricant choisit. L'usage le plus courant est le déclenchement, où une impulsion sur CC1 demande une image.</p>
+<div class="demo" data-demo="trigger"></div>
+<div class="check" data-answer="1">
+<p class="q-text">Qui émet les signaux CC1 à CC4 ?</p>
+<ul class="opts"><li>La caméra</li><li>Le frame grabber</li><li>Les deux, chacun son tour</li></ul>
+<p class="why">Ce sont des sorties du frame grabber et des entrées de la caméra. Quand un FPGA remplace le frame grabber, c'est lui qui les pilote.</p>
+</div>
+</section>
+
+<section class="step" data-id="serie">
+<h2>Une liaison série pour les réglages</h2>
+<p>Pour régler la caméra (temps d'exposition, gain, mode), Camera Link prévoit une liaison série asynchrone, comme un UART, sur deux paires LVDS :</p>
+<ul>
+<li>SerTC (Serial To Camera) porte les commandes vers la caméra ;</li>
+<li>SerTFG (Serial To Frame Grabber) porte les réponses de la caméra.</li>
+</ul>
+<p>La ligne est à 1 au repos. Un caractère commence par un bit de start à 0, puis viennent les bits de données, le bit 0 en premier, puis un bit de stop à 1. Il n'y a ni parité ni contrôle de flux. La vitesse de départ est 9600 bauds.</p>
+<div class="demo" data-demo="uart-frame"></div>
+<p class="small muted">Le standard ne fixe pas le nombre de bits de données : les caméras en utilisent 8. Le texte des commandes n'en fait pas partie non plus : il est dans le manuel de la caméra.</p>
+<div class="check" data-num="104" data-tol="0.02" data-unit="µs" data-hint="Un bit dure 1 / 9600 seconde.">
+<p class="q-text">À 9600 bauds, combien de temps dure un bit ?</p>
+<p class="why">1 / 9600 = 104 µs. C'est des milliers de fois plus lent que la vidéo : cette liaison ne sert qu'aux réglages.</p>
+</div>
+</section>
+
+<section class="step" data-id="decoder">
+<h2>Décoder une trame</h2>
+<p>Pour lire une trame sur un oscilloscope, il faut repérer le bit de start, puis lire 8 bits.</p>
+<div class="demo" data-demo="uart-decode"></div>
+<div class="check" data-custom>
+<p class="q-text">Retrouver l'octet envoyé dans cette trame.</p>
+<p class="why">Le bit qui suit le start est le bit 0, le plus petit. Le chronogramme se lit de gauche à droite, mais les cases se remplissent de droite à gauche.</p>
+</div>
+</section>
+<div class="chapter-end box key" hidden>
+  <span class="label">Chapitre terminé : à retenir</span>
+  <ul><li>CC1 à CC4 : 4 paires LVDS du frame grabber vers la caméra. Leur rôle dépend de la caméra, souvent le déclenchement.</li><li>SerTC : commandes vers la caméra. SerTFG : réponses vers le frame grabber.</li><li>Liaison série asynchrone : start, 8 bits (bit 0 en premier), stop, 9600 bauds au départ.</li></ul>
+</div>
+<div class="page-nav">
+  <a class="btn" href="5-signaux.html">Chapitre précédent</a>
+  <a class="btn primary" href="7-cable.html">Chapitre suivant</a>
+</div>
+</main>
+<script src="../assets/app.js?v=6"></script>
+<script src="course.js?v=6"></script>
+<script src="../assets/demos-base.js?v=6"></script>
+<script src="demos-cl.js?v=6"></script>
+<footer class="site-footer">
+<p>Site d'apprentissage. Pour un vrai câblage, la référence reste la spécification Camera Link et la fiche technique de la caméra. Sources sur la page <a href="aide-memoire.html">Aide-mémoire</a>.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aide-mémoire | Camera Link</title>
+<meta name="description" content="Les tables de Camera Link sur une page : 28 bits, brochage, chiffres clés, sources.">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css?v=6">
+<script>try{var t=JSON.parse(localStorage.getItem('proto:theme'));if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-file="aide-memoire.html" data-root="../">
+<main class="single">
+<div class="hero">
+  <div class="kicker">Camera Link | Référence</div>
+  <h1>Aide-mémoire</h1>
+  <p class="goal">Les tables du standard sur une page, pour la configuration Base. La page s'imprime.</p>
+</div>
+
+<h3>Chiffres à connaître</h3>
+<div class="table-wrap"><table>
+<tbody>
+<tr><th>Paires par câble</th><td>11 : 4 de données, 1 d'horloge, 4 de commande, 2 de liaison série</td></tr>
+<tr><th>Bits par coup d'horloge</th><td>28 : 24 bits d'image, plus LVAL, FVAL, DVAL et Spare</td></tr>
+<tr><th>Sérialisation</th><td>7 bits par paire et par coup de l'horloge pixel</td></tr>
+<tr><th>Horloge pixel</th><td>20 à 85 MHz avec les puces DS90CR287 et DS90CR288A. Le standard ne fixe pas de plage.</td></tr>
+<tr><th>Débit à 85 MHz</th><td>595 Mbit/s par paire, 2,38 Gbit/s au total, dont 2,04 Gbit/s de vidéo</td></tr>
+<tr><th>LVDS</th><td>environ 350 mV d'écart autour de 1,2 V, courant de 3,5 mA, seuil du récepteur à plus ou moins 100 mV</td></tr>
+<tr><th>Terminaison</th><td>100 Ω entre + et -, du côté du récepteur, près des broches</td></tr>
+<tr><th>Liaison série</th><td>start, 8 bits (bit 0 en premier), stop, sans parité ni contrôle de flux, 9600 bauds au départ</td></tr>
+<tr><th>Décalage permis au câble</th><td>390 ps à 40 MHz, 290 ps à 66 MHz, 190 ps à 85 MHz</td></tr>
+<tr><th>PoCL</th><td>12 V sur les broches 1 et 26, retour sur 13 et 14, 4 W au plus par câble</td></tr>
+</tbody></table></div>
+
+<h3>Les 11 paires</h3>
+<div class="table-wrap"><table id="t-pairs"></table></div>
+
+<h3>Ordre des bits sur les paires</h3>
+<p class="small muted">Case 1 = premier bit envoyé dans une période de l'horloge pixel. Entre parenthèses : l'entrée de la puce (TxIN) ou la sortie du récepteur (RxOUT).</p>
+<div class="table-wrap"><table id="t-slots"></table></div>
+
+<h3>Rôle des 28 entrées</h3>
+<div class="table-wrap"><table id="t-ports"></table></div>
+
+<h3>Brochage du connecteur à 26 broches</h3>
+<p class="small muted">MDR-26, et SDR-26 ou HDR-26 en version miniature. Broche n côté caméra = broche 27 - n côté frame grabber, sauf le blindage.</p>
+<div class="table-wrap"><table id="t-pins"></table></div>
+
+<h3>Rangement des pixels dans les ports</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Format</th><th>Port A</th><th>Port B</th><th>Port C</th></tr></thead>
+<tbody>
+<tr><td>8 bits</td><td>bits 0 à 7</td><td>libre</td><td>libre</td></tr>
+<tr><td>10 bits</td><td>bits 0 à 7</td><td>B0, B1 : bits 8 et 9</td><td>libre</td></tr>
+<tr><td>12 bits</td><td>bits 0 à 7</td><td>B0 à B3 : bits 8 à 11</td><td>libre</td></tr>
+<tr><td>14 bits</td><td>bits 0 à 7</td><td>B0 à B5 : bits 8 à 13</td><td>libre</td></tr>
+<tr><td>16 bits</td><td>bits 0 à 7</td><td>B0 à B7 : bits 8 à 15</td><td>libre</td></tr>
+<tr><td>RGB 24 bits</td><td>rouge</td><td>vert</td><td>bleu</td></tr>
+</tbody></table></div>
+<p class="small muted">Un pixel par coup d'horloge. Les caméras qui envoient deux pixels à la fois utilisent aussi les bits libres.</p>
+
+<h3>Avant de brancher</h3>
+<ul>
+<li>Le tableau de brochage lu est celui du bon côté : caméra ou frame grabber.</li>
+<li>Chaque paire reçue a sa résistance de 100 Ω, dans le FPGA ou sur le PCB.</li>
+<li>Pour chaque paire, + va sur + et - sur -.</li>
+<li>La caméra est classique ou PoCL, et le récepteur est du même type.</li>
+<li>Le manuel de la caméra donne le rôle de CC1 à CC4, le format des pixels et les commandes série.</li>
+</ul>
+
+<h3>Sources</h3>
+<ul>
+<li><a href="https://www.alacron.com/clientuploads/PDFs/forweb/CameraLinkSPEC.pdf" rel="noopener">Spécification Camera Link, octobre 2000</a> : signaux, table des bits, brochage, formats de pixel. La version 2.0 (2012) ajoute les configurations Lite et 80 bits, PoCL et les limites de décalage.</li>
+<li><a href="https://www.ti.com/lit/ds/symlink/ds90cr288a.pdf" rel="noopener">Fiche technique TI DS90CR287 et DS90CR288A</a> : ordre des bits sur les paires, forme de l'horloge, plage de 20 à 85 MHz.</li>
+<li><a href="https://www.ti.com/lit/an/slla038b/slla038b.pdf" rel="noopener">Note d'application TI SLLA038</a> : niveaux LVDS et terminaison.</li>
+<li><a href="https://ww1.microchip.com/downloads/aemDocuments/documents/FPGA/ProductDocuments/UserGuides/Microchip_PolarFire_FPGA_and_PolarFire_SoC_FPGA_User_IO_User_Guide_VC.pdf" rel="noopener">Guide des entrées et sorties PolarFire, Microchip</a> : banques GPIO et HSIO, LVDS, résistance interne.</li>
+</ul>
+<p class="small muted">Le rôle de CC1 à CC4, les 8 bits de données de la liaison série et la longueur maximale du câble ne sont pas dans le standard : ce sont des usages de fabricants.</p>
+
+<div class="page-nav">
+  <a class="btn" href="index.html">Plan du cours</a>
+</div>
+</main>
+<script src="../assets/app.js?v=6"></script>
+<script src="course.js?v=6"></script>
+<script src="../assets/demos-base.js?v=6"></script>
+<script src="demos-cl.js?v=6"></script>
+<script src="sheet.js?v=6"></script>
+<footer class="site-footer">
+<p>Site d'apprentissage. Pour un vrai câblage, la référence reste la spécification Camera Link et la fiche technique de la caméra. Sources sur la page <a href="aide-memoire.html">Aide-mémoire</a>.</p>
+</footer>
+</body>
+</html>

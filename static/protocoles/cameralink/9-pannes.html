@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratoire de pannes | Camera Link</title>
+<meta name="description" content="Tout mettre ensemble : voir ce que chaque erreur de câblage fait à l'image, puis reconnaître une panne.">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css?v=6">
+<script>try{var t=JSON.parse(localStorage.getItem('proto:theme'));if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-file="9-pannes.html" data-root="../">
+<main class="single">
+<div class="hero">
+  <div class="kicker">Camera Link | Chapitre 9 sur 9</div>
+  <h1>Laboratoire de pannes</h1>
+  <p class="goal">Tout mettre ensemble : voir ce que chaque erreur de câblage fait à l'image, puis reconnaître une panne.</p>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt"></span></div>
+</div>
+<div class="demo">
+<div class="d-title">Le lien complet</div>
+<div class="scroll">
+<svg viewBox="0 0 720 262" width="720" role="img" aria-label="Le lien Camera Link : 11 paires de fils entre la caméra et le récepteur">
+  <rect class="fillbox" x="8" y="14" width="170" height="236" rx="10"/>
+  <text x="93" y="38" text-anchor="middle" class="b">Caméra</text>
+  <rect class="softbox" x="24" y="54" width="138" height="34" rx="6"/><text x="93" y="76" text-anchor="middle">Capteur</text>
+  <rect class="softbox" x="24" y="100" width="138" height="50" rx="6"/><text x="93" y="121" text-anchor="middle">28 bits : image</text><text x="93" y="138" text-anchor="middle">+ LVAL, FVAL, DVAL</text>
+  <rect class="softbox" x="24" y="162" width="138" height="34" rx="6"/><text x="93" y="184" text-anchor="middle">Sérialiseur 7:1</text>
+  <rect class="fillbox" x="542" y="14" width="170" height="236" rx="10"/>
+  <text x="627" y="38" text-anchor="middle" class="b">Récepteur</text>
+  <text x="627" y="54" text-anchor="middle" class="mut">frame grabber ou FPGA</text>
+  <rect class="softbox" x="558" y="70" width="138" height="34" rx="6"/><text x="627" y="92" text-anchor="middle">Résistances 100 Ω</text>
+  <rect class="softbox" x="558" y="116" width="138" height="34" rx="6"/><text x="627" y="138" text-anchor="middle">Désérialiseur</text>
+  <rect class="softbox" x="558" y="162" width="138" height="34" rx="6"/><text x="627" y="184" text-anchor="middle">Image reconstruite</text>
+  <text x="360" y="52" text-anchor="middle">X0 à X3 : 4 paires de données</text>
+  <line class="wave s0" x1="178" y1="62" x2="532" y2="62" style="stroke-width:5"/><path class="f0" d="M542,62 l-12,-7 v14 z"/>
+  <text x="360" y="90" text-anchor="middle">Xclk : 1 paire d'horloge</text>
+  <line class="wave sclk" x1="178" y1="100" x2="532" y2="100"/><path class="fclk" d="M542,100 l-12,-6 v12 z"/>
+  <text x="360" y="128" text-anchor="middle">SerTFG : réponses de la caméra</text>
+  <line class="wave s1" x1="178" y1="138" x2="532" y2="138"/><path class="f1" d="M542,138 l-12,-6 v12 z"/>
+  <text x="360" y="174" text-anchor="middle">SerTC : réglages vers la caméra</text>
+  <line class="wave s1" x1="188" y1="184" x2="542" y2="184"/><path class="f1" d="M178,184 l12,-6 v12 z"/>
+  <text x="360" y="216" text-anchor="middle">CC1 à CC4 : 4 paires de commande</text>
+  <line class="wave s2" x1="188" y1="226" x2="542" y2="226" style="stroke-width:5"/><path class="f2" d="M178,226 l12,-7 v14 z"/>
+</svg>
+</div>
+<p class="note">Capteur, 28 bits, sérialiseur, 5 paires vidéo, résistances, désérialiseur, image. Chaque maillon a été vu dans un chapitre.</p>
+</div>
+<section class="step" data-id="essayer">
+<h2>Casser le lien</h2>
+<p>Une image traverse ici tout le lien : rangement dans les ports, sérialisation sur 4 paires, puis reconstruction. Choisir une panne et regarder ce qui arrive.</p>
+<div class="demo" data-demo="fault-lab"></div>
+<div class="check" data-answer="1">
+<p class="q-text">Caméra 8 bits. Quelle paire peut être inversée sans que l'image change ?</p>
+<ul class="opts"><li>X0</li><li>X1</li><li>X2</li><li>X3</li></ul>
+<p class="why">X1 ne porte que B1 à B5, C0 et C1, et une caméra 8 bits ne s'en sert pas. Le défaut reste caché jusqu'au jour où une caméra 12 bits est branchée : un essai réussi avec une seule caméra ne prouve pas que tout le câblage est bon.</p>
+</div>
+</section>
+
+<section class="step" data-id="diagnostic">
+<h2>Reconnaître une panne</h2>
+<p>À l'envers maintenant : l'image reçue est abîmée, et il faut trouver pourquoi.</p>
+<div class="demo" data-demo="fault-quiz"></div>
+<div class="check" data-custom>
+<p class="q-text">Trouver 3 pannes du premier coup.</p>
+<p class="why">Niveaux de gris faux partout : une paire de données inversée ou échangée. Image vide ou de mauvaise taille : la paire X2, qui porte la synchro. Points au hasard : un problème de qualité du signal, comme la terminaison.</p>
+</div>
+</section>
+<div class="chapter-end box key" hidden>
+  <span class="label">Chapitre terminé : à retenir</span>
+  <ul><li>Une paire de données inversée ou échangée fausse les niveaux de gris, sans casser la forme de l'image.</li><li>Un problème sur X2 ou sur Xclk fait perdre l'image entière.</li><li>Un défaut peut rester invisible avec une caméra et apparaître avec une autre.</li></ul>
+</div>
+<section class="quiz panel" data-quiz="cl-final">
+<h2>Quiz final</h2>
+<p class="muted">Dix questions, une seule tentative par question.</p>
+<div class="q" data-answer="2">
+<p class="q-text">Combien de paires LVDS portent la vidéo et son horloge en configuration Base ?</p>
+<ul class="opts"><li>3</li><li>4</li><li>5</li><li>11</li></ul>
+<p class="why">4 paires de données et 1 paire d'horloge.</p>
+</div>
+<div class="q" data-answer="1">
+<p class="q-text">Combien de bits une paire de données envoie-t-elle par coup d'horloge pixel ?</p>
+<ul class="opts"><li>1</li><li>7</li><li>8</li><li>28</li></ul>
+<p class="why">7 bits par paire, 28 bits pour les 4 paires.</p>
+</div>
+<div class="q" data-answer="1">
+<p class="q-text">Quelle est la valeur de la résistance de terminaison d'une paire LVDS ?</p>
+<ul class="opts"><li>50 Ω</li><li>100 Ω</li><li>120 Ω</li><li>1 kΩ</li></ul>
+<p class="why">100 Ω, entre les deux fils, du côté du récepteur.</p>
+</div>
+<div class="q" data-answer="1">
+<p class="q-text">Que veut dire LVAL = 1 ?</p>
+<ul class="opts"><li>Une image est en cours</li><li>Une ligne passe : chaque coup d'horloge est un pixel</li><li>La caméra est allumée</li></ul>
+<p class="why">LVAL marque les pixels valides d'une ligne. C'est FVAL qui marque l'image.</p>
+</div>
+<div class="q" data-answer="2">
+<p class="q-text">Sur quelle paire voyage FVAL ?</p>
+<ul class="opts"><li>X0</li><li>X1</li><li>X2</li><li>X3</li></ul>
+<p class="why">X2, avec LVAL et DVAL.</p>
+</div>
+<div class="q" data-answer="1">
+<p class="q-text">Qui émet le signal SerTC ?</p>
+<ul class="opts"><li>La caméra</li><li>Le frame grabber</li></ul>
+<p class="why">SerTC veut dire Serial To Camera : il va vers la caméra.</p>
+</div>
+<div class="q" data-answer="2">
+<p class="q-text">Un signal est sur la broche 5 du connecteur de la caméra. Sur quelle broche du frame grabber arrive-t-il ?</p>
+<ul class="opts"><li>5</li><li>18</li><li>22</li><li>21</li></ul>
+<p class="why">27 - 5 = 22.</p>
+</div>
+<div class="q" data-answer="2">
+<p class="q-text">Horloge pixel à 40 MHz. Quel est le débit d'une paire de données ?</p>
+<ul class="opts"><li>40 Mbit/s</li><li>160 Mbit/s</li><li>280 Mbit/s</li><li>1120 Mbit/s</li></ul>
+<p class="why">7 x 40 = 280 Mbit/s.</p>
+</div>
+<div class="q" data-answer="0">
+<p class="q-text">Caméra 8 bits : les fils + et - de la paire X3 sont inversés. Quel effet ?</p>
+<ul class="opts"><li>Les deux bits de poids fort de chaque pixel sont inversés</li><li>L'image disparaît</li><li>Aucun effet</li></ul>
+<p class="why">X3 porte A6 et A7, les deux bits de poids fort d'un pixel de 8 bits.</p>
+</div>
+<div class="q" data-answer="1">
+<p class="q-text">Vu du FPGA, combien de paires sont des sorties ?</p>
+<ul class="opts"><li>4</li><li>5</li><li>6</li><li>11</li></ul>
+<p class="why">CC1 à CC4 et SerTC : 5 sorties. Les 6 autres paires sont des entrées.</p>
+</div>
+</section>
+
+<div class="page-nav">
+  <a class="btn" href="8-fpga.html">Chapitre précédent</a>
+  <a class="btn primary" href="aide-memoire.html">Aide-mémoire</a>
+</div>
+</main>
+<script src="../assets/app.js?v=6"></script>
+<script src="course.js?v=6"></script>
+<script src="../assets/demos-base.js?v=6"></script>
+<script src="demos-cl.js?v=6"></script>
+<footer class="site-footer">
+<p>Site d'apprentissage. Pour un vrai câblage, la référence reste la spécification Camera Link et la fiche technique de la caméra. Sources sur la page <a href="aide-memoire.html">Aide-mémoire</a>.</p>
+</footer>
+</body>
+</html>

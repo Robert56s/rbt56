@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Câble et connecteur | Camera Link</title>
+<meta name="description" content="Savoir ce qu'il y a dans un câble Camera Link et lire le brochage sans se tromper de côté.">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css?v=6">
+<script>try{var t=JSON.parse(localStorage.getItem('proto:theme'));if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-file="7-cable.html" data-root="../">
+<main class="single">
+<div class="hero">
+  <div class="kicker">Camera Link | Chapitre 7 sur 9</div>
+  <h1>Câble et connecteur</h1>
+  <p class="goal">Savoir ce qu'il y a dans un câble Camera Link et lire le brochage sans se tromper de côté.</p>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt"></span></div>
+</div>
+<section class="step" data-id="paires">
+<h2>Onze paires dans un câble</h2>
+<p>Les chapitres précédents ont présenté tous les signaux. Un câble Camera Link les réunit.</p>
+<div class="demo" data-demo="pair-count"></div>
+<div class="check" data-num="11" data-tol="0" data-unit="paires" data-hint="Additionner les paires de données, d'horloge, de commande et de liaison série.">
+<p class="q-text">Combien de paires différentielles dans un câble Camera Link Base ?</p>
+<p class="why">4 + 1 + 4 + 2 = 11 paires, soit 22 fils. Avec les 4 broches de blindage, on arrive aux 26 broches du connecteur.</p>
+</div>
+</section>
+
+<section class="step" data-id="brochage">
+<h2>Le connecteur à 26 broches</h2>
+<p>Le connecteur standard est un MDR à 26 broches. Il existe une version miniature (SDR ou HDR) avec le même brochage.</p>
+<div class="box warn"><span class="label">Le piège</span>Les numéros de broches ne sont pas les mêmes des deux côtés du câble. Un signal sur la broche n de la caméra arrive sur la broche 27 - n du frame grabber. Seules les 4 broches de blindage (1, 13, 14 et 26) gardent leur numéro.</div>
+<div class="demo" data-demo="connector"></div>
+<div class="check" data-answer="1">
+<p class="q-text">Sur le connecteur de la caméra, quelles broches portent l'horloge Xclk ?</p>
+<ul class="opts"><li>9 et 22</li><li>5 et 18</li><li>4 et 17</li></ul>
+<p class="why">Côté caméra, Xclk- est sur la broche 5 et Xclk+ sur la 18. Les broches 9 et 22 sont celles de Xclk côté frame grabber : c'est l'erreur à ne pas faire en lisant le mauvais tableau.</p>
+</div>
+</section>
+
+<section class="step" data-id="configs">
+<h2>Base, Medium, Full</h2>
+<p>Une puce Channel Link donne 24 bits d'image par coup d'horloge. Pour aller plus vite, le standard ajoute des puces, et un deuxième câble.</p>
+<div class="demo" data-demo="configs"></div>
+<p>Ce cours reste sur la configuration Base : une puce, un câble.</p>
+<div class="check" data-num="2" data-tol="0" data-unit="câbles">
+<p class="q-text">Combien de câbles pour une caméra en configuration Full ?</p>
+<p class="why">Deux câbles : le premier porte la puce X, le deuxième les puces Y et Z.</p>
+</div>
+</section>
+
+<section class="step" data-id="alim">
+<h2>Alimentation et longueur du câble</h2>
+<p>Avec un câble classique, la caméra a sa propre alimentation. Avec PoCL (Power over Camera Link), le frame grabber alimente la caméra par le câble : les broches 1 et 26 portent le +12 V, les broches 13 et 14 le retour. La caméra peut tirer 4 W au plus par câble.</p>
+<div class="box warn"><span class="label">Attention</span>PoCL met du 12 V sur des broches qui sont du blindage dans un câble classique. Avant de brancher, vérifier que la caméra et le récepteur sont du même type.</div>
+<p>Pour la longueur, le standard ne donne pas de maximum en mètres. Il limite le décalage entre les paires : 190 ps à 85 MHz. Les fabricants annoncent en général une dizaine de mètres, et moins à 85 MHz.</p>
+<div class="check" data-answer="0">
+<p class="q-text">Avec PoCL, quelles broches portent le +12 V ?</p>
+<ul class="opts"><li>1 et 26</li><li>13 et 14</li><li>5 et 18</li></ul>
+<p class="why">1 et 26 pour le +12 V, 13 et 14 pour le retour. Dans un câble classique, ces 4 broches sont le blindage.</p>
+</div>
+</section>
+<div class="chapter-end box key" hidden>
+  <span class="label">Chapitre terminé : à retenir</span>
+  <ul><li>11 paires : 4 de données, 1 d'horloge, 4 de commande, 2 de liaison série. Plus 4 broches de blindage : 26 broches.</li><li>Broche n côté caméra = broche 27 - n côté frame grabber. Toujours lire le tableau du bon côté.</li><li>Base : 1 puce et 1 câble. Medium et Full : 2 câbles.</li><li>PoCL : 12 V sur les broches 1 et 26, retour sur 13 et 14.</li></ul>
+</div>
+<div class="page-nav">
+  <a class="btn" href="6-commande.html">Chapitre précédent</a>
+  <a class="btn primary" href="8-fpga.html">Chapitre suivant</a>
+</div>
+</main>
+<script src="../assets/app.js?v=6"></script>
+<script src="course.js?v=6"></script>
+<script src="../assets/demos-base.js?v=6"></script>
+<script src="demos-cl.js?v=6"></script>
+<footer class="site-footer">
+<p>Site d'apprentissage. Pour un vrai câblage, la référence reste la spécification Camera Link et la fiche technique de la caméra. Sources sur la page <a href="aide-memoire.html">Aide-mémoire</a>.</p>
+</footer>
+</body>
+</html>

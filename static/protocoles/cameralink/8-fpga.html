@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brancher sur un FPGA | Camera Link</title>
+<meta name="description" content="Passer du standard au schéma : quoi relier, dans quel sens, et quoi vérifier sur le PCB.">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css?v=6">
+<script>try{var t=JSON.parse(localStorage.getItem('proto:theme'));if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-file="8-fpga.html" data-root="../">
+<main class="single">
+<div class="hero">
+  <div class="kicker">Camera Link | Chapitre 8 sur 9</div>
+  <h1>Brancher sur un FPGA</h1>
+  <p class="goal">Passer du standard au schéma : quoi relier, dans quel sens, et quoi vérifier sur le PCB.</p>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt"></span></div>
+</div>
+<p class="muted">Dans ce chapitre, un FPGA prend la place du frame grabber.</p>
+<section class="step" data-id="deux-facons">
+<h2>Deux façons de recevoir la vidéo</h2>
+<p>Les 5 paires vidéo (X0 à X3 et Xclk) peuvent arriver sur une puce récepteur Channel Link, ou directement sur le FPGA.</p>
+<div class="demo" data-demo="fpga-options"></div>
+<div class="check" data-num="29" data-tol="0" data-unit="broches">
+<p class="q-text">Avec une puce récepteur, combien de broches du FPGA faut-il pour la vidéo, données et horloge comprises ?</p>
+<p class="why">La puce rend les 28 bits en parallèle, plus une horloge : 29 broches. En réception directe, 5 paires suffisent, donc 10 broches.</p>
+</div>
+</section>
+
+<section class="step" data-id="sens">
+<h2>Le sens de chaque paire</h2>
+<p>Chaque paire a un émetteur et un récepteur. Avant de dessiner le schéma, il faut savoir pour chacune si c'est une entrée ou une sortie du FPGA.</p>
+<div class="demo" data-demo="directions"></div>
+<div class="check" data-custom>
+<p class="q-text">Donner le sens des 11 paires, vu du FPGA.</p>
+<p class="why">Entrées : X0 à X3, Xclk et SerTFG. Sorties : CC1 à CC4 et SerTC. Chaque entrée a besoin d'une résistance de 100 Ω près du FPGA. Pour les sorties, la résistance est dans la caméra.</p>
+</div>
+</section>
+
+<section class="step" data-id="regles">
+<h2>Les règles sur le PCB</h2>
+<p>Une liste à cocher pour le schéma et le routage. Les cases cochées sont gardées dans le navigateur.</p>
+<ul class="todo" data-todo="cl-pcb">
+<li><span class="t">Paires de 100 Ω</span><span class="d">Les deux pistes d'une paire restent côte à côte, avec une largeur et un écart calculés pour 100 Ω en différentiel.</span></li>
+<li><span class="t">Une résistance de 100 Ω par paire reçue</span><span class="d">Entre + et -, le plus près possible des broches du récepteur. Certains FPGA l'ont à l'intérieur.</span></li>
+<li><span class="t">Même longueur dans une paire</span><span class="d">Sinon les deux fils ne changent plus en même temps et le parasite s'annule moins bien.</span></li>
+<li><span class="t">Même longueur entre les 5 paires vidéo</span><span class="d">X0 à X3 et Xclk doivent arriver ensemble : un bit dure 1,68 ns à 85 MHz.</span></li>
+<li><span class="t">Polarité vérifiée</span><span class="d">Pour chaque paire, + sur + et - sur -, avec le tableau du bon côté du connecteur.</span></li>
+<li><span class="t">Blindage à la masse</span><span class="d">Les 4 broches de blindage vont à la masse numérique. Côté frame grabber, le standard passe par une résistance de 0 Ω.</span></li>
+<li><span class="t">Paires inutilisées terminées</span><span class="d">Une paire d'entrée qui ne sert pas reçoit quand même sa résistance de 100 Ω.</span></li>
+</ul>
+<div class="demo" data-demo="skew-calc"></div>
+<div class="check" data-num="4" data-tol="0.15" data-unit="%" data-hint="Diviser 67 par 1680.">
+<p class="q-text">À 85 MHz, un bit dure environ 1680 ps. Un écart de 10 mm ajoute environ 67 ps. Quelle part d'un bit, à peu près ?</p>
+<p class="why">67 / 1680 = 4 %. C'est peu, mais ça s'ajoute au décalage du câble et des connecteurs.</p>
+</div>
+</section>
+
+<section class="step" data-id="banques">
+<h2>Les broches du FPGA</h2>
+<p>Toutes les broches d'un FPGA ne savent pas faire du LVDS. Elles sont regroupées en banques. Chaque banque a une tension d'alimentation et une liste de standards permis.</p>
+<p>Trois points à vérifier dans la documentation du FPGA :</p>
+<ul>
+<li>la banque accepte des entrées LVDS, pour X0 à X3, Xclk et SerTFG ;</li>
+<li>la banque sait aussi émettre en LVDS, pour CC1 à CC4 et SerTC ;</li>
+<li>la résistance de 100 Ω existe dans le FPGA, ou il faut la poser sur le PCB.</li>
+</ul>
+<div class="box"><span class="label">Exemple : PolarFire et PolarFire SoC</span>Les banques GPIO reçoivent et émettent en LVDS (LVDS25 à 2,5 V, LVDS33 à 3,3 V) et ont une résistance de 100 Ω interne, à activer. Les banques HSIO reçoivent seulement (LVDS18) et demandent une résistance externe.</div>
+<p>En réception directe, il reste deux choses à prévoir. Xclk doit arriver sur une broche d'horloge du FPGA. Et la logique doit retrouver le début des mots à partir de la forme de l'horloge (chapitre 4), parce que Camera Link n'envoie pas de motif de réglage.</p>
+<div class="check" data-answer="1">
+<p class="q-text">Sur un PolarFire, dans quel type de banque placer les sorties CC1 à CC4 ?</p>
+<ul class="opts"><li>HSIO</li><li>GPIO</li><li>N'importe laquelle</li></ul>
+<p class="why">Seules les banques GPIO émettent en LVDS. Une banque HSIO pourrait recevoir la vidéo, mais pas piloter la caméra.</p>
+</div>
+</section>
+<div class="chapter-end box key" hidden>
+  <span class="label">Chapitre terminé : à retenir</span>
+  <ul><li>Réception avec une puce (29 broches simples) ou directe (5 paires LVDS et de la logique 7:1).</li><li>Vu du FPGA : 6 entrées (X0 à X3, Xclk, SerTFG) et 5 sorties (CC1 à CC4, SerTC).</li><li>La résistance de 100 Ω va du côté qui reçoit.</li><li>Vérifier dans la documentation du FPGA quelles banques reçoivent et émettent en LVDS.</li></ul>
+</div>
+<div class="page-nav">
+  <a class="btn" href="7-cable.html">Chapitre précédent</a>
+  <a class="btn primary" href="9-pannes.html">Chapitre suivant</a>
+</div>
+</main>
+<script src="../assets/app.js?v=6"></script>
+<script src="course.js?v=6"></script>
+<script src="../assets/demos-base.js?v=6"></script>
+<script src="demos-cl.js?v=6"></script>
+<footer class="site-footer">
+<p>Site d'apprentissage. Pour un vrai câblage, la référence reste la spécification Camera Link et la fiche technique de la caméra. Sources sur la page <a href="aide-memoire.html">Aide-mémoire</a>.</p>
+</footer>
+</body>
+</html>

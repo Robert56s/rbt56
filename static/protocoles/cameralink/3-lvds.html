@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LVDS : la paire différentielle | Camera Link</title>
+<meta name="description" content="Comprendre comment une paire de fils transporte un bit très vite, sans craindre les parasites.">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css?v=6">
+<script>try{var t=JSON.parse(localStorage.getItem('proto:theme'));if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-file="3-lvds.html" data-root="../">
+<main class="single">
+<div class="hero">
+  <div class="kicker">Camera Link | Chapitre 3 sur 9</div>
+  <h1>LVDS : la paire différentielle</h1>
+  <p class="goal">Comprendre comment une paire de fils transporte un bit très vite, sans craindre les parasites.</p>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt"></span></div>
+</div>
+<section class="step" data-id="paire">
+<h2>Deux fils pour un seul signal</h2>
+<p>LVDS veut dire Low-Voltage Differential Signaling. Chaque signal utilise deux fils, appelés une paire : le fil + et le fil -.</p>
+<p>Quand le bit vaut 1, le fil + est plus haut que le fil -. Quand il vaut 0, c'est l'inverse. Le récepteur ne regarde que la différence entre les deux.</p>
+<div class="demo" data-demo="diff-pair"></div>
+<p>L'écart est petit : environ 0,35 V, autour de 1,2 V. Une petite variation de tension se fait vite, et c'est ce qui permet des centaines de Mbit/s sur une paire.</p>
+<div class="check" data-num="0.35" data-tol="0.03" data-unit="V" data-hint="Soustraire la tension du fil - de celle du fil +.">
+<p class="q-text">Le fil + est à 1,375 V et le fil - à 1,025 V. Quelle différence voit le récepteur ?</p>
+<p class="why">1,375 - 1,025 = 0,35 V. La différence est positive : le bit vaut 1.</p>
+</div>
+</section>
+
+<section class="step" data-id="bruit">
+<h2>Le parasite s'annule</h2>
+<p>Un câble capte des parasites : moteurs, radio, alimentations à découpage. Sur un fil seul, le parasite s'ajoute au signal et peut faire lire un 0 à la place d'un 1.</p>
+<p>Dans une paire, les deux fils sont collés l'un à l'autre : torsadés dans un câble, côte à côte sur un PCB. Le parasite touche les deux de la même façon, et il disparaît quand le récepteur fait la différence.</p>
+<div class="demo" data-demo="noise"></div>
+<div class="box warn"><span class="label">Limite</span>Ça ne marche que si le parasite est le même sur les deux fils. Deux fils éloignés l'un de l'autre ne se protègent plus.</div>
+<div class="check" data-num="0.35" data-tol="0.03" data-unit="V" data-hint="Ajouter 0,2 V aux deux fils, puis refaire la soustraction.">
+<p class="q-text">Une paire porte +0,35 V de différence. Un parasite ajoute 0,2 V sur chacun des deux fils. Quelle différence voit le récepteur ?</p>
+<p class="why">(V+ + 0,2) - (V- + 0,2) = V+ - V- = 0,35 V. Le parasite commun n'a aucun effet.</p>
+</div>
+</section>
+
+<section class="step" data-id="terminaison">
+<h2>La résistance de 100 Ω</h2>
+<p>L'émetteur LVDS ne pousse pas une tension, il pousse un courant : environ 3,5 mA, qui part par un fil et revient par l'autre.</p>
+<p>Au bout de la paire, du côté du récepteur, une résistance de 100 Ω relie les deux fils. Le courant la traverse et crée la tension que le récepteur mesure.</p>
+<div class="demo" data-demo="termination"></div>
+<p>100 Ω, c'est aussi l'impédance du câble. Quand la résistance est égale à l'impédance, le signal est absorbé au bout du câble au lieu de rebondir vers l'émetteur.</p>
+<div class="check" data-answer="1">
+<p class="q-text">Où se place la résistance de 100 Ω ?</p>
+<ul class="opts"><li>Entre les deux fils, du côté de l'émetteur</li><li>Entre les deux fils, du côté du récepteur</li><li>Entre chaque fil et la masse</li></ul>
+<p class="why">Une seule résistance par paire, entre le fil + et le fil -, le plus près possible des broches du récepteur.</p>
+</div>
+</section>
+
+<section class="step" data-id="polarite">
+<h2>Le sens de la paire compte</h2>
+<p>Le fil + et le fil - ne sont pas interchangeables. S'ils sont croisés entre l'émetteur et le récepteur, la différence change de signe.</p>
+<div class="demo" data-demo="diff-pair" data-swap="1"></div>
+<div class="check" data-answer="2">
+<p class="q-text">Sur un PCB, les fils + et - d'une paire sont inversés. Quel est le résultat ?</p>
+<ul class="opts"><li>Le récepteur est détruit</li><li>Le signal est deux fois plus faible</li><li>Tous les bits de cette paire sont inversés</li></ul>
+<p class="why">Rien ne brûle, mais chaque 1 devient 0 et chaque 0 devient 1. Le chapitre 9 montre ce que ça donne sur une image.</p>
+</div>
+</section>
+<div class="chapter-end box key" hidden>
+  <span class="label">Chapitre terminé : à retenir</span>
+  <ul><li>LVDS : deux fils par signal, environ 0,35 V d'écart autour de 1,2 V.</li><li>Le récepteur lit la différence. Un parasite commun aux deux fils s'annule.</li><li>L'émetteur envoie 3,5 mA. Une résistance de 100 Ω, côté récepteur, en fait une tension et absorbe le signal.</li><li>Inverser + et - inverse tous les bits de la paire.</li></ul>
+</div>
+<div class="page-nav">
+  <a class="btn" href="2-vitesse.html">Chapitre précédent</a>
+  <a class="btn primary" href="4-channel-link.html">Chapitre suivant</a>
+</div>
+</main>
+<script src="../assets/app.js?v=6"></script>
+<script src="course.js?v=6"></script>
+<script src="../assets/demos-base.js?v=6"></script>
+<script src="demos-cl.js?v=6"></script>
+<footer class="site-footer">
+<p>Site d'apprentissage. Pour un vrai câblage, la référence reste la spécification Camera Link et la fiche technique de la caméra. Sources sur la page <a href="aide-memoire.html">Aide-mémoire</a>.</p>
+</footer>
+</body>
+</html>

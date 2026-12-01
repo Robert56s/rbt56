@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les 28 bits de Camera Link | Camera Link</title>
+<meta name="description" content="Savoir ce que contient chacun des 28 bits et comment le récepteur reconstruit une image.">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css?v=6">
+<script>try{var t=JSON.parse(localStorage.getItem('proto:theme'));if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-file="5-signaux.html" data-root="../">
+<main class="single">
+<div class="hero">
+  <div class="kicker">Camera Link | Chapitre 5 sur 9</div>
+  <h1>Les 28 bits de Camera Link</h1>
+  <p class="goal">Savoir ce que contient chacun des 28 bits et comment le récepteur reconstruit une image.</p>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt"></span></div>
+</div>
+<section class="step" data-id="ports">
+<h2>24 bits d'image et 4 bits de synchro</h2>
+<p>Channel Link transporte 28 bits sans savoir ce qu'ils veulent dire. Camera Link donne un rôle à chacun.</p>
+<p>24 bits portent l'image, rangés en trois ports de 8 bits : A, B et C. Les 4 autres sont des signaux de synchro : LVAL, FVAL, DVAL et un bit de réserve (Spare).</p>
+<div class="demo" data-demo="ports"></div>
+<div class="check" data-answer="2">
+<p class="q-text">Sur quelle paire voyagent LVAL, FVAL et DVAL ?</p>
+<ul class="opts"><li>X0</li><li>X1</li><li>X2</li><li>X3</li></ul>
+<p class="why">Les trois sont sur X2. Si cette paire a un problème, le récepteur perd toute la synchro.</p>
+</div>
+</section>
+
+<section class="step" data-id="formats">
+<h2>Ranger un pixel dans les ports</h2>
+<p>Un pixel de 8 bits tient dans le port A. Un pixel plus large déborde sur le port B. Une caméra couleur utilise un port par couleur.</p>
+<div class="demo" data-demo="pixel-format"></div>
+<p>Le standard fixe ce rangement pour les formats courants. La fiche technique de la caméra dit lequel elle utilise.</p>
+<div class="check" data-answer="1">
+<p class="q-text">Pixel de 12 bits. Où sont ses bits 8 à 11 ?</p>
+<ul class="opts"><li>A4 à A7</li><li>B0 à B3</li><li>C0 à C3</li></ul>
+<p class="why">Les bits 0 à 7 remplissent le port A. Les 4 suivants vont au début du port B.</p>
+</div>
+</section>
+
+<section class="step" data-id="synchro">
+<h2>LVAL et FVAL découpent l'image</h2>
+<p>LVAL (Line Valid) vaut 1 pendant qu'une ligne passe : chaque coup d'horloge est alors un pixel. FVAL (Frame Valid) vaut 1 du début à la fin d'une image.</p>
+<p>Entre deux lignes, LVAL retombe à 0 pendant quelques coups d'horloge. La caméra continue d'envoyer des bits, mais ils ne veulent rien dire.</p>
+<div class="demo" data-demo="frame-timing"></div>
+<p>DVAL (Data Valid) vaut 1 quand la donnée est valide. Il sert aux caméras qui n'ont pas un pixel prêt à chaque coup d'horloge. Beaucoup de récepteurs ne le regardent pas.</p>
+<div class="check" data-answer="1">
+<p class="q-text">FVAL = 1 et LVAL = 0. Que fait le récepteur ?</p>
+<ul class="opts"><li>Il enregistre un pixel noir</li><li>Il ignore les données : c'est la pause entre deux lignes</li><li>Il termine l'image</li></ul>
+<p class="why">L'image est en cours (FVAL = 1), mais aucune ligne ne passe (LVAL = 0). Les bits du port A ne comptent pas.</p>
+</div>
+</section>
+
+<section class="step" data-id="recepteur">
+<h2>Jouer le récepteur</h2>
+<p>Avec FVAL, LVAL et l'horloge, le récepteur trouve la taille de l'image tout seul. Personne n'a besoin de la lui donner.</p>
+<div class="demo" data-demo="frame-exercise"></div>
+<div class="check" data-custom>
+<p class="q-text">Trouver le nombre de lignes et le nombre de pixels par ligne de cette image.</p>
+<p class="why">Lignes = nombre de fois où LVAL monte pendant que FVAL = 1. Pixels par ligne = coups d'horloge pendant que LVAL = 1.</p>
+</div>
+</section>
+<div class="chapter-end box key" hidden>
+  <span class="label">Chapitre terminé : à retenir</span>
+  <ul><li>28 bits = ports A, B, C (24 bits d'image) + LVAL, FVAL, DVAL, Spare.</li><li>Un pixel de 8 bits va sur le port A. Les bits en plus vont sur le port B.</li><li>FVAL = 1 pendant une image. LVAL = 1 pendant une ligne : un pixel par coup d'horloge.</li><li>LVAL, FVAL et DVAL voyagent tous sur la paire X2.</li></ul>
+</div>
+<div class="page-nav">
+  <a class="btn" href="4-channel-link.html">Chapitre précédent</a>
+  <a class="btn primary" href="6-commande.html">Chapitre suivant</a>
+</div>
+</main>
+<script src="../assets/app.js?v=6"></script>
+<script src="course.js?v=6"></script>
+<script src="../assets/demos-base.js?v=6"></script>
+<script src="demos-cl.js?v=6"></script>
+<footer class="site-footer">
+<p>Site d'apprentissage. Pour un vrai câblage, la référence reste la spécification Camera Link et la fiche technique de la caméra. Sources sur la page <a href="aide-memoire.html">Aide-mémoire</a>.</p>
+</footer>
+</body>
+</html>

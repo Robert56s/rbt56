@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script>if(location.pathname==='/protocoles/cameralink')location.replace('/protocoles/cameralink/');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camera Link | Protocoles de communication</title>
+<meta name="description" content="Cours interactif sur Camera Link : LVDS, Channel Link, les 28 bits, le connecteur et le branchement sur un FPGA.">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css?v=6">
+<script>try{var t=JSON.parse(localStorage.getItem('proto:theme'));if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-file="index.html" data-root="../">
+<main class="single">
+<div class="hero">
+  <div class="kicker">Protocole</div>
+  <h1>Camera Link</h1>
+  <p class="goal">Camera Link relie une caméra industrielle ou scientifique à la carte qui reçoit ses images, appelée frame grabber. Ce cours part de zéro et finit au branchement d'une caméra sur un FPGA.</p>
+  <p>Chaque chapitre avance par petites étapes : une idée, une démo à manipuler, une question. La progression est gardée dans le navigateur.</p>
+  <div class="progress" data-course><div class="bar"><i></i></div><span class="txt"></span></div>
+</div>
+
+<h3>Le lien complet, en une image</h3>
+<div class="demo">
+<div class="scroll">
+<svg viewBox="0 0 720 262" width="720" role="img" aria-label="Le lien Camera Link : 11 paires de fils entre la caméra et le récepteur">
+  <rect class="fillbox" x="8" y="14" width="170" height="236" rx="10"/>
+  <text x="93" y="38" text-anchor="middle" class="b">Caméra</text>
+  <rect class="softbox" x="24" y="54" width="138" height="34" rx="6"/><text x="93" y="76" text-anchor="middle">Capteur</text>
+  <rect class="softbox" x="24" y="100" width="138" height="50" rx="6"/><text x="93" y="121" text-anchor="middle">28 bits : image</text><text x="93" y="138" text-anchor="middle">+ LVAL, FVAL, DVAL</text>
+  <rect class="softbox" x="24" y="162" width="138" height="34" rx="6"/><text x="93" y="184" text-anchor="middle">Sérialiseur 7:1</text>
+  <rect class="fillbox" x="542" y="14" width="170" height="236" rx="10"/>
+  <text x="627" y="38" text-anchor="middle" class="b">Récepteur</text>
+  <text x="627" y="54" text-anchor="middle" class="mut">frame grabber ou FPGA</text>
+  <rect class="softbox" x="558" y="70" width="138" height="34" rx="6"/><text x="627" y="92" text-anchor="middle">Résistances 100 Ω</text>
+  <rect class="softbox" x="558" y="116" width="138" height="34" rx="6"/><text x="627" y="138" text-anchor="middle">Désérialiseur</text>
+  <rect class="softbox" x="558" y="162" width="138" height="34" rx="6"/><text x="627" y="184" text-anchor="middle">Image reconstruite</text>
+  <text x="360" y="52" text-anchor="middle">X0 à X3 : 4 paires de données</text>
+  <line class="wave s0" x1="178" y1="62" x2="532" y2="62" style="stroke-width:5"/><path class="f0" d="M542,62 l-12,-7 v14 z"/>
+  <text x="360" y="90" text-anchor="middle">Xclk : 1 paire d'horloge</text>
+  <line class="wave sclk" x1="178" y1="100" x2="532" y2="100"/><path class="fclk" d="M542,100 l-12,-6 v12 z"/>
+  <text x="360" y="128" text-anchor="middle">SerTFG : réponses de la caméra</text>
+  <line class="wave s1" x1="178" y1="138" x2="532" y2="138"/><path class="f1" d="M542,138 l-12,-6 v12 z"/>
+  <text x="360" y="174" text-anchor="middle">SerTC : réglages vers la caméra</text>
+  <line class="wave s1" x1="188" y1="184" x2="542" y2="184"/><path class="f1" d="M178,184 l12,-6 v12 z"/>
+  <text x="360" y="216" text-anchor="middle">CC1 à CC4 : 4 paires de commande</text>
+  <line class="wave s2" x1="188" y1="226" x2="542" y2="226" style="stroke-width:5"/><path class="f2" d="M178,226 l12,-7 v14 z"/>
+</svg>
+</div>
+<p class="note">11 paires de fils. Les images vont de la caméra vers le récepteur. Les commandes vont dans l'autre sens.</p>
+</div>
+
+<h3>Les chapitres</h3>
+<div class="cards">
+  <a class="card" href="1-image.html" data-chap="1-image.html">
+    <div class="kicker">Chapitre 1</div>
+    <h3>Une image, ce sont des bits</h3>
+    <p>Pixels, lignes et débit : combien de bits par seconde sortent d'une caméra.</p>
+    <div class="prog"></div>
+  </a>
+  <a class="card" href="2-vitesse.html" data-chap="2-vitesse.html">
+    <div class="kicker">Chapitre 2</div>
+    <h3>Envoyer des bits vite</h3>
+    <p>Série ou parallèle, le rôle de l'horloge, et ce qui limite le nombre de fils.</p>
+    <div class="prog"></div>
+  </a>
+  <a class="card" href="3-lvds.html" data-chap="3-lvds.html">
+    <div class="kicker">Chapitre 3</div>
+    <h3>LVDS : la paire différentielle</h3>
+    <p>Deux fils pour un signal : pourquoi c'est rapide et pourquoi les parasites s'annulent.</p>
+    <div class="prog"></div>
+  </a>
+  <a class="card" href="4-channel-link.html" data-chap="4-channel-link.html">
+    <div class="kicker">Chapitre 4</div>
+    <h3>Channel Link : 28 bits sur 5 paires</h3>
+    <p>La sérialisation 7:1 : comment 28 signaux tiennent sur 4 paires de données et 1 paire d'horloge.</p>
+    <div class="prog"></div>
+  </a>
+  <a class="card" href="5-signaux.html" data-chap="5-signaux.html">
+    <div class="kicker">Chapitre 5</div>
+    <h3>Les 28 bits de Camera Link</h3>
+    <p>Les ports A, B et C, puis LVAL et FVAL : comment le récepteur reconstruit l'image.</p>
+    <div class="prog"></div>
+  </a>
+  <a class="card" href="6-commande.html" data-chap="6-commande.html">
+    <div class="kicker">Chapitre 6</div>
+    <h3>Parler à la caméra</h3>
+    <p>Les fils qui vont dans l'autre sens : les lignes CC et la liaison série.</p>
+    <div class="prog"></div>
+  </a>
+  <a class="card" href="7-cable.html" data-chap="7-cable.html">
+    <div class="kicker">Chapitre 7</div>
+    <h3>Câble et connecteur</h3>
+    <p>Les 11 paires du câble, le connecteur à 26 broches et le piège des deux brochages.</p>
+    <div class="prog"></div>
+  </a>
+  <a class="card" href="8-fpga.html" data-chap="8-fpga.html">
+    <div class="kicker">Chapitre 8</div>
+    <h3>Brancher sur un FPGA</h3>
+    <p>Du standard au schéma : quoi relier, dans quel sens, et quoi vérifier sur le PCB.</p>
+    <div class="prog"></div>
+  </a>
+  <a class="card" href="9-pannes.html" data-chap="9-pannes.html">
+    <div class="kicker">Chapitre 9</div>
+    <h3>Laboratoire de pannes</h3>
+    <p>Tout mettre ensemble : voir ce que chaque erreur de câblage fait à l'image, puis le quiz final.</p>
+    <div class="prog"></div>
+  </a>
+</div>
+<div class="cards">
+  <a class="card" href="aide-memoire.html">
+    <div class="kicker">Référence</div>
+    <h3>Aide-mémoire</h3>
+    <p>Les tables du standard sur une page : les 28 bits, le brochage des deux côtés, les chiffres à connaître et les sources.</p>
+  </a>
+</div>
+</main>
+<script src="../assets/app.js?v=6"></script>
+<script src="course.js?v=6"></script>
+<script src="../assets/demos-base.js?v=6"></script>
+<script src="demos-cl.js?v=6"></script>
+<footer class="site-footer">
+<p>Site d'apprentissage. Pour un vrai câblage, la référence reste la spécification Camera Link et la fiche technique de la caméra. Sources sur la page <a href="aide-memoire.html">Aide-mémoire</a>.</p>
+</footer>
+</body>
+</html>

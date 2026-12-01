@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Envoyer des bits vite | Camera Link</title>
+<meta name="description" content="Comprendre les deux façons d'aller vite, plus de fils ou des fils plus rapides, et ce que l'horloge impose.">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css?v=6">
+<script>try{var t=JSON.parse(localStorage.getItem('proto:theme'));if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-file="2-vitesse.html" data-root="../">
+<main class="single">
+<div class="hero">
+  <div class="kicker">Camera Link | Chapitre 2 sur 9</div>
+  <h1>Envoyer des bits vite</h1>
+  <p class="goal">Comprendre les deux façons d'aller vite, plus de fils ou des fils plus rapides, et ce que l'horloge impose.</p>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt"></span></div>
+</div>
+<section class="step" data-id="serie-parallele">
+<h2>Série ou parallèle</h2>
+<p>En série, un seul fil porte les bits l'un après l'autre. En parallèle, plusieurs fils portent chacun un bit au même instant.</p>
+<div class="demo" data-demo="serial-parallel"></div>
+<p>Avec la même horloge, 8 fils en parallèle transportent 8 fois plus de bits qu'un seul fil.</p>
+<div class="check" data-num="40" data-tol="0" data-unit="Mbit/s" data-hint="Combien de bits passent à chaque coup d'horloge ?">
+<p class="q-text">Horloge à 10 MHz et 4 fils de données en parallèle. Quel débit ?</p>
+<p class="why">4 bits à chaque coup d'horloge, 10 millions de coups par seconde : 40 Mbit/s.</p>
+</div>
+</section>
+
+<section class="step" data-id="horloge">
+<h2>L'horloge dit quand lire</h2>
+<p>Un fil de données change sans arrêt. Le récepteur doit savoir à quel instant sa valeur est bonne. Un fil à part, l'horloge, donne ce signal : à chaque front montant, le récepteur lit.</p>
+<p>Tout repose sur une condition : la donnée doit être stable au moment du front.</p>
+<div class="demo" data-demo="clock-sampling"></div>
+<div class="check" data-answer="1">
+<p class="q-text">Les données arrivent avec une demi-période de retard sur l'horloge. Que se passe-t-il ?</p>
+<ul class="opts"><li>Rien, le récepteur attend les données</li><li>Le récepteur lit pendant que le fil change : la valeur est incertaine</li><li>Le récepteur lit chaque bit deux fois</li></ul>
+<p class="why">Le front d'horloge tombe sur les changements du fil. Avec encore plus de retard, le récepteur lit même le bit précédent. Un fil plus long que les autres crée exactement ce retard.</p>
+</div>
+</section>
+
+<section class="step" data-id="trop-de-fils">
+<h2>Pourquoi ne pas mettre 28 fils</h2>
+<p>Camera Link doit transporter 28 signaux pour chaque pixel : 24 bits d'image et 4 signaux de synchro (chapitre 5).</p>
+<p>En parallèle direct, il faudrait 28 fils, et même le double avec la technique anti-parasite du chapitre 3. Le câble et le connecteur seraient gros. Surtout, les fils n'ont jamais exactement la même longueur : les bits n'arrivent pas tous en même temps, et plus il y a de fils, plus cet écart est dur à tenir.</p>
+<p>Camera Link fait le choix inverse : peu de fils, mais chacun 7 fois plus rapide (chapitre 4).</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Parallèle direct</th><th>Camera Link</th></tr></thead>
+<tbody>
+<tr><td>Fils pour les 28 signaux</td><td class="num">56</td><td class="num">8</td></tr>
+<tr><td>Fils pour l'horloge</td><td class="num">2</td><td class="num">2</td></tr>
+<tr><td>Bits par fil et par pixel</td><td class="num">1</td><td class="num">7</td></tr>
+</tbody></table></div>
+<div class="check" data-num="56" data-tol="0" data-unit="fils">
+<p class="q-text">28 signaux, 2 fils par signal, sans sérialiser. Combien de fils, sans compter l'horloge ?</p>
+<p class="why">28 x 2 = 56 fils. Camera Link en utilise 8 pour la même information.</p>
+</div>
+</section>
+<div class="chapter-end box key" hidden>
+  <span class="label">Chapitre terminé : à retenir</span>
+  <ul><li>Deux façons d'aller vite : plus de fils en parallèle, ou des fils plus rapides.</li><li>L'horloge dit quand lire. La donnée doit être stable à chaque front.</li><li>Un écart de longueur entre les fils décale les bits par rapport à l'horloge.</li></ul>
+</div>
+<div class="page-nav">
+  <a class="btn" href="1-image.html">Chapitre précédent</a>
+  <a class="btn primary" href="3-lvds.html">Chapitre suivant</a>
+</div>
+</main>
+<script src="../assets/app.js?v=6"></script>
+<script src="course.js?v=6"></script>
+<script src="../assets/demos-base.js?v=6"></script>
+<script src="demos-cl.js?v=6"></script>
+<footer class="site-footer">
+<p>Site d'apprentissage. Pour un vrai câblage, la référence reste la spécification Camera Link et la fiche technique de la caméra. Sources sur la page <a href="aide-memoire.html">Aide-mémoire</a>.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Une image, ce sont des bits | Camera Link</title>
+<meta name="description" content="Savoir combien de bits par seconde sortent d'une caméra, et pourquoi un lien lent ne suffit pas.">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css?v=6">
+<script>try{var t=JSON.parse(localStorage.getItem('proto:theme'));if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-file="1-image.html" data-root="../">
+<main class="single">
+<div class="hero">
+  <div class="kicker">Camera Link | Chapitre 1 sur 9</div>
+  <h1>Une image, ce sont des bits</h1>
+  <p class="goal">Savoir combien de bits par seconde sortent d'une caméra, et pourquoi un lien lent ne suffit pas.</p>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt"></span></div>
+</div>
+<section class="step" data-id="pixel">
+<h2>Un pixel est un nombre</h2>
+<p>Un capteur d'image est une grille de petites cases, les pixels. Chaque pixel mesure la lumière qu'il reçoit et donne un nombre.</p>
+<p>Ce nombre est écrit en binaire. Avec n bits, il peut prendre 2 puissance n valeurs.</p>
+<div class="demo" data-demo="gray-levels"></div>
+<div class="check" data-answer="2">
+<p class="q-text">Combien de niveaux de gris avec 12 bits par pixel ?</p>
+<ul class="opts"><li>256</li><li>1024</li><li>4096</li></ul>
+<p class="why">2 puissance 12 = 4096. Les caméras scientifiques utilisent souvent 12, 14 ou 16 bits pour distinguer de petites différences de lumière.</p>
+</div>
+</section>
+
+<section class="step" data-id="balayage">
+<h2>Une image s'envoie ligne par ligne</h2>
+<p>Un câble ne peut pas transporter toute la grille d'un coup. La caméra envoie les pixels un après l'autre : la première ligne de gauche à droite, puis la deuxième, et ainsi de suite.</p>
+<div class="demo" data-demo="scan-order"></div>
+<p>Le récepteur reçoit donc une longue file de nombres. Pour refaire l'image, il doit aussi savoir où commence chaque ligne et où commence chaque image. Camera Link a deux signaux pour ça, vus au chapitre 5.</p>
+<div class="check" data-answer="0">
+<p class="q-text">L'image fait 8 pixels de large. Quel pixel part juste après le 8e ?</p>
+<ul class="opts"><li>Le premier de la ligne 2</li><li>Le dernier de la ligne 2</li><li>Le deuxième de la ligne 1</li></ul>
+<p class="why">La ligne 1 est finie après 8 pixels. La caméra reprend à gauche, sur la ligne 2.</p>
+</div>
+</section>
+
+<section class="step" data-id="debit">
+<h2>Le débit : combien de bits par seconde</h2>
+<p>Le débit d'une caméra se calcule avec une seule multiplication :</p>
+<div class="box"><span class="label">Formule</span>débit = largeur x hauteur x bits par pixel x images par seconde</div>
+<p>Exemple : 1024 x 1024 pixels, 16 bits, 30 images par seconde, soit environ 503 Mbit/s.</p>
+<div class="demo" data-demo="data-rate"></div>
+<p>Un lien UART, I2C ou SPI est très loin du compte. Camera Link existe pour ça : sortir des images à haut débit.</p>
+<div class="check" data-num="73.7" data-tol="0.02" data-unit="Mbit/s" data-hint="Calculer 640 x 480 x 8 x 30, puis diviser par 1 000 000.">
+<p class="q-text">Caméra de 640 x 480 pixels, 8 bits par pixel, 30 images par seconde. Quel débit ?</p>
+<p class="why">640 x 480 x 8 x 30 = 73 728 000 bit/s, soit environ 73,7 Mbit/s. C'est déjà trop pour un SPI ordinaire.</p>
+</div>
+</section>
+<div class="chapter-end box key" hidden>
+  <span class="label">Chapitre terminé : à retenir</span>
+  <ul><li>Un pixel est un nombre de n bits : 2 puissance n niveaux.</li><li>L'image part pixel par pixel, ligne par ligne.</li><li>Débit = largeur x hauteur x bits par pixel x images par seconde. On arrive vite à des centaines de Mbit/s.</li></ul>
+</div>
+<div class="page-nav">
+  <a class="btn" href="index.html">Plan du cours</a>
+  <a class="btn primary" href="2-vitesse.html">Chapitre suivant</a>
+</div>
+</main>
+<script src="../assets/app.js?v=6"></script>
+<script src="course.js?v=6"></script>
+<script src="../assets/demos-base.js?v=6"></script>
+<script src="demos-cl.js?v=6"></script>
+<footer class="site-footer">
+<p>Site d'apprentissage. Pour un vrai câblage, la référence reste la spécification Camera Link et la fiche technique de la caméra. Sources sur la page <a href="aide-memoire.html">Aide-mémoire</a>.</p>
+</footer>
+</body>
+</html>

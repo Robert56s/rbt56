@@ -107,6 +107,24 @@
 			</div>
 			<a class="btn" href="/inf1010/" rel="external">Open</a>
 		</li>
+		<li>
+			<span class="num">FR</span>
+			<div class="body">
+				<h2>Communication Protocols</h2>
+				<p>
+					How circuits talk to each other, one small step at a time: a short explanation, a demo to
+					play with, a question. First course: Camera Link, from LVDS pairs and 7:1 serialization
+					to the 26-pin connector, FPGA wiring and a fault lab.
+				</p>
+				<ul class="tags">
+					<li>electronics</li>
+					<li>protocols</li>
+					<li>camera link</li>
+					<li class="state">live</li>
+				</ul>
+			</div>
+			<a class="btn" href="/protocoles/" rel="external">Open</a>
+		</li>
 	</ol>
 </section>
 
