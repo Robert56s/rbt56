@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deux fils pour tout le monde | I2C</title>
+<meta name="description" content="Comprendre comment deux fils suffisent à relier un controller à plusieurs targets.">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css?v=7">
+<script>try{var t=JSON.parse(localStorage.getItem('proto:theme'));if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-file="1-bus.html" data-root="../">
+<main class="single">
+<div class="hero">
+  <div class="kicker">I2C | Chapitre 1 sur 7</div>
+  <h1>Deux fils pour tout le monde</h1>
+  <p class="goal">Comprendre comment deux fils suffisent à relier un controller à plusieurs targets.</p>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt"></span></div>
+</div>
+<section class="step" data-id="fils">
+<h2>SDA et SCL</h2>
+<p>I2C (Inter-Integrated Circuit) n'utilise que deux fils, partagés par tous les appareils : SDA (Serial Data) pour les données et SCL (Serial Clock) pour l'horloge.</p>
+<p>Un controller mène la discussion. Les autres appareils sont des targets. Les fiches techniques plus anciennes disent master et slave.</p>
+<div class="demo" data-demo="i2c-bus"></div>
+<div class="check" data-num="2" data-tol="0" data-unit="fils">
+<p class="q-text">Combien de fils de signal pour relier 1 controller à 10 targets en I2C ?</p>
+<p class="why">Toujours 2. Le prix à payer est ailleurs : il faut une adresse pour dire à qui on parle (chapitre 3).</p>
+</div>
+</section>
+
+<section class="step" data-id="drain">
+<h2>Tirer à 0 ou lâcher</h2>
+<p>Sur un fil partagé, deux sorties ordinaires qui ne sont pas d'accord se court-circuitent. I2C l'évite : une sortie I2C ne sait faire que deux choses, tirer la ligne à 0 ou la lâcher. Elle ne pousse jamais la ligne à 1. C'est une sortie à drain ouvert (open-drain).</p>
+<p>Le niveau 1 vient d'une résistance de rappel (pull-up) reliée à VDD.</p>
+<div class="demo" data-demo="i2c-opendrain"></div>
+<div class="check" data-answer="0">
+<p class="q-text">A lâche la ligne et B la tire à 0. Que vaut SDA ?</p>
+<ul class="opts"><li>0</li><li>1</li><li>Une tension entre les deux</li></ul>
+<p class="why">Dès qu'un seul appareil tire, la ligne est à 0. Elle ne vaut 1 que si tout le monde lâche.</p>
+</div>
+</section>
+
+<section class="step" data-id="repos">
+<h2>Au repos, tout est à 1</h2>
+<p>Quand personne ne parle, personne ne tire : SDA et SCL sont toutes les deux à 1. C'est l'état de repos du bus.</p>
+<p>Conséquence pratique : sans résistances de rappel, rien ne marche. Il en faut une sur SDA et une sur SCL, une seule fois pour tout le bus. C'est l'oubli le plus fréquent sur un premier montage.</p>
+<div class="check" data-answer="1">
+<p class="q-text">Un bus I2C sans aucune résistance de rappel. Que se passe-t-il ?</p>
+<ul class="opts"><li>Il marche, mais lentement</li><li>Les lignes ne remontent jamais franchement à 1 : aucune communication</li><li>Les targets sont détruites</li></ul>
+<p class="why">Personne ne sait pousser la ligne à 1. Sans résistance, elle reste à 0 ou flotte.</p>
+</div>
+</section>
+<div class="chapter-end box key" hidden>
+  <span class="label">Chapitre terminé : à retenir</span>
+  <ul><li>Deux fils partagés : SDA pour les données, SCL pour l'horloge.</li><li>Une sortie I2C tire à 0 ou lâche. Elle ne pousse jamais à 1.</li><li>Le niveau 1 vient des résistances de rappel : une sur SDA, une sur SCL.</li><li>Au repos, les deux lignes sont à 1.</li></ul>
+</div>
+<div class="page-nav">
+  <a class="btn" href="index.html">Plan du cours</a>
+  <a class="btn primary" href="2-trame.html">Chapitre suivant</a>
+</div>
+</main>
+<script src="../assets/app.js?v=7"></script>
+<script src="course.js?v=7"></script>
+<script src="../assets/demos-base.js?v=7"></script>
+<script src="demos-i2c.js?v=7"></script>
+<footer class="site-footer">
+<p>Site d'apprentissage. Pour un vrai montage, la référence reste la spécification I2C de NXP (UM10204) et la fiche technique de chaque puce. Voir aussi la page <a href="aide-memoire.html">Aide-mémoire</a>.</p>
+</footer>
+</body>
+</html>

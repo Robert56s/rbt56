@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start, bits, stop | I2C</title>
+<meta name="description" content="Lire une trame I2C sur un chronogramme : début, bits, accusé de réception, fin.">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css?v=7">
+<script>try{var t=JSON.parse(localStorage.getItem('proto:theme'));if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-file="2-trame.html" data-root="../">
+<main class="single">
+<div class="hero">
+  <div class="kicker">I2C | Chapitre 2 sur 7</div>
+  <h1>Start, bits, stop</h1>
+  <p class="goal">Lire une trame I2C sur un chronogramme : début, bits, accusé de réception, fin.</p>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt"></span></div>
+</div>
+<section class="step" data-id="regle">
+<h2>SDA ne change que quand SCL est à 0</h2>
+<p>La règle de base : pendant que SCL est à 1, SDA ne bouge pas et le récepteur la lit. Pendant que SCL est à 0, l'émetteur met SDA à la valeur du bit suivant.</p>
+<div class="demo" data-demo="i2c-rule"></div>
+<div class="check" data-answer="0">
+<p class="q-text">À quel moment le récepteur lit-il SDA ?</p>
+<ul class="opts"><li>Pendant que SCL est à 1</li><li>Pendant que SCL est à 0</li><li>Aux deux moments</li></ul>
+<p class="why">SCL à 1 : la donnée est stable, on la lit. SCL à 0 : la donnée a le droit de changer.</p>
+</div>
+</section>
+
+<section class="step" data-id="startstop">
+<h2>START et STOP cassent la règle exprès</h2>
+<p>Deux signaux violent la règle, et c'est ce qui les rend reconnaissables.</p>
+<ul>
+<li>START : SDA descend pendant que SCL est à 1.</li>
+<li>STOP : SDA remonte pendant que SCL est à 1.</li>
+</ul>
+<p>Le controller envoie un START pour prendre le bus et un STOP pour le rendre.</p>
+<div class="demo" data-demo="i2c-startstop"></div>
+<div class="check" data-custom>
+<p class="q-text">Dans le chronogramme ci-dessus, cliquer sur le START, puis sur le STOP.</p>
+<p class="why">Partout ailleurs, SDA ne change que pendant que SCL est à 0.</p>
+</div>
+</section>
+
+<section class="step" data-id="octet">
+<h2>Huit bits, puis un neuvième</h2>
+<p>Les données passent par octets, bit de poids fort en premier. Après les 8 bits, l'émetteur lâche SDA pendant un neuvième coup d'horloge : c'est au récepteur de répondre.</p>
+<div class="demo" data-demo="i2c-byte"></div>
+<div class="check" data-num="9" data-tol="0" data-unit="coups">
+<p class="q-text">Combien de coups d'horloge sur SCL pour un octet, réponse comprise ?</p>
+<p class="why">8 bits de données et 1 bit de réponse.</p>
+</div>
+</section>
+
+<section class="step" data-id="ack">
+<h2>ACK ou NACK</h2>
+<p>Si le récepteur a bien pris l'octet, il tire SDA à 0 pendant le neuvième coup : c'est un ACK (acknowledge). Si SDA reste à 1, c'est un NACK.</p>
+<p>Un NACK n'a pas besoin d'être envoyé. C'est ce qui arrive tout seul quand personne ne répond, puisque la résistance garde la ligne à 1.</p>
+<div class="demo" data-demo="i2c-byte" data-ack="1"></div>
+<div class="check" data-answer="1">
+<p class="q-text">Pendant le neuvième coup d'horloge, qui pilote SDA ?</p>
+<ul class="opts"><li>Celui qui vient d'envoyer l'octet</li><li>Celui qui vient de le recevoir</li><li>Toujours le controller</li></ul>
+<p class="why">Les rôles s'inversent pour un bit : l'émetteur lâche SDA et écoute la réponse du récepteur.</p>
+</div>
+</section>
+<div class="chapter-end box key" hidden>
+  <span class="label">Chapitre terminé : à retenir</span>
+  <ul><li>SCL à 1 : on lit SDA. SCL à 0 : SDA peut changer.</li><li>START : SDA descend pendant que SCL est à 1. STOP : SDA remonte pendant que SCL est à 1.</li><li>Un octet = 8 bits, bit de poids fort en premier, plus un neuvième bit de réponse.</li><li>ACK : le récepteur tire SDA à 0. NACK : SDA reste à 1.</li></ul>
+</div>
+<div class="page-nav">
+  <a class="btn" href="1-bus.html">Chapitre précédent</a>
+  <a class="btn primary" href="3-adresse.html">Chapitre suivant</a>
+</div>
+</main>
+<script src="../assets/app.js?v=7"></script>
+<script src="course.js?v=7"></script>
+<script src="../assets/demos-base.js?v=7"></script>
+<script src="demos-i2c.js?v=7"></script>
+<footer class="site-footer">
+<p>Site d'apprentissage. Pour un vrai montage, la référence reste la spécification I2C de NXP (UM10204) et la fiche technique de chaque puce. Voir aussi la page <a href="aide-memoire.html">Aide-mémoire</a>.</p>
+</footer>
+</body>
+</html>

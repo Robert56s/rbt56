@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quatre fils | SPI</title>
+<meta name="description" content="Connaître les quatre fils de SPI et ce que fait chacun.">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css?v=7">
+<script>try{var t=JSON.parse(localStorage.getItem('proto:theme'));if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-file="1-fils.html" data-root="../">
+<main class="single">
+<div class="hero">
+  <div class="kicker">SPI | Chapitre 1 sur 5</div>
+  <h1>Quatre fils</h1>
+  <p class="goal">Connaître les quatre fils de SPI et ce que fait chacun.</p>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt"></span></div>
+</div>
+<section class="step" data-id="roles">
+<h2>Un controller et des peripherals</h2>
+<p>SPI (Serial Peripheral Interface) relie un controller, souvent un microcontrôleur ou un FPGA, à un ou plusieurs peripherals : capteur, mémoire flash, convertisseur, écran.</p>
+<p>C'est toujours le controller qui décide quand parler, et c'est lui qui fabrique l'horloge. Les fiches techniques plus anciennes disent master et slave.</p>
+<div class="demo" data-demo="spi-wires"></div>
+<div class="check" data-answer="0">
+<p class="q-text">Qui fabrique l'horloge SCLK ?</p>
+<ul class="opts"><li>Le controller</li><li>Le peripheral</li><li>Celui qui a des données à envoyer</li></ul>
+<p class="why">Toujours le controller. Un peripheral ne peut rien envoyer tant que le controller ne lui donne pas des coups d'horloge.</p>
+</div>
+</section>
+
+<section class="step" data-id="cs">
+<h2>CS choisit à qui on parle</h2>
+<p>CS (Chip Select) est actif à 0. Tant qu'il est à 1, le peripheral fait comme s'il n'était pas là.</p>
+<div class="demo" data-demo="spi-cs"></div>
+<p>CS marque aussi le début et la fin d'un échange : il descend avant le premier bit et remonte après le dernier.</p>
+<div class="check" data-answer="1">
+<p class="q-text">CS est à 1. Que fait la sortie MISO du peripheral ?</p>
+<ul class="opts"><li>Elle reste à 0</li><li>Elle est en haute impédance, comme débranchée</li><li>Elle recopie MOSI</li></ul>
+<p class="why">C'est ce qui permet à plusieurs peripherals de partager le même fil MISO (chapitre 4).</p>
+</div>
+</section>
+
+<section class="step" data-id="octet">
+<h2>Un bit par coup d'horloge</h2>
+<p>À chaque période de SCLK, un bit passe sur MOSI. Le plus souvent, le bit de poids fort part en premier.</p>
+<div class="demo" data-demo="spi-byte"></div>
+<div class="check" data-num="24" data-tol="0" data-unit="périodes" data-hint="Un octet fait 8 bits.">
+<p class="q-text">Combien de périodes de SCLK pour envoyer 3 octets ?</p>
+<p class="why">3 x 8 = 24. SPI n'ajoute rien autour des données : pas de bit de start, pas de bit de stop.</p>
+</div>
+</section>
+<div class="chapter-end box key" hidden>
+  <span class="label">Chapitre terminé : à retenir</span>
+  <ul><li>SCLK : l'horloge, fabriquée par le controller.</li><li>MOSI : du controller vers le peripheral. MISO : dans l'autre sens.</li><li>CS à 0 : le peripheral écoute. CS à 1 : il ignore tout et libère MISO.</li><li>Un bit par période de SCLK, bit de poids fort en premier le plus souvent.</li></ul>
+</div>
+<div class="page-nav">
+  <a class="btn" href="index.html">Plan du cours</a>
+  <a class="btn primary" href="2-echange.html">Chapitre suivant</a>
+</div>
+</main>
+<script src="../assets/app.js?v=7"></script>
+<script src="course.js?v=7"></script>
+<script src="../assets/demos-base.js?v=7"></script>
+<script src="demos-spi.js?v=7"></script>
+<footer class="site-footer">
+<p>Site d'apprentissage. SPI n'a pas de standard officiel : la référence est toujours la fiche technique du peripheral. Voir aussi la page <a href="aide-memoire.html">Aide-mémoire</a>.</p>
+</footer>
+</body>
+</html>

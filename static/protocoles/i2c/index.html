@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script>if(location.pathname==='/protocoles/i2c')location.replace('/protocoles/i2c/');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I2C | Protocoles de communication</title>
+<meta name="description" content="Deux fils pour tout un bus : drain ouvert et résistances de rappel, START et STOP, adresses, ACK, lecture et écriture de registres, calcul des résistances.">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css?v=7">
+<script>try{var t=JSON.parse(localStorage.getItem('proto:theme'));if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-file="index.html" data-root="../">
+<main class="single">
+<div class="hero">
+  <div class="kicker">Protocole</div>
+  <h1>I2C</h1>
+  <p class="goal">I2C relie un microcontrôleur à des dizaines de puces avec seulement deux fils. Ce cours part du bus à drain ouvert et finit à la lecture d'un oscilloscope.</p>
+  <p>Chaque chapitre avance par petites étapes : une idée, une démo à manipuler, une question. La progression est gardée dans le navigateur.</p>
+  <div class="progress" data-course><div class="bar"><i></i></div><span class="txt"></span></div>
+</div>
+
+<h3>Les chapitres</h3>
+<div class="cards">
+  <a class="card" href="1-bus.html" data-chap="1-bus.html">
+    <div class="kicker">Chapitre 1</div>
+    <h3>Deux fils pour tout le monde</h3>
+    <p>SDA, SCL, le drain ouvert et les résistances de rappel.</p>
+    <div class="prog"></div>
+  </a>
+  <a class="card" href="2-trame.html" data-chap="2-trame.html">
+    <div class="kicker">Chapitre 2</div>
+    <h3>Start, bits, stop</h3>
+    <p>Lire un chronogramme I2C : START, les bits, ACK et STOP.</p>
+    <div class="prog"></div>
+  </a>
+  <a class="card" href="3-adresse.html" data-chap="3-adresse.html">
+    <div class="kicker">Chapitre 3</div>
+    <h3>L'adresse</h3>
+    <p>Sept bits d'adresse, un bit de sens, et les pièges des fiches techniques.</p>
+    <div class="prog"></div>
+  </a>
+  <a class="card" href="4-transactions.html" data-chap="4-transactions.html">
+    <div class="kicker">Chapitre 4</div>
+    <h3>Écrire et lire un registre</h3>
+    <p>Les deux échanges que presque toutes les puces utilisent, et le START répété.</p>
+    <div class="prog"></div>
+  </a>
+  <a class="card" href="5-electrique.html" data-chap="5-electrique.html">
+    <div class="kicker">Chapitre 5</div>
+    <h3>Résistances et vitesse</h3>
+    <p>Choisir les résistances de rappel, les vitesses du bus, les tensions.</p>
+    <div class="prog"></div>
+  </a>
+  <a class="card" href="6-avance.html" data-chap="6-avance.html">
+    <div class="kicker">Chapitre 6</div>
+    <h3>Quand ça se complique</h3>
+    <p>Une target qui ralentit l'horloge, deux controllers, un bus bloqué.</p>
+    <div class="prog"></div>
+  </a>
+  <a class="card" href="7-pannes.html" data-chap="7-pannes.html">
+    <div class="kicker">Chapitre 7</div>
+    <h3>Laboratoire de pannes</h3>
+    <p>Reconnaître les pannes à l'oscilloscope, puis le quiz final.</p>
+    <div class="prog"></div>
+  </a>
+</div>
+<div class="cards">
+  <a class="card" href="aide-memoire.html">
+    <div class="kicker">Référence</div>
+    <h3>Aide-mémoire</h3>
+    <p>I2C sur une page : les chiffres du standard, le calcul des résistances, les adresses, les symptômes de panne.</p>
+  </a>
+</div>
+<div class="page-nav">
+  <a class="btn" href="../index.html">Tous les protocoles</a>
+</div>
+</main>
+<script src="../assets/app.js?v=7"></script>
+<script src="course.js?v=7"></script>
+<script src="../assets/demos-base.js?v=7"></script>
+<script src="demos-i2c.js?v=7"></script>
+<footer class="site-footer">
+<p>Site d'apprentissage. Pour un vrai montage, la référence reste la spécification I2C de NXP (UM10204) et la fiche technique de chaque puce. Voir aussi la page <a href="aide-memoire.html">Aide-mémoire</a>.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quand ça se complique | I2C</title>
+<meta name="description" content="Connaître trois situations qui surprennent : une target lente, deux controllers, un bus bloqué.">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css?v=7">
+<script>try{var t=JSON.parse(localStorage.getItem('proto:theme'));if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-file="6-avance.html" data-root="../">
+<main class="single">
+<div class="hero">
+  <div class="kicker">I2C | Chapitre 6 sur 7</div>
+  <h1>Quand ça se complique</h1>
+  <p class="goal">Connaître trois situations qui surprennent : une target lente, deux controllers, un bus bloqué.</p>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt"></span></div>
+</div>
+<section class="step" data-id="etirement">
+<h2>Une target peut ralentir l'horloge</h2>
+<p>SCL est aussi à drain ouvert. Une target qui a besoin de temps peut donc garder SCL à 0 après un coup d'horloge : c'est le clock stretching. Le controller doit vérifier que SCL est bien remontée avant de continuer.</p>
+<div class="demo" data-demo="i2c-stretch"></div>
+<div class="check" data-answer="1">
+<p class="q-text">Comment une target peut-elle retenir une horloge fabriquée par le controller ?</p>
+<ul class="opts"><li>En envoyant un NACK</li><li>SCL est à drain ouvert : il lui suffit de la tirer à 0</li><li>En coupant son alimentation</li></ul>
+<p class="why">Le controller ne fait que lâcher SCL. Si quelqu'un d'autre la tire, elle reste à 0.</p>
+</div>
+</section>
+
+<section class="step" data-id="arbitrage">
+<h2>Deux controllers</h2>
+<p>Rien n'interdit deux controllers sur le même bus. S'ils commencent en même temps, chacun relit SDA après chaque bit. Celui qui envoie un 1 et lit un 0 comprend qu'un autre parle, et se retire.</p>
+<p>Aucun bit n'est abîmé : le gagnant ne remarque rien. C'est l'arbitrage.</p>
+<div class="demo" data-demo="i2c-arbitration"></div>
+<div class="check" data-answer="0">
+<p class="q-text">Deux controllers envoient en même temps. Lequel perd ?</p>
+<ul class="opts"><li>Le premier qui envoie un 1 pendant que l'autre envoie un 0</li><li>Le premier qui envoie un 0</li><li>Celui qui a démarré en dernier</li></ul>
+<p class="why">Un 0 gagne toujours sur la ligne. Celui qui voulait un 1 voit que la ligne ne lui obéit pas.</p>
+</div>
+</section>
+
+<section class="step" data-id="blocage">
+<h2>Un bus bloqué</h2>
+<p>Si le controller redémarre au milieu d'une lecture, la target ne le sait pas. Elle attend la suite des coups d'horloge et peut tenir SDA à 0 indéfiniment. Le controller, lui, ne peut plus faire de START.</p>
+<p>Le remède prévu par le standard : envoyer des coups d'horloge sur SCL jusqu'à ce que SDA remonte, 9 au plus, puis un STOP.</p>
+<div class="demo" data-demo="i2c-stuck"></div>
+<div class="check" data-num="9" data-tol="0" data-unit="coups">
+<p class="q-text">Combien de coups d'horloge au plus pour que la target lâche SDA ?</p>
+<p class="why">Un octet et sa réponse font 9 bits : après 9 coups, la target a forcément fini.</p>
+</div>
+</section>
+<div class="chapter-end box key" hidden>
+  <span class="label">Chapitre terminé : à retenir</span>
+  <ul><li>Clock stretching : une target garde SCL à 0 pour gagner du temps.</li><li>Arbitrage : celui qui envoie 1 et lit 0 se retire.</li><li>Bus bloqué avec SDA à 0 : jusqu'à 9 coups d'horloge, puis un STOP.</li></ul>
+</div>
+<div class="page-nav">
+  <a class="btn" href="5-electrique.html">Chapitre précédent</a>
+  <a class="btn primary" href="7-pannes.html">Chapitre suivant</a>
+</div>
+</main>
+<script src="../assets/app.js?v=7"></script>
+<script src="course.js?v=7"></script>
+<script src="../assets/demos-base.js?v=7"></script>
+<script src="demos-i2c.js?v=7"></script>
+<footer class="site-footer">
+<p>Site d'apprentissage. Pour un vrai montage, la référence reste la spécification I2C de NXP (UM10204) et la fiche technique de chaque puce. Voir aussi la page <a href="aide-memoire.html">Aide-mémoire</a>.</p>
+</footer>
+</body>
+</html>

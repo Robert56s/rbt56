@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un échange, pas un envoi | SPI</title>
+<meta name="description" content="Comprendre que SPI échange toujours un bit contre un bit, et ce que ça change pour lire une donnée.">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css?v=7">
+<script>try{var t=JSON.parse(localStorage.getItem('proto:theme'));if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-file="2-echange.html" data-root="../">
+<main class="single">
+<div class="hero">
+  <div class="kicker">SPI | Chapitre 2 sur 5</div>
+  <h1>Un échange, pas un envoi</h1>
+  <p class="goal">Comprendre que SPI échange toujours un bit contre un bit, et ce que ça change pour lire une donnée.</p>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt"></span></div>
+</div>
+<section class="step" data-id="anneau">
+<h2>Deux registres en anneau</h2>
+<p>Dans chaque appareil, il y a un registre à décalage. MOSI relie la sortie du registre du controller à l'entrée de celui du peripheral. MISO fait le chemin inverse. Les deux registres forment un anneau.</p>
+<p>À chaque coup d'horloge, chaque registre pousse un bit dehors et en reçoit un.</p>
+<div class="demo" data-demo="spi-ring"></div>
+<div class="check" data-answer="1">
+<p class="q-text">Après 8 coups d'horloge, que contient le registre du controller ?</p>
+<ul class="opts"><li>Son octet de départ</li><li>L'octet qui était dans le peripheral</li><li>Des zéros</li></ul>
+<p class="why">Les deux octets ont changé de place. SPI ne sait faire que ça : échanger.</p>
+</div>
+</section>
+
+<section class="step" data-id="lire">
+<h2>Pour lire, il faut envoyer</h2>
+<p>Le peripheral ne peut sortir un bit que si le controller en pousse un. Pour lire une valeur, le controller envoie donc des octets sans importance, juste pour faire tourner l'horloge.</p>
+<p>Un échange typique : un octet de commande, puis un octet vide pendant lequel le peripheral répond.</p>
+<div class="demo" data-demo="spi-read"></div>
+<div class="check" data-answer="1">
+<p class="q-text">Pendant que le controller envoie l'octet de commande, que reçoit-il sur MISO ?</p>
+<ul class="opts"><li>La réponse</li><li>Rien d'utile : le peripheral ne sait pas encore ce qu'on lui demande</li><li>Un accusé de réception</li></ul>
+<p class="why">Le peripheral doit d'abord recevoir la commande en entier. Et SPI n'a pas d'accusé de réception : le controller ne sait pas si quelqu'un l'écoute.</p>
+</div>
+</section>
+
+<section class="step" data-id="compter">
+<h2>Compter les coups d'horloge</h2>
+<p>Un échange complet tient entre une descente et une remontée de CS. Sa longueur dépend du peripheral : commande, adresse, données.</p>
+<div class="demo" data-demo="spi-clocks"></div>
+<div class="check" data-num="64" data-tol="0" data-unit="coups" data-hint="Additionner les octets, puis multiplier par 8.">
+<p class="q-text">Lire 4 octets dans une mémoire : 1 octet de commande, 3 octets d'adresse, puis les 4 octets de données. Combien de coups d'horloge ?</p>
+<p class="why">1 + 3 + 4 = 8 octets, donc 64 coups d'horloge.</p>
+</div>
+</section>
+<div class="chapter-end box key" hidden>
+  <span class="label">Chapitre terminé : à retenir</span>
+  <ul><li>Deux registres à décalage reliés en anneau : chaque coup d'horloge échange un bit.</li><li>Pour lire, le controller envoie des octets vides qui font tourner l'horloge.</li><li>SPI n'a pas d'accusé de réception.</li><li>Un échange = tout ce qui se passe pendant que CS est à 0.</li></ul>
+</div>
+<div class="page-nav">
+  <a class="btn" href="1-fils.html">Chapitre précédent</a>
+  <a class="btn primary" href="3-modes.html">Chapitre suivant</a>
+</div>
+</main>
+<script src="../assets/app.js?v=7"></script>
+<script src="course.js?v=7"></script>
+<script src="../assets/demos-base.js?v=7"></script>
+<script src="demos-spi.js?v=7"></script>
+<footer class="site-footer">
+<p>Site d'apprentissage. SPI n'a pas de standard officiel : la référence est toujours la fiche technique du peripheral. Voir aussi la page <a href="aide-memoire.html">Aide-mémoire</a>.</p>
+</footer>
+</body>
+</html>

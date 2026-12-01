@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Écrire et lire un registre | I2C</title>
+<meta name="description" content="Reconnaître les deux échanges que presque toutes les targets utilisent.">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css?v=7">
+<script>try{var t=JSON.parse(localStorage.getItem('proto:theme'));if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-file="4-transactions.html" data-root="../">
+<main class="single">
+<div class="hero">
+  <div class="kicker">I2C | Chapitre 4 sur 7</div>
+  <h1>Écrire et lire un registre</h1>
+  <p class="goal">Reconnaître les deux échanges que presque toutes les targets utilisent.</p>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt"></span></div>
+</div>
+<section class="step" data-id="ecrire">
+<h2>Écrire dans un registre</h2>
+<p>La plupart des targets sont organisées en registres numérotés. Pour écrire, le controller envoie trois octets à la suite : l'adresse de la target, le numéro du registre, la valeur.</p>
+<div class="demo" data-demo="i2c-transaction" data-mode="write"></div>
+<div class="check" data-num="3" data-tol="0" data-unit="ACK">
+<p class="q-text">Combien d'ACK la target envoie-t-elle pendant cette écriture ?</p>
+<p class="why">Un après chaque octet : l'adresse, le numéro du registre, la valeur.</p>
+</div>
+</section>
+
+<section class="step" data-id="lire">
+<h2>Lire un registre</h2>
+<p>Pour lire, il faut d'abord dire quel registre, donc écrire son numéro. Ensuite le controller envoie un nouveau START sans passer par un STOP : c'est un START répété. Il renvoie l'adresse, cette fois en lecture, et c'est la target qui pilote SDA.</p>
+<p>Après le dernier octet voulu, le controller répond NACK. C'est le signal pour que la target lâche SDA.</p>
+<div class="demo" data-demo="i2c-transaction" data-mode="read"></div>
+<div class="check" data-answer="1">
+<p class="q-text">Qui envoie le NACK à la fin d'une lecture, et pourquoi ?</p>
+<ul class="opts"><li>La target, parce qu'elle n'a plus de données</li><li>Le controller, pour dire à la target d'arrêter d'envoyer</li><li>Personne : un NACK est toujours une erreur</li></ul>
+<p class="why">En lecture, c'est le controller qui reçoit, donc c'est lui qui répond. Son NACK n'est pas une erreur : il veut dire "c'était le dernier".</p>
+</div>
+</section>
+
+<section class="step" data-id="decoder">
+<h2>Décoder le premier octet</h2>
+<p>Sur un oscilloscope, le premier octet après le START dit déjà presque tout : à qui le controller parle, et dans quel sens.</p>
+<div class="demo" data-demo="i2c-decode"></div>
+<div class="check" data-custom>
+<p class="q-text">Trouver l'adresse sur 7 bits et le sens de cet échange.</p>
+<p class="why">Les 7 premiers bits après le START forment l'adresse, bit de poids fort en premier. Le huitième est le sens. Le neuvième est l'ACK de la target.</p>
+</div>
+</section>
+<div class="chapter-end box key" hidden>
+  <span class="label">Chapitre terminé : à retenir</span>
+  <ul><li>Écrire : START, adresse en écriture, numéro du registre, valeur, STOP.</li><li>Lire : START, adresse en écriture, numéro du registre, START répété, adresse en lecture, données, STOP.</li><li>En lecture, le controller répond ACK pour continuer et NACK après le dernier octet.</li></ul>
+</div>
+<div class="page-nav">
+  <a class="btn" href="3-adresse.html">Chapitre précédent</a>
+  <a class="btn primary" href="5-electrique.html">Chapitre suivant</a>
+</div>
+</main>
+<script src="../assets/app.js?v=7"></script>
+<script src="course.js?v=7"></script>
+<script src="../assets/demos-base.js?v=7"></script>
+<script src="demos-i2c.js?v=7"></script>
+<footer class="site-footer">
+<p>Site d'apprentissage. Pour un vrai montage, la référence reste la spécification I2C de NXP (UM10204) et la fiche technique de chaque puce. Voir aussi la page <a href="aide-memoire.html">Aide-mémoire</a>.</p>
+</footer>
+</body>
+</html>

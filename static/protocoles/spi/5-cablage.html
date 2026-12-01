@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Câbler et dépanner | SPI</title>
+<meta name="description" content="Passer au montage : choisir la vitesse, vérifier le câblage, reconnaître les pannes classiques.">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css?v=7">
+<script>try{var t=JSON.parse(localStorage.getItem('proto:theme'));if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-file="5-cablage.html" data-root="../">
+<main class="single">
+<div class="hero">
+  <div class="kicker">SPI | Chapitre 5 sur 5</div>
+  <h1>Câbler et dépanner</h1>
+  <p class="goal">Passer au montage : choisir la vitesse, vérifier le câblage, reconnaître les pannes classiques.</p>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt"></span></div>
+</div>
+<section class="step" data-id="vitesse">
+<h2>Choisir la vitesse</h2>
+<p>Aucun standard ne fixe la fréquence de SCLK. Elle se choisit sous deux plafonds : la fréquence maximale du peripheral, donnée dans sa fiche technique, et ce que le câblage supporte. Des fils longs ou volants obligent à ralentir.</p>
+<div class="demo" data-demo="spi-speed"></div>
+<div class="check" data-num="125000" data-tol="0" data-unit="octets par seconde" data-hint="Un bit par période, 8 bits par octet.">
+<p class="q-text">SCLK à 1 MHz. Combien d'octets par seconde ?</p>
+<p class="why">1 000 000 bits par seconde, divisé par 8 : 125 000 octets par seconde.</p>
+</div>
+</section>
+
+<section class="step" data-id="liste">
+<h2>Avant de mettre sous tension</h2>
+<p>Une liste à cocher pour le schéma. Les cases cochées sont gardées dans le navigateur.</p>
+<ul class="todo" data-todo="spi-cablage">
+<li><span class="t">MOSI va sur l'entrée du peripheral</span><span class="d">Les noms piègent : la broche SDO d'un côté va sur la broche SDI de l'autre. MOSI se relie à MOSI, mais SDO ne se relie pas à SDO.</span></li>
+<li><span class="t">MISO vient de la sortie du peripheral</span><span class="d">Souvent notée SDO ou DOUT sur le peripheral.</span></li>
+<li><span class="t">Une masse commune</span><span class="d">Sans fil de masse entre les deux cartes, les niveaux ne veulent rien dire.</span></li>
+<li><span class="t">Les mêmes tensions</span><span class="d">Un peripheral 3,3 V ne se branche pas directement sur un controller 5 V.</span></li>
+<li><span class="t">CS au repos à 1</span><span class="d">Une résistance de rappel vers le haut garde le peripheral muet pendant que le controller démarre.</span></li>
+<li><span class="t">Le bon mode</span><span class="d">CPOL et CPHA lus dans la fiche technique du peripheral.</span></li>
+<li><span class="t">Des fils courts</span><span class="d">Plus SCLK est rapide, plus les fils doivent être courts.</span></li>
+</ul>
+<div class="check" data-answer="1">
+<p class="q-text">La broche SDO du peripheral se branche sur quelle broche du controller ?</p>
+<ul class="opts"><li>SDO</li><li>SDI, c'est-à-dire MISO</li><li>SCLK</li></ul>
+<p class="why">SDO veut dire Serial Data Out : la sortie du peripheral va sur l'entrée du controller.</p>
+</div>
+</section>
+
+<section class="step" data-id="pannes">
+<h2>Les pannes classiques</h2>
+<p>Presque toutes les pannes SPI se reconnaissent aux octets reçus. Ici, le controller demande un identifiant de deux octets.</p>
+<div class="demo" data-demo="spi-faults"></div>
+<div class="check" data-answer="1">
+<p class="q-text">Le controller reçoit 0xFF à chaque octet. Quelle est la cause la plus probable ?</p>
+<ul class="opts"><li>Le mauvais mode</li><li>Personne ne pilote MISO</li><li>SCLK trop rapide</li></ul>
+<p class="why">Fil MISO débranché, CS qui ne descend pas, peripheral sans alimentation : dans les trois cas, MISO flotte ou reste à 1.</p>
+</div>
+</section>
+
+<section class="step" data-id="diagnostic">
+<h2>Reconnaître une panne</h2>
+<p>À l'envers maintenant : voici ce que le controller a reçu, et il faut trouver pourquoi.</p>
+<div class="demo" data-demo="spi-fault-quiz"></div>
+<div class="check" data-custom>
+<p class="q-text">Trouver 3 pannes du premier coup.</p>
+<p class="why">Tout à 1 : MISO n'est pas piloté. Copie de MOSI : court-circuit. Décalé d'un bit : le mode. Octets à l'envers : l'ordre des bits. Un bit faux ici ou là : la vitesse.</p>
+</div>
+</section>
+<div class="chapter-end box key" hidden>
+  <span class="label">Chapitre terminé : à retenir</span>
+  <ul><li>La vitesse se choisit sous le maximum du peripheral et selon la longueur des fils.</li><li>SDO d'un côté va sur SDI de l'autre.</li><li>Les octets reçus disent presque toujours quelle est la panne.</li></ul>
+</div>
+<section class="quiz panel" data-quiz="spi-final">
+<h2>Quiz final</h2>
+<p class="muted">Huit questions, une seule tentative par question.</p>
+<div class="q" data-answer="0">
+<p class="q-text">Qui fabrique l'horloge SCLK ?</p>
+<ul class="opts"><li>Le controller</li><li>Le peripheral</li><li>Les deux, chacun son tour</li></ul>
+<p class="why">Toujours le controller.</p>
+</div>
+<div class="q" data-answer="0">
+<p class="q-text">À quel niveau CS sélectionne-t-il un peripheral ?</p>
+<ul class="opts"><li>0</li><li>1</li></ul>
+<p class="why">CS est actif à 0.</p>
+</div>
+<div class="q" data-answer="1">
+<p class="q-text">Que doit faire le controller pour lire un octet ?</p>
+<ul class="opts"><li>Attendre que le peripheral l'envoie</li><li>Envoyer un octet, pour fournir 8 coups d'horloge</li><li>Mettre MOSI en haute impédance</li></ul>
+<p class="why">Un bit ne sort du peripheral que si un bit y entre.</p>
+</div>
+<div class="q" data-answer="1">
+<p class="q-text">Mode 3. À quel niveau est l'horloge au repos ?</p>
+<ul class="opts"><li>0</li><li>1</li></ul>
+<p class="why">Mode 3 : CPOL = 1, CPHA = 1.</p>
+</div>
+<div class="q" data-answer="0">
+<p class="q-text">Quels modes lisent sur le front montant ?</p>
+<ul class="opts"><li>0 et 3</li><li>0 et 1</li><li>1 et 2</li></ul>
+<p class="why">0 et 3 sur le front montant, 1 et 2 sur le front descendant.</p>
+</div>
+<div class="q" data-answer="2">
+<p class="q-text">Combien de broches du controller pour 4 peripherals, chacun avec son CS ?</p>
+<ul class="opts"><li>4</li><li>6</li><li>7</li><li>16</li></ul>
+<p class="why">3 fils partagés + 4 fils CS.</p>
+</div>
+<div class="q" data-answer="1">
+<p class="q-text">Tous les octets reçus valent 0xFF. Que vérifier en premier ?</p>
+<ul class="opts"><li>Le mode</li><li>Le fil MISO, le fil CS et l'alimentation du peripheral</li><li>L'ordre des bits</li></ul>
+<p class="why">0xFF partout veut dire que personne ne pilote MISO.</p>
+</div>
+<div class="q" data-answer="1">
+<p class="q-text">Comment le controller sait-il qu'un peripheral a bien reçu un octet ?</p>
+<ul class="opts"><li>Par un ACK</li><li>Il ne le sait pas : SPI n'a pas d'accusé de réception</li><li>Par le fil CS</li></ul>
+<p class="why">Pour vérifier, il faut relire une valeur connue, par exemple un identifiant.</p>
+</div>
+</section>
+
+<div class="page-nav">
+  <a class="btn" href="4-plusieurs.html">Chapitre précédent</a>
+  <a class="btn primary" href="aide-memoire.html">Aide-mémoire</a>
+</div>
+</main>
+<script src="../assets/app.js?v=7"></script>
+<script src="course.js?v=7"></script>
+<script src="../assets/demos-base.js?v=7"></script>
+<script src="demos-spi.js?v=7"></script>
+<footer class="site-footer">
+<p>Site d'apprentissage. SPI n'a pas de standard officiel : la référence est toujours la fiche technique du peripheral. Voir aussi la page <a href="aide-memoire.html">Aide-mémoire</a>.</p>
+</footer>
+</body>
+</html>

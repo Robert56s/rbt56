@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Résistances et vitesse | I2C</title>
+<meta name="description" content="Choisir les résistances de rappel et savoir à quelle vitesse le bus peut aller.">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css?v=7">
+<script>try{var t=JSON.parse(localStorage.getItem('proto:theme'));if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-file="5-electrique.html" data-root="../">
+<main class="single">
+<div class="hero">
+  <div class="kicker">I2C | Chapitre 5 sur 7</div>
+  <h1>Résistances et vitesse</h1>
+  <p class="goal">Choisir les résistances de rappel et savoir à quelle vitesse le bus peut aller.</p>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt"></span></div>
+</div>
+<section class="step" data-id="montee">
+<h2>La montée est lente</h2>
+<p>Pour descendre à 0, un transistor tire la ligne : c'est rapide. Pour remonter à 1, seule la résistance charge la capacité du bus (pistes, fils, broches) : la tension monte en courbe. Plus la résistance et la capacité sont grandes, plus c'est lent.</p>
+<div class="demo" data-demo="i2c-rc"></div>
+<div class="check" data-num="398" data-tol="0.03" data-unit="ns" data-hint="0,8473 x 4700 x 100, le résultat est en picosecondes.">
+<p class="q-text">R = 4,7 kΩ et C = 100 pF. Quel est le temps de montée (0,8473 x R x C) ?</p>
+<p class="why">0,8473 x 4700 Ω x 100 pF = 398 ns. C'est sous la limite du mode Standard (1000 ns), mais au-dessus de celle du mode Fast (300 ns).</p>
+</div>
+</section>
+
+<section class="step" data-id="plage">
+<h2>Ni trop grande, ni trop petite</h2>
+<p>Trop grande, la résistance rend la montée trop lente. Trop petite, elle laisse passer plus de courant que les sorties ne peuvent en absorber, et la ligne ne descend plus assez bas. Le standard demande aux sorties de tenir 0,4 V au plus en absorbant 3 mA.</p>
+<p>La bonne valeur est entre les deux. Sur un bus court, les valeurs courantes sont 4,7 kΩ à 100 kHz et 2,2 kΩ à 400 kHz.</p>
+<div class="demo" data-demo="i2c-rc"></div>
+<div class="check" data-num="967" data-tol="0.02" data-unit="Ω" data-hint="(3,3 - 0,4) divisé par 0,003.">
+<p class="q-text">VDD = 3,3 V. Quelle est la plus petite résistance permise, (VDD - 0,4 V) / 3 mA ?</p>
+<p class="why">2,9 V / 3 mA = 967 Ω. En dessous, une sortie ne garantit plus un vrai 0.</p>
+</div>
+</section>
+
+<section class="step" data-id="debit">
+<h2>Les vitesses du bus</h2>
+<p>Le standard définit plusieurs modes : Standard (100 kbit/s), Fast (400 kbit/s), Fast-mode Plus (1 Mbit/s) et High-speed (3,4 Mbit/s). Un bus ne va pas plus vite que sa target la plus lente.</p>
+<p>Chaque octet coûte 9 coups d'horloge, et chaque échange commence par un octet d'adresse.</p>
+<div class="demo" data-demo="i2c-speed"></div>
+<div class="check" data-num="11111" data-tol="0.01" data-unit="octets par seconde" data-hint="100 000 coups d'horloge par seconde, 9 par octet.">
+<p class="q-text">À 100 kHz, combien d'octets par seconde au plus ?</p>
+<p class="why">100 000 / 9 = 11 111. I2C est fait pour des réglages et des mesures, pas pour des images.</p>
+</div>
+</section>
+
+<section class="step" data-id="tensions">
+<h2>Mélanger 3,3 V et 5 V</h2>
+<p>Le niveau haut du bus est la tension des résistances de rappel. Tous les appareils doivent la supporter, et tous doivent la reconnaître comme un 1.</p>
+<div class="demo" data-demo="i2c-levels"></div>
+<div class="check" data-answer="1">
+<p class="q-text">Un controller 3,3 V non tolérant 5 V et une target 5 V. Quelle est la solution sûre ?</p>
+<ul class="opts"><li>Des résistances de rappel vers 5 V</li><li>Un convertisseur de niveaux I2C entre les deux</li><li>Aucune résistance de rappel</li></ul>
+<p class="why">Chaque côté garde sa tension et ses résistances. Le convertisseur laisse passer les 0 dans les deux sens.</p>
+</div>
+</section>
+<div class="chapter-end box key" hidden>
+  <span class="label">Chapitre terminé : à retenir</span>
+  <ul><li>Temps de montée = 0,8473 x R x C. Limites : 1000 ns (Standard), 300 ns (Fast), 120 ns (Fast-mode Plus).</li><li>Résistance la plus petite = (VDD - 0,4 V) / 3 mA.</li><li>Valeurs courantes : 4,7 kΩ à 100 kHz, 2,2 kΩ à 400 kHz.</li><li>9 coups d'horloge par octet. Le bus va à la vitesse de la target la plus lente.</li></ul>
+</div>
+<div class="page-nav">
+  <a class="btn" href="4-transactions.html">Chapitre précédent</a>
+  <a class="btn primary" href="6-avance.html">Chapitre suivant</a>
+</div>
+</main>
+<script src="../assets/app.js?v=7"></script>
+<script src="course.js?v=7"></script>
+<script src="../assets/demos-base.js?v=7"></script>
+<script src="demos-i2c.js?v=7"></script>
+<footer class="site-footer">
+<p>Site d'apprentissage. Pour un vrai montage, la référence reste la spécification I2C de NXP (UM10204) et la fiche technique de chaque puce. Voir aussi la page <a href="aide-memoire.html">Aide-mémoire</a>.</p>
+</footer>
+</body>
+</html>

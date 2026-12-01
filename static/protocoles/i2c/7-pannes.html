@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratoire de pannes | I2C</title>
+<meta name="description" content="Reconnaître sur un oscilloscope les pannes I2C les plus courantes.">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css?v=7">
+<script>try{var t=JSON.parse(localStorage.getItem('proto:theme'));if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-file="7-pannes.html" data-root="../">
+<main class="single">
+<div class="hero">
+  <div class="kicker">I2C | Chapitre 7 sur 7</div>
+  <h1>Laboratoire de pannes</h1>
+  <p class="goal">Reconnaître sur un oscilloscope les pannes I2C les plus courantes.</p>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt"></span></div>
+</div>
+<section class="step" data-id="essayer">
+<h2>Ce que montre l'oscilloscope</h2>
+<p>Le controller lit un octet à l'adresse 0x48. Choisir une panne et regarder ce que deviennent SCL et SDA.</p>
+<div class="demo" data-demo="i2c-faults"></div>
+<div class="check" data-answer="1">
+<p class="q-text">Après l'octet d'adresse, SDA reste à 1 au neuvième coup, puis vient un STOP. Quelle est la cause la plus probable ?</p>
+<ul class="opts"><li>Des résistances trop petites</li><li>Aucune target n'a cette adresse</li><li>Une horloge trop lente</li></ul>
+<p class="why">Un NACK sur l'adresse veut dire que personne ne s'est reconnu : mauvaise adresse dans le code, adresse sur 8 bits prise pour 7, ou target sans alimentation.</p>
+</div>
+</section>
+
+<section class="step" data-id="diagnostic">
+<h2>Reconnaître une panne</h2>
+<p>À l'envers maintenant : voici l'oscilloscope, et il faut trouver la cause.</p>
+<div class="demo" data-demo="i2c-fault-quiz"></div>
+<div class="check" data-custom>
+<p class="q-text">Trouver 3 pannes du premier coup.</p>
+<p class="why">Lignes plates à 0 : pas de résistances. Montées arrondies : résistances trop grandes. Trame propre mais sans ACK : l'adresse. Horloge sur SDA : les deux fils sont inversés.</p>
+</div>
+</section>
+<div class="chapter-end box key" hidden>
+  <span class="label">Chapitre terminé : à retenir</span>
+  <ul><li>Regarder d'abord si les lignes montent franchement à 1.</li><li>Ensuite, chercher l'ACK après l'octet d'adresse.</li><li>Un NACK sur l'adresse est presque toujours un problème d'adresse ou d'alimentation.</li></ul>
+</div>
+<section class="quiz panel" data-quiz="i2c-final">
+<h2>Quiz final</h2>
+<p class="muted">Dix questions, une seule tentative par question.</p>
+<div class="q" data-answer="1">
+<p class="q-text">Combien de fils de signal sur un bus I2C ?</p>
+<ul class="opts"><li>1</li><li>2</li><li>3</li><li>4</li></ul>
+<p class="why">SDA et SCL.</p>
+</div>
+<div class="q" data-answer="1">
+<p class="q-text">Que sait faire une sortie I2C ?</p>
+<ul class="opts"><li>Pousser la ligne à 1 ou la tirer à 0</li><li>Tirer la ligne à 0 ou la lâcher</li><li>Seulement lire</li></ul>
+<p class="why">C'est une sortie à drain ouvert. Le 1 vient de la résistance de rappel.</p>
+</div>
+<div class="q" data-answer="0">
+<p class="q-text">Qu'est-ce qu'un START ?</p>
+<ul class="opts"><li>SDA descend pendant que SCL est à 1</li><li>SCL descend pendant que SDA est à 1</li><li>SDA et SCL descendent ensemble</li></ul>
+<p class="why">Et le STOP est l'inverse : SDA remonte pendant que SCL est à 1.</p>
+</div>
+<div class="q" data-answer="1">
+<p class="q-text">Combien de coups d'horloge pour un octet ?</p>
+<ul class="opts"><li>8</li><li>9</li><li>10</li></ul>
+<p class="why">8 bits et un bit de réponse.</p>
+</div>
+<div class="q" data-answer="0">
+<p class="q-text">Pendant un ACK, à quel niveau est SDA ?</p>
+<ul class="opts"><li>0</li><li>1</li></ul>
+<p class="why">Le récepteur tire SDA à 0.</p>
+</div>
+<div class="q" data-answer="1">
+<p class="q-text">Adresse 0x3C, en écriture. Quel octet part sur le bus ?</p>
+<ul class="opts"><li>0x3C</li><li>0x78</li><li>0x79</li></ul>
+<p class="why">0x3C x 2 = 0x78, et le bit de sens vaut 0.</p>
+</div>
+<div class="q" data-answer="2">
+<p class="q-text">Combien d'adresses sur 7 bits sont utilisables ?</p>
+<ul class="opts"><li>128</li><li>127</li><li>112</li><li>256</li></ul>
+<p class="why">De 0x08 à 0x77. Les 16 autres sont réservées.</p>
+</div>
+<div class="q" data-answer="0">
+<p class="q-text">Que provoque une résistance de rappel trop grande ?</p>
+<ul class="opts"><li>Une montée trop lente</li><li>Trop de courant dans les sorties</li><li>Un court-circuit</li></ul>
+<p class="why">La capacité du bus se charge lentement à travers la résistance.</p>
+</div>
+<div class="q" data-answer="1">
+<p class="q-text">À la fin d'une lecture, qui envoie le NACK ?</p>
+<ul class="opts"><li>La target</li><li>Le controller</li></ul>
+<p class="why">Celui qui reçoit répond. En lecture, c'est le controller.</p>
+</div>
+<div class="q" data-answer="0">
+<p class="q-text">SDA reste bloquée à 0 après un redémarrage du controller. Que faire ?</p>
+<ul class="opts"><li>Envoyer jusqu'à 9 coups d'horloge, puis un STOP</li><li>Attendre que ça passe</li><li>Ajouter des résistances de rappel</li></ul>
+<p class="why">Les coups d'horloge laissent la target finir son octet et lâcher SDA.</p>
+</div>
+</section>
+
+<div class="page-nav">
+  <a class="btn" href="6-avance.html">Chapitre précédent</a>
+  <a class="btn primary" href="aide-memoire.html">Aide-mémoire</a>
+</div>
+</main>
+<script src="../assets/app.js?v=7"></script>
+<script src="course.js?v=7"></script>
+<script src="../assets/demos-base.js?v=7"></script>
+<script src="demos-i2c.js?v=7"></script>
+<footer class="site-footer">
+<p>Site d'apprentissage. Pour un vrai montage, la référence reste la spécification I2C de NXP (UM10204) et la fiche technique de chaque puce. Voir aussi la page <a href="aide-memoire.html">Aide-mémoire</a>.</p>
+</footer>
+</body>
+</html>

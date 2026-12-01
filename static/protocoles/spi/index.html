@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script>if(location.pathname==='/protocoles/spi')location.replace('/protocoles/spi/');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPI | Protocoles de communication</title>
+<meta name="description" content="Quatre fils et une horloge : l'échange de bits entre deux registres, les modes CPOL et CPHA, plusieurs peripherals, le câblage et les pannes classiques.">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css?v=7">
+<script>try{var t=JSON.parse(localStorage.getItem('proto:theme'));if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-file="index.html" data-root="../">
+<main class="single">
+<div class="hero">
+  <div class="kicker">Protocole</div>
+  <h1>SPI</h1>
+  <p class="goal">SPI relie un microcontrôleur ou un FPGA à ses puces voisines : capteurs, mémoires, convertisseurs, écrans. Ce cours part des quatre fils et finit au dépannage d'un montage.</p>
+  <p>Chaque chapitre avance par petites étapes : une idée, une démo à manipuler, une question. La progression est gardée dans le navigateur.</p>
+  <div class="progress" data-course><div class="bar"><i></i></div><span class="txt"></span></div>
+</div>
+
+<h3>Les chapitres</h3>
+<div class="cards">
+  <a class="card" href="1-fils.html" data-chap="1-fils.html">
+    <div class="kicker">Chapitre 1</div>
+    <h3>Quatre fils</h3>
+    <p>SCLK, MOSI, MISO et CS : qui pilote quoi, et comment passe un octet.</p>
+    <div class="prog"></div>
+  </a>
+  <a class="card" href="2-echange.html" data-chap="2-echange.html">
+    <div class="kicker">Chapitre 2</div>
+    <h3>Un échange, pas un envoi</h3>
+    <p>Deux registres en anneau : pourquoi il faut envoyer pour recevoir.</p>
+    <div class="prog"></div>
+  </a>
+  <a class="card" href="3-modes.html" data-chap="3-modes.html">
+    <div class="kicker">Chapitre 3</div>
+    <h3>Les quatre modes</h3>
+    <p>CPOL et CPHA : le niveau de repos de l'horloge et le front qui sert à lire.</p>
+    <div class="prog"></div>
+  </a>
+  <a class="card" href="4-plusieurs.html" data-chap="4-plusieurs.html">
+    <div class="kicker">Chapitre 4</div>
+    <h3>Plusieurs peripherals</h3>
+    <p>Un fil CS par peripheral, la chaîne, et le choix entre SPI et I2C.</p>
+    <div class="prog"></div>
+  </a>
+  <a class="card" href="5-cablage.html" data-chap="5-cablage.html">
+    <div class="kicker">Chapitre 5</div>
+    <h3>Câbler et dépanner</h3>
+    <p>Choisir la vitesse, vérifier le câblage et reconnaître les pannes, puis le quiz final.</p>
+    <div class="prog"></div>
+  </a>
+</div>
+<div class="cards">
+  <a class="card" href="aide-memoire.html">
+    <div class="kicker">Référence</div>
+    <h3>Aide-mémoire</h3>
+    <p>SPI sur une page : les fils et leurs autres noms, les quatre modes, les symptômes de panne.</p>
+  </a>
+</div>
+<div class="page-nav">
+  <a class="btn" href="../index.html">Tous les protocoles</a>
+</div>
+</main>
+<script src="../assets/app.js?v=7"></script>
+<script src="course.js?v=7"></script>
+<script src="../assets/demos-base.js?v=7"></script>
+<script src="demos-spi.js?v=7"></script>
+<footer class="site-footer">
+<p>Site d'apprentissage. SPI n'a pas de standard officiel : la référence est toujours la fiche technique du peripheral. Voir aussi la page <a href="aide-memoire.html">Aide-mémoire</a>.</p>
+</footer>
+</body>
+</html>

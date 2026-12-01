@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plusieurs peripherals | SPI</title>
+<meta name="description" content="Savoir brancher plusieurs peripherals sur le même controller, et choisir entre SPI et I2C.">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css?v=7">
+<script>try{var t=JSON.parse(localStorage.getItem('proto:theme'));if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-file="4-plusieurs.html" data-root="../">
+<main class="single">
+<div class="hero">
+  <div class="kicker">SPI | Chapitre 4 sur 5</div>
+  <h1>Plusieurs peripherals</h1>
+  <p class="goal">Savoir brancher plusieurs peripherals sur le même controller, et choisir entre SPI et I2C.</p>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt"></span></div>
+</div>
+<section class="step" data-id="cs-par">
+<h2>Un fil CS par peripheral</h2>
+<p>SCLK, MOSI et MISO sont partagés. Chaque peripheral a son propre fil CS, et le controller n'en met qu'un seul à 0 à la fois.</p>
+<div class="demo" data-demo="spi-multi"></div>
+<div class="check" data-num="8" data-tol="0" data-unit="broches" data-hint="3 fils partagés, plus un fil CS par peripheral.">
+<p class="q-text">Combien de broches du controller pour 5 peripherals ?</p>
+<p class="why">3 + 5 = 8. C'est la limite de SPI : chaque peripheral en plus coûte une broche.</p>
+</div>
+</section>
+
+<section class="step" data-id="chaine">
+<h2>La chaîne</h2>
+<p>Certains peripherals se branchent en chaîne (daisy chain) : la sortie de l'un entre dans le suivant, et un seul CS commande le tout. Les bits traversent les registres l'un après l'autre.</p>
+<div class="demo"><div class="scroll">
+<svg viewBox="0 0 600 160" width="600" role="img" aria-label="Trois peripherals en chaîne : la sortie de chacun entre dans le suivant">
+  <text x="300" y="14" text-anchor="middle">SCLK et CS : communs aux trois</text>
+  <line class="wave sclk" x1="118" y1="24" x2="505" y2="24"/>
+  <line class="wave sclk" x1="245" y1="24" x2="245" y2="50"/><line class="wave sclk" x1="375" y1="24" x2="375" y2="50"/><line class="wave sclk" x1="505" y1="24" x2="505" y2="50"/>
+  <rect class="fillbox" x="8" y="16" width="110" height="120" rx="10"/><text x="63" y="80" text-anchor="middle" class="b">Controller</text>
+  <rect class="softbox" x="200" y="50" width="90" height="56" rx="8"/><text x="245" y="82" text-anchor="middle">Peripheral 1</text>
+  <rect class="softbox" x="330" y="50" width="90" height="56" rx="8"/><text x="375" y="82" text-anchor="middle">Peripheral 2</text>
+  <rect class="softbox" x="460" y="50" width="90" height="56" rx="8"/><text x="505" y="82" text-anchor="middle">Peripheral 3</text>
+  <line class="wave s0" x1="118" y1="78" x2="190" y2="78"/><path class="f0" d="M200,78 l-12,-6 v12 z"/><text x="158" y="70" text-anchor="middle">MOSI</text>
+  <line class="wave s0" x1="290" y1="78" x2="320" y2="78"/><path class="f0" d="M330,78 l-12,-6 v12 z"/>
+  <line class="wave s0" x1="420" y1="78" x2="450" y2="78"/><path class="f0" d="M460,78 l-12,-6 v12 z"/>
+  <path class="wave s1" d="M550,78 H576 V146 H63 V146"/><line class="wave s1" x1="63" y1="146" x2="63" y2="148"/><path class="f1" d="M63,136 l-6,12 h12 z"/><text x="320" y="140" text-anchor="middle">MISO</text>
+</svg>
+</div></div>
+<p>Ça économise des broches, mais chaque peripheral doit être prévu pour. C'est courant avec les registres à décalage et certains convertisseurs.</p>
+<div class="check" data-num="24" data-tol="0" data-unit="coups">
+<p class="q-text">Trois peripherals de 8 bits en chaîne. Combien de coups d'horloge pour remplir les trois ?</p>
+<p class="why">Les trois registres mis bout à bout font 24 bits. Les 8 premiers bits envoyés finissent dans le dernier peripheral.</p>
+</div>
+</section>
+
+<section class="step" data-id="choisir">
+<h2>SPI ou I2C</h2>
+<p>Les deux bus font le même travail, avec des compromis opposés.</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>SPI</th><th>I2C</th></tr></thead>
+<tbody>
+<tr><th>Fils</th><td>3, plus 1 par peripheral</td><td>2 pour tout le monde</td></tr>
+<tr><th>Vitesse courante</th><td>1 à 50 MHz</td><td>100 kHz à 1 MHz</td></tr>
+<tr><th>Choix du destinataire</th><td>un fil CS</td><td>une adresse envoyée sur le bus</td></tr>
+<tr><th>Accusé de réception</th><td>aucun</td><td>après chaque octet</td></tr>
+<tr><th>Les deux sens en même temps</th><td>oui</td><td>non</td></tr>
+</tbody></table></div>
+<p>Le cours <a href="../i2c/index.html">I2C</a> détaille l'autre colonne.</p>
+<div class="check" data-answer="1">
+<p class="q-text">Six capteurs lents et très peu de broches libres. Quel bus choisir ?</p>
+<ul class="opts"><li>SPI</li><li>I2C</li></ul>
+<p class="why">Deux broches suffisent en I2C. En SPI, il en faudrait 3 + 6 = 9.</p>
+</div>
+</section>
+<div class="chapter-end box key" hidden>
+  <span class="label">Chapitre terminé : à retenir</span>
+  <ul><li>Un fil CS par peripheral : 3 + N broches.</li><li>Jamais deux CS à 0 en même temps, sinon deux sorties se battent sur MISO.</li><li>En chaîne : un seul CS, mais des peripherals prévus pour.</li><li>SPI : rapide et simple. I2C : peu de fils.</li></ul>
+</div>
+<div class="page-nav">
+  <a class="btn" href="3-modes.html">Chapitre précédent</a>
+  <a class="btn primary" href="5-cablage.html">Chapitre suivant</a>
+</div>
+</main>
+<script src="../assets/app.js?v=7"></script>
+<script src="course.js?v=7"></script>
+<script src="../assets/demos-base.js?v=7"></script>
+<script src="demos-spi.js?v=7"></script>
+<footer class="site-footer">
+<p>Site d'apprentissage. SPI n'a pas de standard officiel : la référence est toujours la fiche technique du peripheral. Voir aussi la page <a href="aide-memoire.html">Aide-mémoire</a>.</p>
+</footer>
+</body>
+</html>

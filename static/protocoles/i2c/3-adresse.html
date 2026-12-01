@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'adresse | I2C</title>
+<meta name="description" content="Comprendre comment le controller choisit sa target, et éviter les pièges d'adresse.">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css?v=7">
+<script>try{var t=JSON.parse(localStorage.getItem('proto:theme'));if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-file="3-adresse.html" data-root="../">
+<main class="single">
+<div class="hero">
+  <div class="kicker">I2C | Chapitre 3 sur 7</div>
+  <h1>L'adresse</h1>
+  <p class="goal">Comprendre comment le controller choisit sa target, et éviter les pièges d'adresse.</p>
+  <div class="progress"><div class="bar"><i></i></div><span class="txt"></span></div>
+</div>
+<section class="step" data-id="adresse">
+<h2>Sept bits d'adresse et un bit de sens</h2>
+<p>Toutes les targets entendent tout. Après le START, le controller envoie donc d'abord un octet qui dit à qui il parle : 7 bits d'adresse, puis 1 bit de sens (R/W). 0 : le controller va écrire. 1 : il va lire.</p>
+<p>Seule la target qui reconnaît son adresse répond ACK. Les autres se taisent jusqu'au prochain START.</p>
+<div class="demo" data-demo="i2c-address"></div>
+<div class="check" data-answer="2">
+<p class="q-text">Adresse 0x48, en lecture. Quel octet part sur le bus ?</p>
+<ul class="opts"><li>0x48</li><li>0x90</li><li>0x91</li><li>0xC8</li></ul>
+<p class="why">L'adresse est décalée d'un bit vers la gauche : 0x48 x 2 = 0x90. Le bit de sens à 1 donne 0x91.</p>
+</div>
+</section>
+
+<section class="step" data-id="huit-bits">
+<h2>Le piège des adresses sur 8 bits</h2>
+<p>Certaines fiches techniques donnent l'adresse déjà décalée, bit de sens compris : une valeur pour écrire, une autre pour lire. D'autres donnent l'adresse sur 7 bits. Les bibliothèques logicielles attendent presque toujours les 7 bits.</p>
+<div class="demo" data-demo="i2c-conv"></div>
+<div class="check" data-answer="1">
+<p class="q-text">Une fiche technique dit : écriture 0xA0, lecture 0xA1. Quelle est l'adresse sur 7 bits ?</p>
+<ul class="opts"><li>0xA0</li><li>0x50</li><li>0x28</li></ul>
+<p class="why">0xA0 divisé par 2 = 0x50. Deux valeurs qui se suivent, l'une paire et l'autre impaire, sont le signe d'une adresse donnée sur 8 bits.</p>
+</div>
+</section>
+
+<section class="step" data-id="scanner">
+<h2>Qui est sur le bus</h2>
+<p>Deux targets ne peuvent pas avoir la même adresse sur le même bus : elles répondraient en même temps. Beaucoup de puces ont pour ça une ou deux broches d'adresse (A0, A1) à relier à la masse ou à VDD.</p>
+<p>Pour savoir qui est branché, le controller peut essayer toutes les adresses et noter celles qui répondent ACK.</p>
+<div class="demo" data-demo="i2c-scan"></div>
+<div class="check" data-answer="1">
+<p class="q-text">Deux capteurs identiques, sans broche d'adresse, sur le même bus. Que se passe-t-il ?</p>
+<ul class="opts"><li>Le controller les distingue par leur position sur le fil</li><li>Ils répondent ensemble : il faut deux bus, ou un multiplexeur I2C</li><li>Le deuxième prend tout seul l'adresse suivante</li></ul>
+<p class="why">Une adresse I2C est fixée dans la puce. Rien dans le protocole ne permet d'en changer.</p>
+</div>
+</section>
+<div class="chapter-end box key" hidden>
+  <span class="label">Chapitre terminé : à retenir</span>
+  <ul><li>Premier octet après le START : 7 bits d'adresse, puis le bit de sens (0 écrire, 1 lire).</li><li>Octet sur le bus = adresse x 2 + bit de sens.</li><li>Vérifier si la fiche technique donne l'adresse sur 7 ou sur 8 bits.</li><li>112 adresses utilisables, de 0x08 à 0x77. Jamais deux fois la même sur un bus.</li></ul>
+</div>
+<div class="page-nav">
+  <a class="btn" href="2-trame.html">Chapitre précédent</a>
+  <a class="btn primary" href="4-transactions.html">Chapitre suivant</a>
+</div>
+</main>
+<script src="../assets/app.js?v=7"></script>
+<script src="course.js?v=7"></script>
+<script src="../assets/demos-base.js?v=7"></script>
+<script src="demos-i2c.js?v=7"></script>
+<footer class="site-footer">
+<p>Site d'apprentissage. Pour un vrai montage, la référence reste la spécification I2C de NXP (UM10204) et la fiche technique de chaque puce. Voir aussi la page <a href="aide-memoire.html">Aide-mémoire</a>.</p>
+</footer>
+</body>
+</html>

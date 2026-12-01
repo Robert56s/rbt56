@@ -113,12 +113,13 @@
 				<h2>Communication Protocols</h2>
 				<p>
 					How circuits talk to each other, one small step at a time: a short explanation, a demo to
-					play with, a question. First course: Camera Link, from LVDS pairs and 7:1 serialization
-					to the 26-pin connector, FPGA wiring and a fault lab.
+					play with, a question. Three courses so far: SPI, I2C and Camera Link, each one from the
+					wires up to the wiring checklist, with a fault lab at the end.
 				</p>
 				<ul class="tags">
 					<li>electronics</li>
-					<li>protocols</li>
+					<li>spi</li>
+					<li>i2c</li>
 					<li>camera link</li>
 					<li class="state">live</li>
 				</ul>
