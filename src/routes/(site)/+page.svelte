@@ -69,6 +69,33 @@
 {/if}
 
 <section class="group">
+	<p class="eyebrow">Electronics reference</p>
+	<p class="blurb">Interactive reference, in French.</p>
+	<ol class="list">
+		<li>
+			<span class="num">FR</span>
+			<div class="body">
+				<h2>Component Packages</h2>
+				<p>
+					See the real size of a package before ordering it, from 0402 chips to TO-220 and BGA.
+					Drawings at true scale after a ten second screen calibration, a 3D view, dimensions, pads
+					and KiCad footprint names, a side by side comparator, a selection helper and a sheet to
+					print at 1:1.
+				</p>
+				<ul class="tags">
+					<li>electronics</li>
+					<li>packages</li>
+					<li>kicad</li>
+					<li>3d</li>
+					<li class="state">live</li>
+				</ul>
+			</div>
+			<a class="btn" href="/packages/" rel="external">Open</a>
+		</li>
+	</ol>
+</section>
+
+<section class="group">
 	<p class="eyebrow">Study notes</p>
 	<p class="blurb">Interactive study notes, in French.</p>
 	<ol class="list">
