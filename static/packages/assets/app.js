@@ -42,6 +42,8 @@
     ]);
   }
 
+  function addNote(box) { var n = calNote(); if (n) box.appendChild(n); }
+
   /* ---------- vue 3D partagee ---------- */
   function panel3d(getPkgs, getLook) {
     var holder = h('div', { class: 'gl-holder' }), info = h('span', { class: 'gl-info' }), v, first = true;
@@ -70,6 +72,8 @@
       bb = S.bbox(all);
       if (st.coin3d) { all = all.concat(S.coin(bb.hi[0] + 2.5 + 11.94, (bb.lo[1] + bb.hi[1]) / 2, st.pcb ? -1.6 : 0)); bb = S.bbox(all); }
       v.set(S.mesh(all), bb);
+      if (first && pk.length === 1 && pk[0].yaw !== undefined) v.angle(pk[0].yaw, 34);
+      else if (first) v.angle(-32, 34);
       if (fit || first) { first = false; setTimeout(v.fit, 0); }
     }
     function tog(key, label) {
@@ -104,7 +108,7 @@
     var px = U.cal.pxmm(), scale = st.real ? px : fitScale(p, look), d = U.partSvg(p, { view: 'top', scale: scale, look: look, pad: 2 });
     return h('a', { class: 'pk', href: '#/p/' + p.id, onclick: function () { st.look = look || null; } }, [
       h('span', { class: 'pk-draw mat', html: d.html }),
-      st.real ? null : h('span', { class: 'pk-zoom', text: scale >= px ? 'agrandi ' + fmt(scale / px, 1) + ' fois' : 'réduit ' + fmt(px / scale, 1) + ' fois' }),
+      st.real ? null : h('span', { class: 'pk-zoom', text: Math.abs(scale / px - 1) < 0.05 ? 'taille réelle' : scale >= px ? 'agrandi ' + fmt(scale / px, 1) + ' fois' : 'réduit ' + fmt(px / scale, 1) + ' fois' }),
       h('span', { class: 'pk-name', text: p.name }),
       p.alt ? h('span', { class: 'pk-alt', text: p.alt }) : null,
       h('span', { class: 'pk-dim', text: U.sizeText(p, look) }),
@@ -154,7 +158,7 @@
       h('p', { class: 'goal', text: 'Voir la vraie taille d\'un package avant de commander, et choisir celui qui convient au projet.' }),
       h('p', { text: 'Chaque dessin est à l\'échelle. Un clic sur un package ouvre sa fiche : vue 3D, dimensions, pads, footprint KiCad et difficulté de soudure.' })
     ]));
-    main.appendChild(calNote());
+    addNote(main);
     main.appendChild(h('div', { class: 'filters panel' }, [catSeg, h('div', { class: 'row' }, [mountSeg, sizeSeg, search, count])]));
     main.appendChild(list);
     main.appendChild(h('details', { class: 'panel about' }, [
@@ -165,6 +169,7 @@
         h('li', { text: 'Résistances chip : puissances, tensions et épaisseurs des séries Yageo RC et Vishay CRCW.' }),
         h('li', { text: 'Boîtiers TO, SOT, DO et résistances thermiques : fiches techniques onsemi, Vishay, STMicroelectronics et Diodes Incorporated.' }),
         h('li', { text: 'BGA-484 : guide des boîtiers PolarFire SoC de Microchip. Quartz HC-49 : Abracon. DEL : Kingbright.' }),
+        h('li', { text: 'Connecteurs, boutons et potentiomètres : fiches techniques JST, Molex, Phoenix Contact, HRO, On Shore, CUI, Hirose, Amphenol, Omron, C&K, CTS, Runtron, Piher, Bourns et Alps Alpine. Chaque modèle a ses propres cotes : celles du catalogue sont celles de la pièce nommée dans la fiche.' }),
         h('li', { text: 'Pièces de monnaie : Monnaie royale canadienne. Carte de calibration : format ID-1 de la norme ISO/IEC 7810.' })
       ]),
       h('p', { text: 'Ce qui n\'est qu\'un ordre de grandeur : les capacités maximales par taille de condensateur, les courants des diodes et des inductances, et les seuils de l\'aide au choix. Ils servent à dégrossir, pas à valider un design.' })
@@ -276,6 +281,7 @@
     if (p.cnote) info.push(h('p', { text: 'En condensateur : ' + p.cnote + '. C\'est un ordre de grandeur, à vérifier chez le distributeur.' }));
     if (p.d) info.push(h('p', { text: 'En diode, courant typique : ' + p.d.i + '.' }));
     if (p.q) info.push(h('p', { text: 'En transistor ou régulateur : environ ' + fmt(p.q.pd) + ' W dissipés sans dissipateur à 25 °C, soit une résistance thermique vers l\'air d\'environ ' + p.q.rth + ' °C/W' + (p.q.sink ? ' (' + p.q.sink + ').' : '.') + ' La fiche technique de la pièce fait foi.' }));
+    if (p.rate) info.push(h('p', { text: 'Limite typique : ' + p.rate + '. Elle change d\'un modèle à l\'autre : la fiche technique de la pièce fait foi.' }));
     if (p.ex) info.push(h('p', {}, [h('span', { class: 'muted', text: 'Pièces courantes dans ce package : ' }), p.ex + '.']));
     main.appendChild(h('section', { class: 'panel' }, info));
 
@@ -307,7 +313,11 @@
     ['Huit pattes', ['dip8', 'soic8', 'msop8', 'dfn8']],
     ['Microcontrôleurs', ['dip28', 'tqfp32', 'qfn32', 'bga64']],
     ['Diodes', ['sod323', 'sod123', 'sma', 'do41']],
-    ['100 µF', ['c1210', 'tanD', 'ecs63h', 'ecr5']]
+    ['100 µF', ['c1210', 'tanD', 'ecs63h', 'ecr5']],
+    ['Fil à carte', ['hdr1x4', 'jstxh4', 'jstph2', 'jstsh4']],
+    ['USB', ['usbc', 'usbmicro', 'usba', 'usbb']],
+    ['Boutons', ['tact12', 'tact6', 'tact6smd', 'tact4smd', 'tact3smd']],
+    ['Trimmers', ['p3296', 'p3386', 'rm065', 'p3314', 'tc33']]
   ];
   function viewCompare(main) {
     var body = h('div', {});
@@ -412,6 +422,13 @@
         return { ok: true, info: p.pins + ' pattes' + (p.pitch ? ', pas de ' + fmt(p.pitch) + ' mm' : '') };
       case 'X':
         return H.xKind[p.id] === w.xk ? { ok: true, info: '' } : { skip: true };
+      case 'CON':
+        x = p.use || [];
+        return x.indexOf(w.conUse) >= 0 || (w.conUse === 'carte' && x.indexOf('debug') >= 0) ? { ok: true, info: p.rate || '' } : { skip: true };
+      case 'SW':
+        return (p.use || []).indexOf(w.swUse) >= 0 ? { ok: true, info: p.rate || '' } : { skip: true };
+      case 'POT':
+        return (p.use || []).indexOf(w.potUse) >= 0 ? { ok: true, info: p.rate || '' } : { skip: true };
     }
     return { skip: true };
   }
@@ -432,6 +449,7 @@
     function def(k, v) { if (w[k] === undefined) w[k] = v; }
     def('cat', 'R'); def('how', 'iron'); def('rp', 0.05); def('rv', ''); def('cc', 100); def('cu', 'nF'); def('cv', 5);
     def('lUse', 'pow'); def('lI', 1); def('dI', 1); def('ledUse', 'voyant'); def('qp', 0.5); def('qta', 25); def('icPins', 8); def('xk', 'mhz');
+    def('conUse', 'fil'); def('swUse', 'push'); def('potUse', 'trim');
     function inp(key, label, unit, step) {
       var e = h('input', { type: 'number', step: step || 'any', min: '0', value: String(w[key]), 'aria-label': label });
       e.addEventListener('input', function () { w[key] = e.value; save(); results(); });
@@ -478,6 +496,18 @@
           break;
         case 'X':
           inputs.appendChild(radios('xk', [{ id: 'mhz', label: 'Quartz en MHz, pour un microcontrôleur' }, { id: 'khz', label: 'Quartz de 32,768 kHz, pour une horloge' }]));
+          break;
+        case 'CON':
+          inputs.appendChild(radios('conUse', [{ id: 'fil', label: 'Des fils vers la carte' }, { id: 'alim', label: 'Alimentation' }, { id: 'usb', label: 'USB' },
+            { id: 'carte', label: 'Entre deux cartes, programmation' }, { id: 'rf', label: 'Antenne, RF' }, { id: 'media', label: 'Audio, réseau, carte mémoire, nappe' }]));
+          inputs.appendChild(h('p', { class: 'small muted', text: 'Pour un connecteur, le courant par contact et le nombre de branchements prévus comptent autant que la taille : lire la limite indiquée sous chaque résultat.' }));
+          break;
+        case 'SW':
+          inputs.appendChild(radios('swUse', [{ id: 'push', label: 'Bouton poussoir' }, { id: 'slide', label: 'Interrupteur marche-arrêt' }, { id: 'dip', label: 'Réglages faits une fois' }]));
+          inputs.appendChild(h('p', { class: 'small muted', text: 'Ces boutons commutent des signaux, pas de la puissance : quelques dizaines de milliampères au plus.' }));
+          break;
+        case 'POT':
+          inputs.appendChild(radios('potUse', [{ id: 'trim', label: 'Réglage au tournevis, fait une fois' }, { id: 'multi', label: 'Réglage fin, multitour' }, { id: 'knob', label: 'Bouton tourné par l\'utilisateur' }]));
           break;
       }
     }
@@ -536,10 +566,10 @@
     }
     main.appendChild(h('div', { class: 'hero' }, [h('div', { class: 'kicker', text: 'Outil' }), h('h1', { text: 'Aide au choix' }),
       h('p', { class: 'goal', text: 'Trois questions, et le catalogue se réduit aux packages qui conviennent.' })]));
-    main.appendChild(calNote());
+    addNote(main);
     main.appendChild(h('section', { class: 'panel' }, [h('h2', { text: '1. Quel composant ?' }), catBox]));
     main.appendChild(h('section', { class: 'panel' }, [h('h2', { text: '2. Comment la carte sera-t-elle assemblée ?' }), howBox]));
-    main.appendChild(h('section', { class: 'panel' }, [h('h2', { text: '3. Que doit-il supporter ?' }), inputs]));
+    main.appendChild(h('section', { class: 'panel' }, [h('h2', { text: '3. Quel est le besoin ?' }), inputs]));
     main.appendChild(h('section', { class: 'panel' }, [h('h2', { text: 'Résultat' }), res]));
     fillTop(); fillInputs(); results();
   }

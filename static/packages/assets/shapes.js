@@ -105,7 +105,7 @@
     var full = rect(x0, x1, y0, y1), ins = rect(Math.min(x0, x1) + d, Math.max(x0, x1) - d, Math.min(y0, y1) + d, Math.max(y0, y1) - d);
     return [occ(loft(atZ(ins, z0), atZ(full, zm), color)), occ(loft(atZ(full, zm), atZ(ins, z1), color))];
   }
-  S.prim = { box: box, prism: prism, cylZ: cylZ, cyl: cyl, ring: ring, loft: loft };
+  S.prim = { box: box, prism: prism, cylZ: cylZ, cyl: cyl, ring: ring, loft: loft, rect: rect, occ: occ, molded: molded, dome: dome, ball: ball };
 
   /* ---------- pads et contours KiCad ---------- */
   function kinfo(id) {
@@ -172,7 +172,8 @@
   function wireDown(out, x, y, zTop, r) { out.push(cyl([x, y, -3], [x, y, zTop], r, C.tin, 'lead')); }
 
   /* ---------- generateurs ---------- */
-  var G = {};
+  var G = S.G = {};
+  S.prim.wireDown = wireDown;
 
   G.chip = function (p, K, o) {
     var look = o.look && p.cats.indexOf(o.look) >= 0 ? o.look : p.cats[0];
@@ -539,7 +540,8 @@
     var K = built.K, bb = built.top, c = K.crt || [bb.lo[0], bb.lo[1], bb.hi[0], bb.hi[1]], out = [];
     var x0 = Math.min(c[0], bb.lo[0]), y0 = Math.min(c[1], bb.lo[1]), x1 = Math.max(c[2], bb.hi[0]), y1 = Math.max(c[3], bb.hi[1]);
     var m = Math.max(1.0, 0.15 * Math.max(x1 - x0, y1 - y0));
-    out.push(box(x0 - m, x1 + m, y0 - m, y1 + m, -1.6, 0, C.pcb, 'board'));
+    /* g.edge : y KiCad du bord de carte, pour les pieces qui debordent (jack audio) */
+    out.push(box(x0 - m, x1 + m, p.g && p.g.edge !== undefined ? Math.max(y0 - m, -p.g.edge) : y0 - m, y1 + m, -1.6, 0, C.pcb, 'board'));
     K.pads.forEach(function (q) {
       if (q.t !== 'n' && (q.sh === 'p' || q.w > 0)) out.push(prism(padPoly(q), 0.002, 0.03, C.pad, 'pad'));
       if (q.d) out.push(cylZ(q.x, q.y, q.d / 2, -1.61, 0.034, C.hole, 'hole'));

@@ -77,10 +77,10 @@
 			<div class="body">
 				<h2>Component Packages</h2>
 				<p>
-					See the real size of a package before ordering it, from 0402 chips to TO-220 and BGA.
-					Drawings at true scale after a ten second screen calibration, a 3D view, dimensions, pads
-					and KiCad footprint names, a side by side comparator, a selection helper and a sheet to
-					print at 1:1.
+					See the real size of a package before ordering it: chips from 0402 up, transistors, ICs,
+					connectors, buttons and trimmers. Drawings at true scale after a ten second screen
+					calibration, a 3D view, dimensions, pads and KiCad footprint names, a side by side
+					comparator, a selection helper and a sheet to print at 1:1.
 				</p>
 				<ul class="tags">
 					<li>electronics</li>

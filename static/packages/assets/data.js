@@ -5,7 +5,7 @@
 
    Champs :
      name, alt   nom affiche et autres noms
-     cats        categories : R C L D LED Q IC X
+     cats        categories : R C L D LED Q IC X CON SW POT
      grp         sous-titre dans le catalogue
      smd         true = monte en surface, false = traversant
      fam, g      forme 3D (voir shapes.js) et ses parametres
@@ -14,7 +14,8 @@
      lvl         difficulte de soudure, 1 a 5 (voir P.levels)
      bb          true = se plante sur un breadboard
      ex, note    exemples de pieces et remarque
-     r, q, d     chiffres typiques : resistance, transistor, diode */
+     r, q, d     chiffres typiques : resistance, transistor, diode
+     rate, use   connecteurs, boutons, potentiometres : limite typique et usages (aide au choix) */
 (function () {
   'use strict';
   var P = window.PKG = window.PKG || {};
@@ -27,7 +28,10 @@
     { id: 'LED', name: 'DEL', one: 'DEL' },
     { id: 'Q', name: 'Transistors et régulateurs', one: 'Transistor ou régulateur' },
     { id: 'IC', name: 'Circuits intégrés', one: 'Circuit intégré' },
-    { id: 'X', name: 'Quartz', one: 'Quartz' }
+    { id: 'X', name: 'Quartz', one: 'Quartz' },
+    { id: 'CON', name: 'Connecteurs', one: 'Connecteur' },
+    { id: 'SW', name: 'Boutons et interrupteurs', one: 'Bouton ou interrupteur' },
+    { id: 'POT', name: 'Potentiomètres', one: 'Potentiomètre' }
   ];
 
   P.levels = [
@@ -498,7 +502,165 @@
       note: "Le quartz d'horloge de 32,768 kHz en SMD." },
     { id: 'xcyl', kicad: 'Crystal:Crystal_C38-LF_D3.0mm_L8.0mm_Horizontal', name: 'Quartz cylindre 3 x 8', alt: '32,768 kHz', cats: ['X'], grp: 'Quartz traversant', smd: false,
       fam: 'cylxtal', g: { d: 3.0, l: 8.0, wire: 0.3, gap: 2.5 }, pins: 2, lvl: 1, bb: true,
-      note: "Le petit quartz de montre. Ses pattes sont très fines : il se couche sur la carte et se colle ou se soude par le corps." }
+      note: "Le petit quartz de montre. Ses pattes sont très fines : il se couche sur la carte et se colle ou se soude par le corps." },
+
+    /* ---------- Connecteurs ---------- */
+    { id: 'hdr1x4', kicad: 'Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical', name: 'Barrette mâle 1 x 4', alt: 'pas 2,54 mm', cats: ['CON'], grp: 'Barrettes et embases', smd: false,
+      fam: 'header', b: [2.54, 10.16, 2.54], g: { pitch: 2.54, bh: 2.54, pw: 0.64, top: 8.64 }, pitch: 2.54, pins: 4, lvl: 1, bb: true,
+      rate: 'environ 3 A par broche', use: ['carte', 'fil'],
+      note: "La barrette sécable de tous les kits : broches carrées de 0,64 mm au pas de 2,54 mm. Les fils Dupont s'y branchent directement." },
+    { id: 'hdr2x5', kicad: 'Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical', name: 'Barrette mâle 2 x 5', alt: 'pas 2,54 mm', cats: ['CON'], grp: 'Barrettes et embases', smd: false,
+      fam: 'header', b: [5.08, 12.7, 2.54], g: { pitch: 2.54, bh: 2.54, pw: 0.64, top: 8.64 }, pitch: 2.54, pins: 10, lvl: 1, bb: false,
+      rate: 'environ 3 A par broche', use: ['carte'],
+      note: "Deux rangées. Sans détrompeur : rien n'empêche de brancher le câble à l'envers. Pour une nappe, préférer l'embase HE10." },
+    { id: 'skt1x8', kicad: 'Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical', name: 'Barrette femelle 1 x 8', alt: 'pas 2,54 mm', cats: ['CON'], grp: 'Barrettes et embases', smd: false,
+      fam: 'socket', b: [2.54, 20.32, 8.5], g: { pitch: 2.54, h: 8.5 }, pitch: 2.54, pins: 8, lvl: 1, bb: true,
+      rate: 'environ 3 A par contact', use: ['carte'],
+      note: "Le connecteur des cartes Arduino. Avec une barrette mâle en face, deux cartes empilées sont écartées d'environ 11 mm." },
+    { id: 'hdr127', kicad: 'Connector_PinHeader_1.27mm:PinHeader_2x05_P1.27mm_Vertical', name: 'Barrette 2 x 5 au pas de 1,27', alt: 'connecteur SWD', cats: ['CON'], grp: 'Barrettes et embases', smd: false,
+      fam: 'header', b: [3.41, 6.35, 1.0], g: { box: [-1.07, -0.64, 2.34, 5.71], pitch: 1.27, bh: 1.0, pw: 0.4, top: 4.07 }, pitch: 1.27, pins: 10, lvl: 1, bb: false,
+      rate: 'environ 1 A par broche', use: ['debug'],
+      note: "Le connecteur de débogage des microcontrôleurs ARM (SWD, 10 broches). Deux fois plus serré qu'une barrette ordinaire : les pastilles se touchent presque." },
+    { id: 'idc10', kicad: 'Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical', name: 'Embase HE10 2 x 5', alt: 'IDC, pas 2,54 mm', cats: ['CON'], grp: 'Barrettes et embases', smd: false,
+      fam: 'shroud', b: [8.9, 20.36, 9.1], g: { h: 9.1, fl: 2.5, wall: 1.1, ptop: 8.0, pw: 0.64, gap: { side: 'x-', w: 4.5 } }, pitch: 2.54, pins: 10, lvl: 1, bb: false,
+      rate: 'environ 1 A par contact avec une nappe', use: ['debug', 'fil'],
+      note: "Une barrette 2 x 5 entourée de parois, avec une encoche qui empêche de brancher la nappe à l'envers. Elle prend deux fois la surface de la barrette nue." },
+    { id: 'jstxh4', kicad: 'Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical', name: 'JST XH 4 broches', alt: 'pas 2,5 mm', cats: ['CON'], grp: 'Fil à carte', smd: false,
+      fam: 'shroud', b: [12.4, 5.75, 7.0], g: { box: [-2.45, -2.35, 9.95, 3.4], h: 7.0, fl: 2.2, wall: 0.8, ptop: 6.2, pw: 0.64, col: 'cream' }, pitch: 2.5, pins: 4, lvl: 1, bb: true,
+      rate: '3 A par contact, 250 V', use: ['fil', 'alim'],
+      note: "Le connecteur blanc des batteries LiPo de modélisme (prise d'équilibrage), des ventilateurs et des capteurs. Le pas est de 2,50 mm, pas 2,54 : au-delà de 6 ou 7 broches il ne tombe plus sur une grille de 2,54 mm." },
+    { id: 'jstph2', kicad: 'Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical', name: 'JST PH 2 broches', alt: 'pas 2,0 mm', cats: ['CON'], grp: 'Fil à carte', smd: false,
+      fam: 'shroud', b: [5.9, 4.5, 6.0], g: { box: [-1.95, -1.7, 3.95, 2.8], h: 6.0, fl: 1.6, wall: 0.6, ptop: 5.0, pw: 0.5, col: 'cream', gap: { side: 'y-', w: 2.4 } }, pitch: 2.0, pins: 2, lvl: 1, bb: false,
+      rate: '2 A par contact, 100 V', use: ['fil', 'alim'],
+      note: "Le connecteur des petites batteries LiPo à une cellule. Attention : la polarité n'est pas normalisée d'un vendeur à l'autre." },
+    { id: 'jstsh4', kicad: 'Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal', name: 'JST SH 4 broches', alt: 'pas 1,0 mm, Qwiic, STEMMA QT', cats: ['CON'], grp: 'Fil à carte', smd: true,
+      fam: 'shell', b: [6.0, 4.25, 2.95], g: { box: [-3.0, -1.68, 3.0, 2.58], h: 2.95, col: 'cream', mouth: { dir: 'y-', w: 4.6, h: 1.5, z: 1.35 } }, pitch: 1.0, pins: 4, lvl: 3,
+      rate: '1 A par contact, 50 V', use: ['fil'],
+      note: "Le connecteur I2C des cartes Qwiic et STEMMA QT. Quatre contacts dans 6 mm : les pads sont à 1 mm de pas." },
+    { id: 'kk3', kicad: 'Connector_Molex:Molex_KK-254_AE-6410-03A_1x03_P2.54mm_Vertical', name: 'Molex KK 254, 3 broches', alt: 'pas 2,54 mm', cats: ['CON'], grp: 'Fil à carte', smd: false,
+      fam: 'shroud', b: [7.62, 5.8, 3.2], g: { box: [-1.27, -2.92, 6.35, 2.88], h: 3.2, fl: 3.2, wall: 1.3, only: 'y+', wtop: 11.7, ptop: 10.7, pw: 0.64, col: 'cream' }, pitch: 2.54, pins: 3, lvl: 1, bb: true,
+      rate: '4 A par contact', use: ['fil', 'alim'],
+      note: "Une barrette avec une paroi de verrouillage à friction. C'est le connecteur des ventilateurs de PC à 3 fils." },
+    { id: 'term508', kicad: 'TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal', name: 'Bornier à vis 2 pôles', alt: 'pas 5,08 mm', cats: ['CON'], grp: 'Borniers', smd: false,
+      fam: 'termblock', b: [10.16, 9.8, 13.8], g: { box: [-2.54, -5.2, 7.62, 4.6], h: 13.8, screw: 3.0, hole: 2.6, pw: 0.9 }, pitch: 5.08, pins: 2, lvl: 1, bb: false,
+      rate: '17,5 A, 400 V, fils de 2,5 mm² au plus', use: ['alim', 'fil'],
+      note: "Pour des fils nus, serrés par une vis. Les broches sont trop grosses pour un breadboard et demandent des trous de 1,3 mm." },
+    { id: 'term35', kicad: 'TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-2-3.5-H_1x02_P3.50mm_Horizontal', name: 'Bornier à vis 2 pôles', alt: 'pas 3,5 mm', cats: ['CON'], grp: 'Borniers', smd: false,
+      fam: 'termblock', b: [7.0, 7.55, 9.15], g: { box: [-1.75, -3.1, 5.25, 4.5], h: 9.15, screw: 2.4, hole: 1.9, pw: 0.9 }, pitch: 3.5, pins: 2, lvl: 1, bb: false,
+      rate: '17,5 A, 200 V, fils de 1,5 mm² au plus', use: ['alim', 'fil'],
+      note: "Le petit frère du bornier de 5,08 mm, pour des fils plus fins." },
+    { id: 'usbc', kicad: 'Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12', name: 'USB-C, 16 broches', alt: 'USB 2.0, par exemple TYPE-C-31-M-12', cats: ['CON'], grp: 'USB', smd: true,
+      fam: 'shell', b: [8.94, 7.35, 3.26], g: { box: [-4.47, -3.65, 4.47, 3.65], h: 3.26, r: 1.3, mouth: { dir: 'y-', w: 8.3, h: 2.5, r: 1.25, z: 1.63, tongue: { w: 6.7, h: 0.7, z: 1.63, col: 'ferrite' } } }, pitch: 0.5, pins: 16, lvl: 3,
+      rate: 'connecteur donné pour 5 A et 20 V ; un câble ordinaire est limité à 3 A', use: ['usb', 'alim'],
+      note: "La version à 16 broches suffit pour l'USB 2.0 et l'alimentation. Les pads sont à 0,5 mm de pas, et il faut deux résistances de 5,1 kΩ sur CC1 et CC2 pour qu'un chargeur fournisse du courant." },
+    { id: 'usbmicro', kicad: 'Connector_USB:USB_Micro-B_Molex-105017-0001', name: 'Micro-USB B', alt: 'par exemple Molex 105017-0001', cats: ['CON'], grp: 'USB', smd: true,
+      fam: 'shell', b: [7.5, 5.0, 2.55], g: { box: [-3.75, -1.9, 3.75, 3.1], h: 2.55, r: 0.6, mouth: { dir: 'y-', w: 6.9, h: 1.85, r: 0.5, z: 1.3, tongue: { w: 5.4, h: 0.5, z: 1.15, col: 'ferrite' } } }, pitch: 0.65, pins: 5, lvl: 3,
+      rate: '1,8 A sur VBUS, 1 A sur les signaux', use: ['usb'],
+      note: "Encore courant, mais remplacé par l'USB-C sur les nouveaux designs. Ce sont les pattes de la coque, soudées dans la carte, qui encaissent l'effort du câble. Dimensions approchées." },
+    { id: 'usba', kicad: 'Connector_USB:USB_A_Molex_67643_Horizontal', name: 'USB-A femelle', alt: 'traversant, couché', cats: ['CON'], grp: 'USB', smd: false,
+      fam: 'shell', b: [13.14, 13.72, 6.97], g: { box: [-3.07, -0.73, 10.07, 12.99], h: 6.97, mouth: { dir: 'y-', w: 12.5, h: 5.12, z: 3.6, tongue: { w: 11.0, h: 1.9, z: 4.7, col: 'white' } } }, pitch: 2.5, pins: 4, lvl: 1, bb: false,
+      use: ['usb'],
+      note: "La prise du côté hôte : c'est elle qui alimente le périphérique. Avec ses pattes de fixation, elle fait 14,4 mm de large." },
+    { id: 'usbb', kicad: 'Connector_USB:USB_B_OST_USB-B1HSxx_Horizontal', name: 'USB-B femelle', alt: 'traversant, couché', cats: ['CON'], grp: 'USB', smd: false,
+      yaw: 32, fam: 'shell', b: [16.5, 12.0, 10.7], g: { box: [-1.49, -4.75, 15.01, 7.25], h: 10.7, mouth: { dir: 'x+', w: 8.4, h: 7.7, r: 1.0, z: 5.5, tongue: { w: 5.6, h: 3.2, z: 5.5, col: 'white' } } }, pitch: 2.5, pins: 4, lvl: 1, bb: false,
+      rate: '1,5 A par contact, 30 V', use: ['usb'],
+      note: "La grosse prise carrée de l'Arduino Uno et des imprimantes. Très solide, mais elle prend 2 cm² de carte et 11 mm de haut." },
+    { id: 'barrel', kicad: 'Connector_BarrelJack:BarrelJack_Horizontal', name: 'Jack d\'alimentation', alt: '5,5 x 2,1 mm', cats: ['CON'], grp: 'Alimentation, audio et réseau', smd: false,
+      fam: 'shell', b: [14.4, 9.0, 11.0], g: { box: [-13.7, -4.5, 0.8, 4.5], h: 11.0, col: 'epoxy', mouth: { dir: 'x-', w: 6.3, round: true, z: 6.5, tongue: { w: 2.0, h: 2.0, z: 6.5, col: 'steel' } } }, pins: 3, lvl: 1, bb: false,
+      rate: '2,5 A, 24 V', use: ['alim'],
+      note: "Ses pattes sont des languettes plates : il faut des trous oblongs dans le PCB. Vérifier le diamètre de la broche centrale, 2,1 ou 2,5 mm, et la polarité de l'adaptateur." },
+    { id: 'jack35', kicad: 'Connector_Audio:Jack_3.5mm_CUI_SJ1-3523N_Horizontal', name: 'Jack audio 3,5 mm', alt: 'stéréo, traversant', cats: ['CON'], grp: 'Alimentation, audio et réseau', smd: false,
+      fam: 'shell', b: [12.0, 11.0, 5.0], g: { box: [-6.0, -7.7, 6.0, 3.3], h: 5.0, col: 'epoxy', edge: 3.3, nose: { dia: 6.0, len: 3.0, z: 2.5 } }, pins: 3, lvl: 1, bb: false,
+      rate: 'signaux audio seulement', use: ['media'],
+      note: "Trois contacts : pointe, anneau, manchon. Il n'y a pas de footprint standard : chaque modèle a le sien, il faut donc choisir la pièce avant de dessiner la carte. Le canon de 6 mm descend plus bas que la surface de la carte : le jack se place au bord." },
+    { id: 'microsd', kicad: 'Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5', name: 'Lecteur microSD', alt: 'par exemple Hirose DM3AT', cats: ['CON'], grp: 'Cartes et nappes', smd: true,
+      fam: 'shell', b: [13.85, 15.95, 1.68], g: { box: [-6.92, -7.83, 6.92, 8.12], h: 1.68, mouth: { dir: 'y-', w: 11.4, h: 0.8, z: 0.84 } }, pitch: 1.1, pins: 8, lvl: 3,
+      rate: 'signaux et 3,3 V', use: ['media'],
+      note: "Huit contacts au pas de 1,1 mm, plus la détection de carte. Prévoir la place de la carte qui dépasse, et celle du doigt qui la pousse." },
+    { id: 'rj45', kicad: 'Connector_RJ:RJ45_Amphenol_54602-x08_Horizontal', name: 'RJ45', alt: '8P8C, sans blindage', cats: ['CON'], grp: 'Alimentation, audio et réseau', smd: false,
+      fam: 'shell', b: [15.3, 17.74, 12.7], g: { box: [-3.21, -3.77, 12.1, 13.97], h: 12.7, col: 'epoxy', mouth: { dir: 'y-', w: 11.7, h: 7.0, z: 5.5, tongue: { w: 9.0, h: 0.5, z: 8.3, col: 'goldm' } } }, pitch: 1.27, pins: 8, lvl: 1, bb: false,
+      use: ['media'],
+      note: "La prise Ethernet. Pour un vrai port Ethernet, il existe des versions qui contiennent déjà les transformateurs d'isolement : elles sont plus longues." },
+    { id: 'smav', kicad: 'Connector_Coaxial:SMA_Amphenol_132134_Vertical', name: 'SMA vertical', alt: 'traversant, 50 Ω', cats: ['CON'], grp: 'RF', smd: false,
+      fam: 'coax', b: [7.0, 7.0, 9.53], g: { box: [-3.5, -3.5, 3.5, 3.5], bh: 1.7, d: 6.35, h: 9.53 }, pitch: 5.08, pins: 5, lvl: 1, bb: false,
+      rate: 'jusqu\'à plusieurs GHz', use: ['rf'],
+      note: "Le connecteur vissé des antennes et des instruments de mesure. Les quatre pattes de coin sont la masse, celle du centre est le signal." },
+    { id: 'ufl', kicad: 'Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical', name: 'U.FL', alt: 'IPEX, MHF1', cats: ['CON'], grp: 'RF', smd: true,
+      fam: 'coax', b: [2.6, 2.6, 1.25], g: { box: [-1.3, -1.3, 1.3, 1.3], bh: 0.45, bcol: 'cream', d: 2.0, h: 1.25 }, pins: 3, lvl: 3,
+      rate: 'jusqu\'à 6 GHz, une trentaine de branchements', use: ['rf'],
+      note: "Le minuscule connecteur d'antenne des modules Wi-Fi et GPS. Il se clipse par le dessus et ne supporte qu'une trentaine de cycles. Avec le câble branché, l'ensemble fait 2 à 2,5 mm de haut." },
+    { id: 'ffc24', kicad: 'Connector_FFC-FPC:Hirose_FH12-24S-0.5SH_1x24-1MP_P0.50mm_Horizontal', name: 'Connecteur FPC 24 contacts', alt: 'pas 0,5 mm, par exemple FH12', cats: ['CON'], grp: 'Cartes et nappes', smd: true,
+      fam: 'shell', b: [16.1, 5.6, 2.0], g: { box: [-8.05, -1.2, 8.05, 4.4], h: 2.0, col: 'cream', noSide: true, flap: { d: 1.6, z0: 0.9, col: 'ferrite' }, mouth: { dir: 'y-', w: 12.6, h: 0.3, z: 0.45 } }, pitch: 0.5, pins: 24, lvl: 3,
+      rate: '0,5 A par contact', use: ['fil', 'media'],
+      note: "Pour les nappes plates des écrans et des caméras. Un volet se relève pour glisser la nappe. Vérifier si les contacts sont en haut ou en bas : cela décide du sens de la nappe." },
+
+    /* ---------- Boutons et interrupteurs ---------- */
+    { id: 'tact6', kicad: 'Button_Switch_THT:SW_PUSH_6mm_H5mm', name: 'Bouton poussoir 6 x 6', alt: 'traversant, 4 pattes', cats: ['SW'], grp: 'Boutons poussoirs', smd: false,
+      fam: 'tact', b: [6.0, 6.0, 3.4], g: { box: [0.25, -0.75, 6.25, 5.25], bh: 3.4, h: 5.0, pd: 3.5 }, pitch: 4.5, pins: 4, lvl: 1, bb: true,
+      rate: '50 mA, 24 V', use: ['push'],
+      note: "Le bouton de tous les kits. Les quatre pattes sont reliées deux par deux : en cas de doute, câbler deux pattes en diagonale. Il existe en plusieurs hauteurs, de 4,3 à 9,5 mm et plus." },
+    { id: 'tact12', kicad: 'Button_Switch_THT:SW_PUSH-12mm', name: 'Bouton poussoir 12 x 12', alt: 'traversant, 4 pattes', cats: ['SW'], grp: 'Boutons poussoirs', smd: false,
+      fam: 'tact', b: [12.0, 12.0, 3.5], g: { box: [0.25, -3.5, 12.25, 8.5], bh: 3.5, h: 7.3, pd: 7.1, ph: 4.3, cap: [3.8, 3.8, 7.3] }, pitch: 5.0, pins: 4, lvl: 1, bb: true,
+      rate: '50 mA, 24 V', use: ['push'],
+      note: "Plus gros et plus agréable sous le doigt. Le téton carré reçoit un capuchon de couleur." },
+    { id: 'tact6smd', kicad: 'Button_Switch_SMD:SW_SPST_B3S-1000', name: 'Bouton poussoir 6 x 6 SMD', alt: 'par exemple Omron B3S', cats: ['SW'], grp: 'Boutons poussoirs', smd: true,
+      fam: 'tact', b: [6.0, 6.6, 3.4], g: { box: [-3.0, -3.3, 3.0, 3.3], bh: 3.4, h: 4.3, pd: 3.0 }, pitch: 4.5, pins: 4, lvl: 2,
+      rate: '50 mA, 24 V', use: ['push'],
+      note: "La version SMD du bouton classique, avec quatre pattes sur deux côtés." },
+    { id: 'tact4smd', kicad: 'Button_Switch_SMD:SW_SPST_PTS810', name: 'Bouton poussoir 4,2 x 3,2', alt: 'par exemple C&K PTS810', cats: ['SW'], grp: 'Boutons poussoirs', smd: true,
+      fam: 'tact', b: [4.2, 3.2, 1.9], g: { box: [-2.1, -1.6, 2.1, 1.6], bh: 1.9, h: 2.5, ps: [2.0, 1.3] }, pins: 4, lvl: 3,
+      rate: '50 mA, 16 V', use: ['push'],
+      note: "Le bouton Reset et Boot des cartes de développement." },
+    { id: 'tact3smd', kicad: 'Button_Switch_SMD:SW_SPST_B3U-1000P', name: 'Bouton poussoir 3 x 2,5', alt: 'par exemple Omron B3U', cats: ['SW'], grp: 'Boutons poussoirs', smd: true,
+      fam: 'tact', b: [3.0, 2.5, 1.2], g: { box: [-1.5, -1.25, 1.5, 1.25], bh: 1.2, h: 1.6, pd: 1.5 }, pins: 2, lvl: 3,
+      rate: '50 mA, 12 V', use: ['push'],
+      note: "Parmi les plus petits boutons soudables à la main. On l'actionne avec l'ongle ou la pointe d'un stylo." },
+    { id: 'slide', kicad: 'Button_Switch_THT:SW_Slide_SPDT_Straight_CK_OS102011MS2Q', name: 'Interrupteur à glissière', alt: 'SPDT, traversant', cats: ['SW'], grp: 'Interrupteurs', smd: false,
+      fam: 'slide', b: [8.6, 4.3, 4.7], g: { box: [-2.3, -2.15, 6.3, 2.15], h: 4.7, slot: [-0.2, -0.9, 4.2, 0.9], lever: [0.0, -0.9, 2.0, 0.9, 4.7, 8.7] }, pitch: 2.0, pins: 3, lvl: 1, bb: false,
+      rate: '0,1 A, 12 V', use: ['slide'],
+      note: "Trois broches au pas de 2 mm : il ne tombe pas sur un breadboard. Les deux pattes larges tiennent le boîtier." },
+    { id: 'slidesmd', kicad: 'Button_Switch_SMD:SW_SPDT_PCM12', name: 'Interrupteur à glissière SMD', alt: 'par exemple C&K PCM12', cats: ['SW'], grp: 'Interrupteurs', smd: true,
+      fam: 'slide', b: [6.7, 2.6, 1.4], g: { box: [-3.35, -1.0, 3.35, 1.6], h: 1.4, lever: [-1.4, 1.6, -0.1, 3.15, 0.2, 1.2] }, pins: 3, lvl: 3,
+      rate: '0,3 A, 6 V', use: ['slide'],
+      note: "L'interrupteur marche-arrêt des petites cartes à batterie. Le levier sort sur le côté : il doit dépasser du bord de la carte." },
+    { id: 'dipsw4', kicad: 'Button_Switch_THT:SW_DIP_SPSTx04_Slide_9.78x12.34mm_W7.62mm_P2.54mm', name: 'DIP switch 4 positions', alt: 'traversant', cats: ['SW'], grp: 'Interrupteurs', smd: false,
+      fam: 'dipsw', b: [9.78, 12.34, 5.9], g: { box: [-1.08, -2.36, 8.7, 9.98], h: 5.9, knob: 0.8 }, pitch: 2.54, pins: 8, lvl: 1, bb: true,
+      rate: '50 mA commutés, 24 V', use: ['dip'],
+      note: "Quatre interrupteurs dans le footprint d'un DIP-8. Pour des réglages faits une fois : adresse, mode de démarrage." },
+
+    /* ---------- Potentiometres et encodeurs ---------- */
+    { id: 'rm065', kicad: 'Potentiometer_THT:Potentiometer_Runtron_RM-065_Vertical', name: 'Trimmer 6 mm', alt: 'RM-065', cats: ['POT'], grp: 'Trimmers', smd: false,
+      fam: 'trimmer', b: [6.4, 7.0, 4.8], g: { box: [-0.7, -1.1, 5.7, 5.7], round: [2.5, 2.5, 3.2], z0: 2.7, h: 7.1, col: 'blue', rotor: [2.5, 2.5, 4.4, 7.5, 'white'], cross: true }, pitch: 5.0, pins: 3, lvl: 1, bb: true,
+      rate: '0,1 W', use: ['trim'],
+      note: "Le petit trimmer bleu et blanc des kits, un seul tour. Se règle avec un tournevis, par le dessus. Il repose sur les épaulements de ses pattes, à 7,5 mm de haut en tout." },
+    { id: 'pt10', kicad: 'Potentiometer_THT:Potentiometer_Piher_PT-10-V10_Vertical', name: 'Trimmer 10 mm', alt: 'Piher PT-10', cats: ['POT'], grp: 'Trimmers', smd: false,
+      fam: 'trimmer', b: [10.3, 10.3, 4.8], g: { round: [5.0, -2.65, 5.15], z0: 0.5, h: 4.4, col: 'ferrite', rotor: [5.0, -2.65, 5.0, 4.8, 'cream'] }, pitch: 5.0, pins: 3, lvl: 1, bb: true,
+      rate: '0,15 W', use: ['trim'],
+      note: "Trimmer rond à un tour. Certains modèles acceptent un axe ou une molette en plastique pour le régler à la main." },
+    { id: 'p3386', kicad: 'Potentiometer_THT:Potentiometer_Bourns_3386P_Vertical', name: 'Trimmer carré 9,5 mm', alt: 'Bourns 3386P', cats: ['POT'], grp: 'Trimmers', smd: false,
+      fam: 'trimmer', b: [9.53, 9.53, 4.83], g: { box: [-4.78, -7.3, 4.75, 2.23], h: 4.6, col: 'blue', rotor: [-0.02, -2.54, 4.6, 4.83, 'cream'], cross: true }, pitch: 2.54, pins: 3, lvl: 1, bb: true,
+      rate: '0,5 W', use: ['trim'],
+      note: "Trimmer à un tour, réglé par le dessus. Ses trois pattes en triangle tombent sur la grille de 2,54 mm." },
+    { id: 'p3296', kicad: 'Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical', name: 'Trimmer multitour', alt: 'Bourns 3296W, 25 tours', cats: ['POT'], grp: 'Trimmers', smd: false,
+      fam: 'trimmer', b: [9.53, 4.83, 10.03], g: { box: [-7.3, -2.41, 2.23, 2.42], h: 10.03, col: 'blue', rotor: [0.95, 1.15, 2.2, 11.55, 'goldm'] }, pitch: 2.54, pins: 3, lvl: 1, bb: true,
+      rate: '0,5 W', use: ['multi'],
+      note: "Vingt-cinq tours de vis pour parcourir toute la piste : idéal pour un réglage fin, par exemple un offset ou une tension de référence. La vis en laiton est sur le dessus." },
+    { id: 'tc33', kicad: 'Potentiometer_SMD:Potentiometer_Bourns_TC33X_Vertical', name: 'Trimmer SMD 3 mm', alt: 'Bourns TC33X', cats: ['POT'], grp: 'Trimmers', smd: true,
+      fam: 'trimmer', b: [3.8, 3.0, 1.2], g: { box: [-2.0, -1.5, 1.8, 1.5], z0: 0.02, h: 0.6, col: 'cream', rotor: [0, 0, 3.0, 1.2, 'steel'], cross: true }, pins: 3, lvl: 3,
+      rate: '0,15 W', use: ['trim'],
+      note: "Trimmer ouvert, très plat. Fragile : il supporte peu de réglages et craint le flux de soudure." },
+    { id: 'p3314', kicad: 'Potentiometer_SMD:Potentiometer_Bourns_3314J_Vertical', name: 'Trimmer SMD 4,5 mm', alt: 'Bourns 3314J', cats: ['POT'], grp: 'Trimmers', smd: true,
+      fam: 'trimmer', b: [4.5, 4.5, 2.55], g: { box: [-2.25, -2.25, 2.25, 2.25], z0: 0.02, h: 2.1, col: 'ferrite', rotor: [0, 0, 3.0, 2.55, 'white'], cross: true }, pins: 3, lvl: 2,
+      rate: '0,25 W', use: ['trim'],
+      note: "Trimmer SMD fermé, plus robuste que les modèles ouverts." },
+    { id: 'rk09', kicad: 'Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical', name: 'Potentiomètre 9 mm', alt: 'Alps RK09K, axe vertical', cats: ['POT'], grp: 'Potentiomètres et encodeurs', smd: false,
+      fam: 'pot', b: [12.0, 9.8, 6.8], g: { box: [1.0, -2.4, 13.0, 7.4], h: 6.8, c: [7.0, 2.5], shaft: [6.0, 20.0] }, pitch: 2.5, pins: 3, lvl: 1, bb: false,
+      rate: '0,05 W', use: ['knob'],
+      note: "Le potentiomètre à bouton des pédales d'effet et des synthétiseurs. Les deux grosses pattes tiennent le boîtier quand on tourne l'axe. L'axe existe en 15 ou 20 mm de long, mesurés depuis la carte." },
+    { id: 'ec11', kicad: 'Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm', name: 'Encodeur rotatif', alt: 'Alps EC11, avec poussoir', cats: ['POT'], grp: 'Potentiomètres et encodeurs', smd: false,
+      fam: 'pot', b: [12.0, 11.6, 6.5], g: { box: [1.5, -3.3, 13.5, 8.3], h: 6.5, c: [7.5, 2.5], bush: [7.0, 11.5], shaft: [6.0, 20.0] }, pitch: 2.5, pins: 5, lvl: 1, bb: false,
+      rate: '10 mA, 5 V', use: ['knob'],
+      note: "Il tourne sans fin et envoie des impulsions au lieu d'une tension. Trois broches pour la rotation, deux pour le poussoir de l'axe. La hauteur du corps et la longueur de l'axe changent selon la référence." }
   ];
 
   /* Chiffres pour l'aide au choix. Ce sont des ordres de grandeur, pas des garanties. */
@@ -519,6 +681,6 @@
       plcc3528: ['loin', 'eclairage'], led2835: ['eclairage'], led5050: ['eclairage'] },
     xKind: { hc49u: 'mhz', hc49s: 'mhz', hc49smd: 'mhz', x5032: 'mhz', x3225: 'mhz', x2520: 'mhz', x2016: 'mhz', x3215: 'khz', xcyl: 'khz' },
     /* tailles que personne ne choisit sans y etre oblige */
-    rare: { c01005: 1, c0201: 1, wlcsp16: 1, sot523: 1, minimelf: 1, hc49u: 1 }
+    rare: { c01005: 1, c0201: 1, wlcsp16: 1, sot523: 1, minimelf: 1, hc49u: 1, hdr127: 1 }
   };
 })();
