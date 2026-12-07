@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Formulaire | ELE2307</title>
 <link rel="stylesheet" href="assets/katex/katex.min.css">
-<link rel="stylesheet" href="assets/style.css?v=13">
+<link rel="stylesheet" href="assets/style.css?v=14">
 </head>
 <body>
 <header class="site-header">
@@ -23,8 +23,10 @@
     <a href="cours9.html">Cours 9</a>
     <a href="cours10.html">Cours 10A</a>
     <a href="cours10b.html">Cours 10B</a>
+    <a href="cours11.html">Cours 11</a>
     <a href="formulaire.html">Formulaire</a>
     <a href="intra.html">Intra</a>
+    <a href="final.html">Final</a>
     <a href="errata.html">Errata</a>
     <button class="theme-btn" type="button">Thème</button>
   </nav>
@@ -37,7 +39,7 @@
 <div class="course-hero">
   <div class="kicker">Formulaire ELE2307 - version commentée</div>
   <h1>Formulaire par cours</h1>
-  <p class="meta">Même structure que le formulaire officiel distribué avec le cours (Notion → Formule → Condition d’emploi), enrichi des formules intermédiaires utiles en examen. Une section par cours, du cours 1 au cours 10.</p>
+  <p class="meta">Même structure que le formulaire officiel distribué avec le cours (Notion → Formule → Condition d’emploi), enrichi des formules intermédiaires utiles en examen. Une section par cours, du cours 1 au cours 11 (le cours 11 est hors examen).</p>
   <p class="small">Astuce : <strong>Ctrl+P</strong> imprime cette page sans l’entête ni le sommaire. Pensez à vérifier que le formulaire officiel autorisé à l’examen contient bien ce que vous utilisez.</p>
 </div>
 
@@ -491,6 +493,40 @@
   <tr><th class="notion">Photométrie</th>
     <td class="f"><p>éclairement (lux) = flux lumineux (lm) / surface (m²)</p><p>efficacité lumineuse (lm/W) = flux lumineux (lm) / puissance électrique (W)</p></td>
     <td class="rem">lumen : flux pondéré par la sensibilité de l'œil (maximum à 555 nm) ; incandescence 15 lm/W, LED 80 à 100 lm/W</td></tr>
+</table>
+</section>
+
+<section class="form-section">
+<h2>Cours 11 - Le transistor bipolaire (hors examen)</h2>
+<p class="small">Ce cours ne fait pas partie de la matière de l'examen final et rien de cette section ne figure sur le formulaire officiel. Formules tirées des notes « Le transistor bipolaire », pour un transistor NPN.</p>
+<table class="formulaire">
+  <tr><th class="notion">Courant de collecteur</th>
+    <td class="f"><p>\(\displaystyle I_C = -qAD_b\,\frac{n_b(w) - n_b(0)}{w}\)</p><p>\(\displaystyle I_C = \frac{qAD_b\,n_{be}}{w}\,e^{qV_{BE}/kT} = I_S\,e^{qV_{BE}/kT}\)</p></td>
+    <td class="rem">région active ; \(n_b(0) = n_{be}\,e^{qV_{BE}/kT}\), \(n_b(w) \approx 0\), \(n_{be} = n_i^2/N_B\) ; \(w\) : zone neutre de la base ; \(\times10\) tous les 59,5 mV</td></tr>
+  <tr><th class="notion">Courant de base</th>
+    <td class="f">\(\displaystyle I_B = \frac{qA\int_0^w n_b(x)\,dx}{\tau_N} = \frac{qA\,w\,n_{be}}{2\tau_N}\,e^{qV_{BE}/kT}\)</td>
+    <td class="rem">remplace les trous perdus par recombinaison ; l'intégrale est l'aire du triangle \(w\,n_b(0)/2\) ; \(\tau_N\) : durée de vie des électrons dans la base</td></tr>
+  <tr><th class="notion">Gain en courant</th>
+    <td class="f"><p>\(\displaystyle \beta = \frac{I_C}{I_B} = \frac{\tau_N}{\tau_T}\) ; \(\displaystyle \tau_T = \frac{w^2}{2D_b}\)</p><p>\(I_E = I_C + I_B = (\beta + 1)\,I_B\)</p></td>
+    <td class="rem">\(\tau_T\) : temps de transit dans la base ; \(\beta\) ne dépend pas de \(V_{BE}\) ; base deux fois plus courte : gain quatre fois plus grand</td></tr>
+  <tr><th class="notion">Régions d'opération</th>
+    <td class="f"><p>active : \(I_C = \beta I_B\), \(V_{CE} \gt V_{CE(sat)}\)</p><p>coupure : \(I_C = 0\) ; saturation : \(V_{CE} \approx V_{CE(sat)}\), \(I_C \lt \beta I_B\)</p><p>droite de charge : \(\displaystyle I_C = \frac{V_{CC} - V_{CE}}{R_C}\)</p></td>
+    <td class="rem">\(V_{CE(sat)}\) : quelques dixièmes de volt ; saturation dès que \(\beta I_B \gt (V_{CC} - V_{CE(sat)})/R_C\) ; coupure et saturation : interrupteur</td></tr>
+  <tr><th class="notion">Modèle petit signal</th>
+    <td class="f"><p>\(\displaystyle g_m = \frac{I_C}{V_T}\) ; \(\displaystyle r_\pi = \frac{\beta V_T}{I_C}\) ; \(\displaystyle \frac{1}{r_o} = \frac{I_C}{|V_A| + V_{CE}}\)</p><p>\(c_\pi = C_{dE} + C_{sE}\) ; \(c_\mu = C_{dC}\)</p></td>
+    <td class="rem">région active, autour du point d'opération ; \(V_T = kT/q\) ; \(g_mr_\pi = \beta\) ; \(V_A\) : tension d'Early (modulation de la longueur de la base)</td></tr>
+  <tr><th class="notion">Modèle en h (émetteur commun)</th>
+    <td class="f">\(h_{ie} = r_B + r_E + r_\pi \approx r_\pi\) ; \(h_{fe} = \beta\) ; \(h_{oe} \approx 1/r_o\) ; \(g_m = h_{fe}/h_{ie}\)</td>
+    <td class="rem">paramètres des fiches techniques, mesurés aux fréquences moyennes</td></tr>
+  <tr><th class="notion">Polarisation par pont de base</th>
+    <td class="f"><p>\(R_{Th} = R_{B1} \parallel R_{B2}\) ; \(\displaystyle V_{Th} = \frac{V_{CC}R_{B2}}{R_{B1} + R_{B2}}\)</p><p>\(\displaystyle I_B = \frac{V_{Th} - V_{BE}}{R_{Th} + (\beta + 1)R_E}\)</p><p>\(V_{CE} = V_{CC} - I_CR_C - I_ER_E\)</p></td>
+    <td class="rem">\(V_{BE} \approx 0{,}7\) V ; vérifier \(V_{CE} \gt V_{CE(sat)}\) avant d'utiliser le modèle petit signal</td></tr>
+  <tr><th class="notion">Amplificateur à émetteur commun</th>
+    <td class="f"><p>\(R_{in} = R_B \parallel \left[h_{ie} + (h_{fe} + 1)R_E\right]\) ; \(R_{out} \approx R_C\)</p><p>\(\displaystyle A_v = -\frac{h_{fe}\,(R_C \parallel R_L)}{h_{ie} + (h_{fe} + 1)R_E}\)</p></td>
+    <td class="rem">fréquences moyennes ; si \(R_E\) est grande, \(A_v \approx -(R_C \parallel R_L)/R_E\) ; \(R_E\) découplée : \(A_v = -h_{fe}(R_C \parallel R_L)/h_{ie}\)</td></tr>
+  <tr><th class="notion">Fréquences de coupure</th>
+    <td class="f"><p>\(\displaystyle f_{CBi} = \frac{1}{2\pi R_{in}C_i}\) ; \(\displaystyle f_{CBo} = \frac{1}{2\pi(R_{out} + R_L)C_o}\)</p><p>\(\displaystyle f_{CH} = \frac{1}{2\pi\,(R_{sig} \parallel R_{inTR} \parallel R_B)\,c_\pi}\)</p></td>
+    <td class="rem">condensateurs de liaison : passe-haut ; capacité \(c_\pi\) : passe-bas ; bande passante entre la plus élevée des coupures basses et \(f_{CH}\)</td></tr>
 </table>
 </section>
 

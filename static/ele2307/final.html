@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Révision pour l'examen final | ELE2307</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css?v=14">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html">ELE2307 <small>Thermodynamique statistique et semiconducteurs</small></a>
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="cours1.html">Cours 1</a>
+    <a href="cours2.html">Cours 2</a>
+    <a href="cours3.html">Cours 3</a>
+    <a href="cours4.html">Cours 4</a>
+    <a href="cours5.html">Cours 5</a>
+    <a href="cours6.html">Cours 6</a>
+    <a href="cours7.html">Cours 7</a>
+    <a href="cours8.html">Cours 8</a>
+    <a href="cours9.html">Cours 9</a>
+    <a href="cours10.html">Cours 10A</a>
+    <a href="cours10b.html">Cours 10B</a>
+    <a href="cours11.html">Cours 11</a>
+    <a href="formulaire.html">Formulaire</a>
+    <a href="intra.html">Intra</a>
+    <a href="final.html">Final</a>
+    <a href="errata.html">Errata</a>
+    <button class="theme-btn" type="button">Thème</button>
+  </nav>
+</header>
+
+<main class="layout">
+<aside class="toc"></aside>
+<article class="content">
+<svg class="fig-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0.8 L9,5 L0,9.2 z" style="fill:var(--text)"/></marker><marker id="ahe" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0.8 L9,5 L0,9.2 z" style="fill:var(--accent)"/></marker><marker id="ahh" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0.8 L9,5 L0,9.2 z" style="fill:var(--bad)"/></marker><marker id="ahd" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0.8 L9,5 L0,9.2 z" style="fill:var(--accent-2)"/></marker><marker id="ahw" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0.8 L9,5 L0,9.2 z" style="fill:var(--warn)"/></marker></defs></svg>
+
+<div class="course-hero">
+  <div class="kicker">Examen final - décembre 2026</div>
+  <h1>Révision pour l'examen final</h1>
+  <p class="meta">Matière visée : cours 7 à 10B, tout ce qui suit l'intra | Cours 11 hors examen | Format annoncé au plan de cours | Fiches, méthodes, banque de questions et examen blanc</p>
+  <p><span class="pill accent">Statistique quantique</span><span class="pill accent">Corps noir</span><span class="pill accent">Semiconducteurs</span><span class="pill accent">Jonction PN</span><span class="pill accent">Applications</span><span class="pill accent">Examen blanc</span></p>
+  <p class="small">Comment s'en servir : lire les cinq fiches (section 3), vérifier les valeurs à connaître (section 4), s'entraîner avec les méthodes types et la banque de questions (sections 5 et 6), puis faire l'examen blanc d'un trait, sur papier, sans ouvrir les corrigés (section 7).</p>
+</div>
+
+<div class="box warn"><span class="label">À vérifier sur Moodle</span>
+  <p>Cette page suppose que le final porte sur les cours 7 à 10B. Le plan de cours dit seulement que « tous les sujets abordés en cours ou dans le manuel » peuvent être évalués : si l'examen est cumulatif, la <a href="#cumulatif">section 8</a> renvoie vers la matière de l'intra. Le <a href="cours11.html">cours 11</a> (transistor bipolaire) est hors examen. L'examen blanc est de moi : ce n'est pas un ancien examen du cours.</p>
+</div>
+
+<h2>1. L'examen en bref</h2>
+<p>Le plan de cours annonce la structure des examens. Elle indique où vont les points, donc où mettre le temps de révision.</p>
+<table>
+  <tr><th>Partie</th><th>Poids</th><th>Ce que ça veut dire</th></tr>
+  <tr><td>Questions simples de compréhension du cours</td><td class="num">40 à 60 %</td><td>Définitions, sens physique d'une formule, « que se passe-t-il si on double la température ». Des questions à choix multiples sont possibles.</td></tr>
+  <tr><td>Exercices courts d'application directe</td><td class="num">30 à 40 %</td><td>Proches de ceux vus en cours et en TD : une formule, des données, une réponse avec son unité.</td></tr>
+  <tr><td>Un exercice long</td><td class="num">environ 10 %</td><td>Réutilise les techniques du cours et des TD, découpé en petites étapes dont le cheminement est donné.</td></tr>
+</table>
+<div class="box warn"><span class="label">Règles de correction du plan de cours</span>
+  <ul>
+    <li><strong>Pas de notation partielle :</strong> une réponse est juste (tous les points) ou fausse (zéro).</li>
+    <li><strong>Une valeur sans unité, ou avec une unité fausse, est fausse.</strong></li>
+    <li>Une réponse donnée sans explication ni calcul est comptée fausse, sauf pour les questions de connaissance du cours.</li>
+    <li>Il est recommandé d'écrire au stylo.</li>
+  </ul>
+</div>
+<div class="box tip"><span class="label">Ce que ça change dans la façon de répondre</span>
+  <p>Écrire la formule en lettres, puis l'application numérique, puis le résultat encadré avec son unité. Garder un seul système d'unités du début à la fin : le centimètre pour la jonction PN (\(\epsilon_s\) en F/cm, dopages en cm⁻³), le mètre pour le corps noir. Vérifier l'ordre de grandeur avant de passer à la suite : une barrière de jonction vaut moins d'un volt, une zone désertée moins d'un micromètre, une concentration de minoritaires quelques \(10^{4}\) cm⁻³. Comme une erreur de calcul coûte toute la question, les questions de compréhension sont les points les plus sûrs : commencer par elles.</p>
+</div>
+<p class="small">Le formulaire officiel s'arrête au cours 10A : aucune formule du cours 10B n'y figure. Le <a href="formulaire.html">formulaire du site</a> marque ce qui est un complément.</p>
+
+<h2>2. La carte de la matière</h2>
+<figure class="fig"><svg viewBox="0 0 690 334" width="690" height="334" role="img" aria-label="Carte de la matière du final : la statistique quantique du cours 7 mène au corps noir du cours 8 pour les bosons et aux semiconducteurs du cours 9 pour les fermions, puis à la jonction PN du cours 10A et à ses applications du cours 10B ; le cours 11 sur le transistor est hors examen"><rect x="16.0" y="22.0" width="190.0" height="106.0" rx="10.0" class="reg-n"/><text x="28.0" y="41.0" class="sm te">Cours 7</text><text x="28.0" y="59.0" class="b">Statistique quantique</text><text x="28.0" y="79.0" class="sm">P<tspan class="sub" dy="3.6">s</tspan><tspan dy="-3.6"> = C e</tspan><tspan class="sub" dy="-5.0">−ε/kT</tspan></text><text x="28.0" y="96.0" class="sm">fermions : ⟨n⟩ = 1/(e<tspan class="sub" dy="-5.0">x</tspan><tspan dy="5.0"> + 1)</tspan></text><text x="28.0" y="113.0" class="sm">bosons : ⟨n⟩ = 1/(e<tspan class="sub" dy="-5.0">x</tspan><tspan dy="5.0"> − 1)</tspan></text><rect x="250.0" y="22.0" width="190.0" height="106.0" rx="10.0" class="reg-n"/><text x="262.0" y="41.0" class="sm te">Cours 8</text><text x="262.0" y="59.0" class="b">Corps noir</text><text x="262.0" y="79.0" class="sm">photons : bosons, µ = 0</text><text x="262.0" y="96.0" class="sm">u = aT<tspan class="sub" dy="-5.0">4</tspan><tspan dy="5.0"> ; J = σT</tspan><tspan class="sub" dy="-5.0">4</tspan></text><text x="262.0" y="113.0" class="sm">λ<tspan class="sub" dy="3.6">max</tspan><tspan dy="-3.6">T = 2,9 mm K</tspan></text><rect x="16.0" y="190.0" width="190.0" height="106.0" rx="10.0" class="reg-n"/><text x="28.0" y="209.0" class="sm te">Cours 9</text><text x="28.0" y="227.0" class="b">Semiconducteurs</text><text x="28.0" y="247.0" class="sm">bandes, niveau de Fermi</text><text x="28.0" y="264.0" class="sm">n<tspan class="sub" dy="3.6">e</tspan><tspan dy="-3.6">n</tspan><tspan class="sub" dy="3.6">h</tspan><tspan dy="-3.6"> = n</tspan><tspan class="sub" dy="3.6">i</tspan><tspan class="sub" dy="-8.6">2</tspan><tspan dy="5.0"> ; dopage N et P</tspan></text><text x="28.0" y="281.0" class="sm">dérive et diffusion</text><rect x="250.0" y="190.0" width="190.0" height="106.0" rx="10.0" class="reg-n"/><text x="262.0" y="209.0" class="sm te">Cours 10A</text><text x="262.0" y="227.0" class="b">Jonction PN</text><text x="262.0" y="247.0" class="sm">zone désertée : V<tspan class="sub" dy="3.6">B</tspan><tspan dy="-3.6">, W, E</tspan><tspan class="sub" dy="3.6">max</tspan></text><text x="262.0" y="264.0" class="sm">C = εA/W</text><text x="262.0" y="281.0" class="sm">I = I<tspan class="sub" dy="3.6">S</tspan><tspan dy="-3.6">(e</tspan><tspan class="sub" dy="-5.0">qV/kT</tspan><tspan dy="5.0"> − 1)</tspan></text><rect x="484.0" y="190.0" width="190.0" height="106.0" rx="10.0" class="reg-n"/><text x="496.0" y="209.0" class="sm te">Cours 10B</text><text x="496.0" y="227.0" class="b">Applications</text><text x="496.0" y="247.0" class="sm">varicap, photodiode</text><text x="496.0" y="264.0" class="sm">cellule solaire</text><text x="496.0" y="281.0" class="sm">LED : hν ≈ ε<tspan class="sub" dy="3.6">gap</tspan></text><rect x="484.0" y="22.0" width="190.0" height="106.0" rx="10.0" class="dash"/><text x="496.0" y="41.0" class="sm mut">Cours 11</text><text x="496.0" y="59.0" class="b mut">Transistor</text><text x="496.0" y="79.0" class="sm mut">deux jonctions PN dos à dos</text><text x="496.0" y="96.0" class="sm tw">hors examen</text><line x1="208.0" y1="75.0" x2="247.0" y2="75.0" class="ln" marker-end="url(#ah)"/><line x1="111.0" y1="130.0" x2="111.0" y2="187.0" class="ln" marker-end="url(#ah)"/><text x="119.0" y="163.0" class="sm">fermions : électrons d’un solide</text><line x1="208.0" y1="243.0" x2="247.0" y2="243.0" class="ln" marker-end="url(#ah)"/><line x1="442.0" y1="243.0" x2="481.0" y2="243.0" class="ln" marker-end="url(#ah)"/><line x1="420.0" y1="130.0" x2="514.0" y2="187.0" class="cw" marker-end="url(#ahw)"/><text x="462.0" y="153.0" class="sm tw">photons : hν et ε<tspan class="sub" dy="3.6">gap</tspan></text><line x1="639.0" y1="188.0" x2="639.0" y2="131.0" class="dash" marker-end="url(#ah)"/><text x="16.0" y="322.0" class="sm mut">Fil conducteur : compter les états et leur probabilité, puis l’appliquer aux photons et aux électrons.</text></svg><figcaption>Figure 1 - La matière du final en une image. Chaque cours réutilise le précédent.</figcaption></figure>
+<p>La seconde moitié du cours est une seule histoire. Le <strong>cours 7</strong> donne la probabilité qu'un état soit occupé, et montre que les particules se rangent en deux familles, fermions et bosons. Le <strong>cours 8</strong> applique la statistique des bosons aux photons : c'est le rayonnement du corps noir. Le <strong>cours 9</strong> applique celle des fermions aux électrons d'un solide : bandes, niveau de Fermi, électrons et trous, dopage. Le <strong>cours 10A</strong> met en contact un semiconducteur N et un semiconducteur P, et le <strong>cours 10B</strong> en tire quatre composants, dont trois échangent des photons avec la jonction.</p>
+
+<h2>3. Fiches de révision</h2>
+
+<h3>3.1 Cours 7 - La statistique quantique</h3>
+<p><strong>L'idée.</strong> Un petit système échange de l'énergie avec un grand réservoir à la température \(T\). Plus un état coûte d'énergie au réservoir, moins il est probable, parce que le réservoir y perd des états accessibles : c'est le facteur de Boltzmann. Si le système échange aussi des particules, le potentiel chimique \(\mu\) entre en jeu, et il faut distinguer les fermions (au plus une particule par état) des bosons (autant qu'on veut).</p>
+<div class="formula"><div class="title">À savoir écrire sans hésiter</div>
+\[P_s = C\,e^{-\varepsilon_s/kT}, \qquad \frac{P_i}{P_j} = \frac{n_i}{n_j}\,e^{-(\varepsilon_i - \varepsilon_j)/kT}\]
+\[\bar n = \frac{1}{e^{(\varepsilon - \mu)/kT} \pm 1} \qquad (+ \text{ fermions},\ - \text{ bosons})\]
+\[\bar\varepsilon = \tfrac{1}{2}kT \text{ par degré de liberté quadratique}, \qquad v_{rms} = \sqrt{\frac{3kT}{m}}\]
+<div class="cond">\(C = 1/\sum_s e^{-\varepsilon_s/kT}\) ; \(n_i\), \(n_j\) : nombres d'états de même énergie (dégénérescence) ; température d'excitation \(T_e = \Delta\varepsilon/k\). Classique valable si \(\varepsilon - \mu \gg kT\), soit \(rp/h \gg 1\) avec \(r = (V/N)^{1/3}\) et \(p = \sqrt{3mkT}\).</div>
+</div>
+<figure class="fig"><svg viewBox="0 0 690 286" width="690" height="286" role="img" aria-label="Nombre d’occupation moyen en fonction de x égale epsilon moins mu sur kT pour les fermions, les bosons et le cas classique : les fermions plafonnent à 1 et valent un demi en epsilon égale mu, les bosons divergent, les trois courbes se rejoignent à haute énergie"><line x1="60.0" y1="240.0" x2="664.0" y2="240.0" class="ax" marker-end="url(#ah)"/><line x1="60.0" y1="240.0" x2="60.0" y2="30.0" class="ax" marker-end="url(#ah)"/><line x1="355.0" y1="36.0" x2="355.0" y2="240.0" class="dash"/><text x="355.0" y="28.0" class="sm mut" text-anchor="middle">ε = µ</text><line x1="60.0" y1="240.0" x2="60.0" y2="245.0" class="ln"/><text x="60.0" y="258.0" class="sm" text-anchor="middle">−4</text><line x1="133.8" y1="240.0" x2="133.8" y2="245.0" class="ln"/><text x="133.8" y="258.0" class="sm" text-anchor="middle">−3</text><line x1="207.5" y1="240.0" x2="207.5" y2="245.0" class="ln"/><text x="207.5" y="258.0" class="sm" text-anchor="middle">−2</text><line x1="281.2" y1="240.0" x2="281.2" y2="245.0" class="ln"/><text x="281.2" y="258.0" class="sm" text-anchor="middle">−1</text><line x1="355.0" y1="240.0" x2="355.0" y2="245.0" class="ln"/><text x="355.0" y="258.0" class="sm" text-anchor="middle">0</text><line x1="428.8" y1="240.0" x2="428.8" y2="245.0" class="ln"/><text x="428.8" y="258.0" class="sm" text-anchor="middle">1</text><line x1="502.5" y1="240.0" x2="502.5" y2="245.0" class="ln"/><text x="502.5" y="258.0" class="sm" text-anchor="middle">2</text><line x1="576.2" y1="240.0" x2="576.2" y2="245.0" class="ln"/><text x="576.2" y="258.0" class="sm" text-anchor="middle">3</text><line x1="650.0" y1="240.0" x2="650.0" y2="245.0" class="ln"/><text x="650.0" y="258.0" class="sm" text-anchor="middle">4</text><line x1="55.0" y1="160.0" x2="60.0" y2="160.0" class="ln"/><text x="50.0" y="164.0" class="sm" text-anchor="end">1</text><line x1="60.0" y1="160.0" x2="650.0" y2="160.0" class="dash"/><line x1="55.0" y1="80.0" x2="60.0" y2="80.0" class="ln"/><text x="50.0" y="84.0" class="sm" text-anchor="end">2</text><line x1="60.0" y1="80.0" x2="650.0" y2="80.0" class="dash"/><polyline points="286.2,36.6 288.6,43.2 291.1,49.7 293.5,55.9 296.0,62.0 298.5,67.8 300.9,73.4 303.4,78.9 305.8,84.2 308.3,89.3 310.8,94.2 313.2,99.0 315.7,103.6 318.1,108.1 320.6,112.4 323.0,116.6 325.5,120.7 328.0,124.6 330.4,128.4 332.9,132.0 335.3,135.6 337.8,139.0 340.2,142.3 342.7,145.5 345.2,148.6 347.6,151.6 350.1,154.5 352.5,157.3 355.0,160.0 357.5,162.6 359.9,165.2 362.4,167.6 364.8,170.0 367.3,172.3 369.8,174.5 372.2,176.6 374.7,178.7 377.1,180.7 379.6,182.7 382.0,184.6 384.5,186.4 387.0,188.1 389.4,189.8 391.9,191.5 394.3,193.1 396.8,194.6 399.2,196.1 401.7,197.5 404.2,198.9 406.6,200.3 409.1,201.6 411.5,202.8 414.0,204.1 416.5,205.2 418.9,206.4 421.4,207.5 423.8,208.5 426.3,209.6 428.8,210.6 431.2,211.5 433.7,212.5 436.1,213.4 438.6,214.2 441.0,215.1 443.5,215.9 446.0,216.7 448.4,217.5 450.9,218.2 453.3,218.9 455.8,219.6 458.2,220.3 460.7,220.9 463.2,221.5 465.6,222.1 468.1,222.7 470.5,223.3 473.0,223.8 475.5,224.4 477.9,224.9 480.4,225.4 482.8,225.9 485.3,226.3 487.8,226.8 490.2,227.2 492.7,227.6 495.1,228.0 497.6,228.4 500.0,228.8 502.5,229.2 505.0,229.5 507.4,229.9 509.9,230.2 512.3,230.5 514.8,230.8 517.2,231.1 519.7,231.4 522.2,231.7 524.6,232.0 527.1,232.2 529.5,232.5 532.0,232.7 534.5,233.0 536.9,233.2 539.4,233.4 541.8,233.6 544.3,233.9 546.8,234.1 549.2,234.3 551.7,234.4 554.1,234.6 556.6,234.8 559.0,235.0 561.5,235.1 564.0,235.3 566.4,235.4 568.9,235.6 571.3,235.7 573.8,235.9 576.2,236.0 578.7,236.1 581.2,236.3 583.6,236.4 586.1,236.5 588.5,236.6 591.0,236.7 593.5,236.8 595.9,236.9 598.4,237.0 600.8,237.1 603.3,237.2 605.8,237.3 608.2,237.4 610.7,237.5 613.1,237.6 615.6,237.7 618.0,237.7 620.5,237.8 623.0,237.9 625.4,238.0 627.9,238.0 630.3,238.1 632.8,238.1 635.2,238.2 637.7,238.3 640.2,238.3 642.6,238.4 645.1,238.4 647.5,238.5 650.0,238.5" class="cd"/><polyline points="380.5,46.6 381.7,56.4 382.8,65.3 383.9,73.6 385.1,81.2 386.2,88.2 387.4,94.7 388.5,100.8 389.6,106.5 390.8,111.8 391.9,116.8 393.0,121.5 394.2,125.9 395.3,130.0 396.5,133.9 397.6,137.6 398.7,141.1 399.9,144.5 401.0,147.6 402.1,150.6 403.3,153.5 404.4,156.2 405.5,158.7 406.7,161.2 407.8,163.6 409.0,165.8 410.1,168.0 411.2,170.0 412.4,172.0 413.5,173.9 414.6,175.7 415.8,177.5 416.9,179.2 418.1,180.8 419.2,182.4 420.3,183.9 421.5,185.3 422.6,186.7 423.7,188.0 424.9,189.3 426.0,190.6 427.2,191.8 428.3,193.0 429.4,194.1 430.6,195.2 431.7,196.3 432.8,197.3 434.0,198.3 435.1,199.2 436.2,200.2 437.4,201.1 438.5,202.0 439.7,202.8 440.8,203.6 441.9,204.4 443.1,205.2 444.2,206.0 445.3,206.7 446.5,207.4 447.6,208.1 448.8,208.8 449.9,209.5 451.0,210.1 452.2,210.7 453.3,211.3 454.4,211.9 455.6,212.5 456.7,213.1 457.9,213.6 459.0,214.2 460.1,214.7 461.3,215.2 462.4,215.7 463.5,216.2 464.7,216.6 465.8,217.1 466.9,217.5 468.1,218.0 469.2,218.4 470.4,218.8 471.5,219.2 472.6,219.6 473.8,220.0 474.9,220.4 476.0,220.8 477.2,221.1 478.3,221.5 479.5,221.8 480.6,222.2 481.7,222.5 482.9,222.8 484.0,223.2 485.1,223.5 486.3,223.8 487.4,224.1 488.5,224.4 489.7,224.6 490.8,224.9 492.0,225.2 493.1,225.5 494.2,225.7 495.4,226.0 496.5,226.2 497.6,226.5 498.8,226.7 499.9,227.0 501.1,227.2 502.2,227.4 503.3,227.6 504.5,227.9 505.6,228.1 506.7,228.3 507.9,228.5 509.0,228.7 510.2,228.9 511.3,229.1 512.4,229.3 513.6,229.5 514.7,229.6 515.8,229.8 517.0,230.0 518.1,230.2 519.2,230.3 520.4,230.5 521.5,230.7 522.7,230.8 523.8,231.0 524.9,231.1 526.1,231.3 527.2,231.4 528.3,231.6 529.5,231.7 530.6,231.9 531.8,232.0 532.9,232.1 534.0,232.3 535.2,232.4 536.3,232.5 537.4,232.6 538.6,232.8 539.7,232.9 540.8,233.0 542.0,233.1 543.1,233.2 544.3,233.3 545.4,233.5 546.5,233.6 547.7,233.7 548.8,233.8 549.9,233.9 551.1,234.0 552.2,234.1 553.4,234.2 554.5,234.3 555.6,234.4 556.8,234.5 557.9,234.5 559.0,234.6 560.2,234.7 561.3,234.8 562.5,234.9 563.6,235.0 564.7,235.1 565.9,235.1 567.0,235.2 568.1,235.3 569.3,235.4 570.4,235.4 571.5,235.5 572.7,235.6 573.8,235.7 575.0,235.7 576.1,235.8 577.2,235.9 578.4,235.9 579.5,236.0 580.6,236.1 581.8,236.1 582.9,236.2 584.1,236.2 585.2,236.3 586.3,236.4 587.5,236.4 588.6,236.5 589.7,236.5 590.9,236.6 592.0,236.6 593.2,236.7 594.3,236.8 595.4,236.8 596.6,236.9 597.7,236.9 598.8,237.0 600.0,237.0 601.1,237.1 602.2,237.1 603.4,237.1 604.5,237.2 605.7,237.2 606.8,237.3 607.9,237.3 609.1,237.4 610.2,237.4 611.3,237.4 612.5,237.5 613.6,237.5 614.8,237.6 615.9,237.6 617.0,237.6 618.2,237.7 619.3,237.7 620.4,237.8 621.6,237.8 622.7,237.8 623.8,237.9 625.0,237.9 626.1,237.9 627.3,238.0 628.4,238.0 629.5,238.0 630.7,238.0 631.8,238.1 632.9,238.1 634.1,238.1 635.2,238.2 636.4,238.2 637.5,238.2 638.6,238.3 639.8,238.3 640.9,238.3 642.0,238.3 643.2,238.4 644.3,238.4 645.5,238.4 646.6,238.4 647.7,238.5 648.9,238.5 650.0,238.5" class="ch"/><polyline points="60.0,161.4 62.5,161.5 64.9,161.5 67.4,161.6 69.8,161.6 72.3,161.7 74.8,161.8 77.2,161.8 79.7,161.9 82.1,161.9 84.6,162.0 87.0,162.1 89.5,162.1 92.0,162.2 94.4,162.3 96.9,162.3 99.3,162.4 101.8,162.5 104.2,162.6 106.7,162.7 109.2,162.8 111.6,162.8 114.1,162.9 116.5,163.0 119.0,163.1 121.5,163.2 123.9,163.3 126.4,163.4 128.8,163.6 131.3,163.7 133.8,163.8 136.2,163.9 138.7,164.0 141.1,164.2 143.6,164.3 146.0,164.4 148.5,164.6 151.0,164.7 153.4,164.9 155.9,165.0 158.3,165.2 160.8,165.4 163.2,165.5 165.7,165.7 168.2,165.9 170.6,166.1 173.1,166.3 175.5,166.5 178.0,166.7 180.5,166.9 182.9,167.1 185.4,167.3 187.8,167.5 190.3,167.7 192.8,168.0 195.2,168.2 197.7,168.5 200.1,168.7 202.6,169.0 205.0,169.3 207.5,169.5 210.0,169.8 212.4,170.1 214.9,170.4 217.3,170.7 219.8,171.0 222.2,171.3 224.7,171.7 227.2,172.0 229.6,172.4 232.1,172.7 234.5,173.1 237.0,173.4 239.5,173.8 241.9,174.2 244.4,174.6 246.8,175.0 249.3,175.4 251.8,175.8 254.2,176.3 256.7,176.7 259.1,177.1 261.6,177.6 264.0,178.0 266.5,178.5 269.0,179.0 271.4,179.5 273.9,180.0 276.3,180.5 278.8,181.0 281.2,181.5 283.7,182.0 286.2,182.6 288.6,183.1 291.1,183.7 293.5,184.2 296.0,184.8 298.5,185.4 300.9,186.0 303.4,186.5 305.8,187.1 308.3,187.7 310.8,188.3 313.2,189.0 315.7,189.6 318.1,190.2 320.6,190.8 323.0,191.5 325.5,192.1 328.0,192.7 330.4,193.4 332.9,194.0 335.3,194.7 337.8,195.4 340.2,196.0 342.7,196.7 345.2,197.3 347.6,198.0 350.1,198.7 352.5,199.3 355.0,200.0 357.5,200.7 359.9,201.3 362.4,202.0 364.8,202.7 367.3,203.3 369.8,204.0 372.2,204.6 374.7,205.3 377.1,206.0 379.6,206.6 382.0,207.3 384.5,207.9 387.0,208.5 389.4,209.2 391.9,209.8 394.3,210.4 396.8,211.0 399.2,211.7 401.7,212.3 404.2,212.9 406.6,213.5 409.1,214.0 411.5,214.6 414.0,215.2 416.5,215.8 418.9,216.3 421.4,216.9 423.8,217.4 426.3,218.0 428.8,218.5 431.2,219.0 433.7,219.5 436.1,220.0 438.6,220.5 441.0,221.0 443.5,221.5 446.0,222.0 448.4,222.4 450.9,222.9 453.3,223.3 455.8,223.7 458.2,224.2 460.7,224.6 463.2,225.0 465.6,225.4 468.1,225.8 470.5,226.2 473.0,226.6 475.5,226.9 477.9,227.3 480.4,227.6 482.8,228.0 485.3,228.3 487.8,228.7 490.2,229.0 492.7,229.3 495.1,229.6 497.6,229.9 500.0,230.2 502.5,230.5 505.0,230.7 507.4,231.0 509.9,231.3 512.3,231.5 514.8,231.8 517.2,232.0 519.7,232.3 522.2,232.5 524.6,232.7 527.1,232.9 529.5,233.1 532.0,233.3 534.5,233.5 536.9,233.7 539.4,233.9 541.8,234.1 544.3,234.3 546.8,234.5 549.2,234.6 551.7,234.8 554.1,235.0 556.6,235.1 559.0,235.3 561.5,235.4 564.0,235.6 566.4,235.7 568.9,235.8 571.3,236.0 573.8,236.1 576.2,236.2 578.7,236.3 581.2,236.4 583.6,236.6 586.1,236.7 588.5,236.8 591.0,236.9 593.5,237.0 595.9,237.1 598.4,237.2 600.8,237.2 603.3,237.3 605.8,237.4 608.2,237.5 610.7,237.6 613.1,237.7 615.6,237.7 618.0,237.8 620.5,237.9 623.0,237.9 625.4,238.0 627.9,238.1 630.3,238.1 632.8,238.2 635.2,238.2 637.7,238.3 640.2,238.4 642.6,238.4 645.1,238.5 647.5,238.5 650.0,238.6" class="ce"/><circle cx="355.0" cy="200.0" r="2.7" class="solid"/><text x="347.0" y="216.0" class="sm te" text-anchor="end">1/2</text><text x="72.0" y="152.0" class="sm te">fermions : 1/(e<tspan class="sub" dy="-5.0">x</tspan><tspan dy="5.0"> + 1), jamais plus de 1</tspan></text><text x="273.2" y="62.0" class="sm td" text-anchor="end">classique : e<tspan class="sub" dy="-5.0">−x</tspan></text><text x="396.2" y="62.0" class="sm th">bosons : 1/(e<tspan class="sub" dy="-5.0">x</tspan><tspan dy="5.0"> − 1), diverge en ε = µ</tspan></text><text x="517.2" y="190.4" class="sm">ε − µ ≫ kT : les trois</text><text x="517.2" y="205.4" class="sm">courbes se confondent</text><text x="362.0" y="278.0" class="sm mut" text-anchor="middle">x = (ε − µ)/kT</text><text x="52.0" y="34.0" text-anchor="end">⟨n⟩</text></svg><figcaption>Figure 2 - Nombre d'occupation moyen d'un état. Les trois statistiques ne diffèrent que lorsque l'état a de bonnes chances d'être occupé.</figcaption></figure>
+<div class="box warn"><span class="label">Pièges</span>
+  <ul>
+    <li>Le rapport de deux probabilités ne dépend que de la <strong>différence</strong> d'énergie, et il faut multiplier par la dégénérescence de chaque niveau.</li>
+    <li>\(kT\) et \(\varepsilon\) dans la même unité : \(k = 8{,}617\times10^{-5}\) eV/K, \(kT = 0{,}0259\) eV à 300 K. Température en kelvins.</li>
+    <li>Signe : \(+1\) pour les fermions (\(\bar n \le 1\), égal à 1/2 en \(\varepsilon = \mu\)), \(-1\) pour les bosons (il faut \(\mu \lt \varepsilon\)).</li>
+    <li>Fermions : électron, trou, proton, neutron (spin demi-entier). Bosons : photon, hélium 4, particule α (spin entier).</li>
+    <li>Les électrons d'un métal ne sont <strong>pas</strong> classiques (\(rp/h \approx 0{,}04\)) ; les molécules de l'air le sont (\(\approx 120\)).</li>
+  </ul>
+</div>
+<p class="small">Pour revoir : <a href="cours7.html">page du cours 7</a> | <a href="formulaire.html">formulaire, section cours 7</a>.</p>
+
+<h3>3.2 Cours 8 - Gaz quantique et corps noir</h3>
+<p><strong>L'idée.</strong> Le nombre de particules à une énergie donnée est le produit de la densité d'états \(g(\varepsilon)\) par le nombre d'occupation \(\bar n\). Pour des photons (bosons, \(\mu = 0\), \(\varepsilon = hc/\lambda\)), ce produit donne la loi de Planck. Tout le reste en découle : énergie totale en \(T^4\), position du maximum, flux émis par une surface.</p>
+<div class="formula"><div class="title">À savoir écrire sans hésiter</div>
+\[\frac{dN}{d\varepsilon} = g(\varepsilon)\,\bar n(\varepsilon), \qquad \frac{du}{d\lambda} = \frac{8\pi hc\,\lambda^{-5}}{e^{hc/\lambda kT} - 1}\]
+\[u = aT^4, \qquad J = \sigma T^4, \qquad \lambda_{max} = \frac{2{,}90\times10^{-3}\ \text{m K}}{T}\]
+\[J = e\,\sigma T^4, \qquad J_{net} = e\,\sigma\left(T^4 - T_{env}^4\right), \qquad P = JA\]
+<div class="cond">\(g \propto \sqrt{\varepsilon}\) pour un gaz non relativiste, \(g \propto \varepsilon^2\) pour des photons ; \(a = 7{,}56\times10^{-16}\) J/(m³ K⁴) ; \(\sigma = ca/4 = 5{,}67\times10^{-8}\) W/(m² K⁴) ; \(e\) : émissivité, 1 pour un corps noir. Flux à la distance \(d\) d'une source : \(P/4\pi d^2\). Avec \(n\) feuilles entre deux surfaces, le flux est divisé par \(n + 1\). Effet de serre : \(T_{sol} = T_0\,[2/(2 - x)]^{1/4}\).</div>
+</div>
+<figure class="fig"><svg viewBox="0 0 690 286" width="690" height="286" role="img" aria-label="Loi de Planck pour 3000, 4000 et 5000 kelvins : quand la température augmente, le sommet se déplace vers les courtes longueurs d’onde selon la loi de Wien et l’aire sous la courbe croît comme T puissance 4"><rect x="146.0" y="44.0" width="57.0" height="196.0" class="fw-soft"/><text x="174.5" y="38.0" class="sm tw" text-anchor="middle">visible</text><line x1="70.0" y1="240.0" x2="664.0" y2="240.0" class="ax" marker-end="url(#ah)"/><line x1="70.0" y1="240.0" x2="70.0" y2="30.0" class="ax" marker-end="url(#ah)"/><line x1="165.0" y1="240.0" x2="165.0" y2="245.0" class="ln"/><text x="165.0" y="258.0" class="sm" text-anchor="middle">0,5</text><line x1="260.0" y1="240.0" x2="260.0" y2="245.0" class="ln"/><text x="260.0" y="258.0" class="sm" text-anchor="middle">1</text><line x1="355.0" y1="240.0" x2="355.0" y2="245.0" class="ln"/><text x="355.0" y="258.0" class="sm" text-anchor="middle">1,5</text><line x1="450.0" y1="240.0" x2="450.0" y2="245.0" class="ln"/><text x="450.0" y="258.0" class="sm" text-anchor="middle">2</text><line x1="545.0" y1="240.0" x2="545.0" y2="245.0" class="ln"/><text x="545.0" y="258.0" class="sm" text-anchor="middle">2,5</text><line x1="640.0" y1="240.0" x2="640.0" y2="245.0" class="ln"/><text x="640.0" y="258.0" class="sm" text-anchor="middle">3</text><polyline points="92.8,240.0 94.7,240.0 96.5,240.0 98.4,239.9 100.2,239.8 102.1,239.5 103.9,239.0 105.8,238.3 107.6,237.2 109.5,235.7 111.4,233.6 113.2,230.9 115.1,227.6 116.9,223.7 118.8,219.1 120.6,213.8 122.5,208.0 124.3,201.6 126.2,194.7 128.1,187.4 129.9,179.9 131.8,172.1 133.6,164.2 135.5,156.2 137.3,148.3 139.2,140.5 141.0,132.8 142.9,125.4 144.8,118.2 146.6,111.4 148.5,104.9 150.3,98.8 152.2,93.1 154.0,87.8 155.9,82.9 157.7,78.4 159.6,74.4 161.5,70.8 163.3,67.6 165.2,64.8 167.0,62.3 168.9,60.3 170.7,58.6 172.6,57.3 174.4,56.3 176.3,55.6 178.2,55.1 180.0,55.0 181.9,55.1 183.7,55.5 185.6,56.0 187.4,56.8 189.3,57.8 191.2,58.9 193.0,60.2 194.9,61.6 196.7,63.2 198.6,64.9 200.4,66.6 202.3,68.5 204.1,70.5 206.0,72.5 207.9,74.6 209.7,76.8 211.6,79.0 213.4,81.2 215.3,83.5 217.1,85.8 219.0,88.1 220.8,90.5 222.7,92.8 224.6,95.2 226.4,97.5 228.3,99.9 230.1,102.3 232.0,104.6 233.8,106.9 235.7,109.2 237.5,111.5 239.4,113.8 241.3,116.1 243.1,118.3 245.0,120.5 246.8,122.7 248.7,124.8 250.5,127.0 252.4,129.1 254.2,131.1 256.1,133.2 258.0,135.2 259.8,137.1 261.7,139.1 263.5,141.0 265.4,142.9 267.2,144.7 269.1,146.5 270.9,148.3 272.8,150.1 274.7,151.8 276.5,153.5 278.4,155.1 280.2,156.8 282.1,158.4 283.9,159.9 285.8,161.5 287.6,163.0 289.5,164.4 291.4,165.9 293.2,167.3 295.1,168.7 296.9,170.0 298.8,171.4 300.6,172.7 302.5,174.0 304.3,175.2 306.2,176.4 308.1,177.6 309.9,178.8 311.8,180.0 313.6,181.1 315.5,182.2 317.3,183.3 319.2,184.3 321.0,185.4 322.9,186.4 324.8,187.4 326.6,188.4 328.5,189.3 330.3,190.3 332.2,191.2 334.0,192.1 335.9,192.9 337.7,193.8 339.6,194.6 341.5,195.5 343.3,196.3 345.2,197.1 347.0,197.8 348.9,198.6 350.7,199.3 352.6,200.1 354.4,200.8 356.3,201.5 358.2,202.1 360.0,202.8 361.9,203.5 363.7,204.1 365.6,204.7 367.4,205.4 369.3,206.0 371.1,206.5 373.0,207.1 374.9,207.7 376.7,208.2 378.6,208.8 380.4,209.3 382.3,209.8 384.1,210.4 386.0,210.9 387.9,211.3 389.7,211.8 391.6,212.3 393.4,212.8 395.3,213.2 397.1,213.7 399.0,214.1 400.8,214.5 402.7,214.9 404.6,215.3 406.4,215.7 408.3,216.1 410.1,216.5 412.0,216.9 413.8,217.3 415.7,217.6 417.5,218.0 419.4,218.4 421.3,218.7 423.1,219.0 425.0,219.4 426.8,219.7 428.7,220.0 430.5,220.3 432.4,220.6 434.2,220.9 436.1,221.2 438.0,221.5 439.8,221.8 441.7,222.1 443.5,222.4 445.4,222.6 447.2,222.9 449.1,223.1 450.9,223.4 452.8,223.6 454.7,223.9 456.5,224.1 458.4,224.4 460.2,224.6 462.1,224.8 463.9,225.1 465.8,225.3 467.6,225.5 469.5,225.7 471.4,225.9 473.2,226.1 475.1,226.3 476.9,226.5 478.8,226.7 480.6,226.9 482.5,227.1 484.3,227.3 486.2,227.4 488.1,227.6 489.9,227.8 491.8,228.0 493.6,228.1 495.5,228.3 497.3,228.5 499.2,228.6 501.0,228.8 502.9,228.9 504.8,229.1 506.6,229.2 508.5,229.4 510.3,229.5 512.2,229.7 514.0,229.8 515.9,230.0 517.7,230.1 519.6,230.2 521.5,230.4 523.3,230.5 525.2,230.6 527.0,230.7 528.9,230.9 530.7,231.0 532.6,231.1 534.4,231.2 536.3,231.3 538.2,231.4 540.0,231.6 541.9,231.7 543.7,231.8 545.6,231.9 547.4,232.0 549.3,232.1 551.1,232.2 553.0,232.3 554.9,232.4 556.7,232.5 558.6,232.6 560.4,232.7 562.3,232.8 564.1,232.8 566.0,232.9 567.9,233.0 569.7,233.1 571.6,233.2 573.4,233.3 575.3,233.4 577.1,233.4 579.0,233.5 580.8,233.6 582.7,233.7 584.6,233.8 586.4,233.8 588.3,233.9 590.1,234.0 592.0,234.1 593.8,234.1 595.7,234.2 597.5,234.3 599.4,234.3 601.3,234.4 603.1,234.5 605.0,234.5 606.8,234.6 608.7,234.7 610.5,234.7 612.4,234.8 614.2,234.8 616.1,234.9 618.0,235.0 619.8,235.0 621.7,235.1 623.5,235.1 625.4,235.2 627.2,235.2 629.1,235.3 630.9,235.3 632.8,235.4 634.7,235.5 636.5,235.5 638.4,235.6 640.2,235.6 642.1,235.7 643.9,235.7 645.8,235.7 647.6,235.8 649.5,235.8" class="ce"/><circle cx="180.1" cy="55.0" r="2.7" class="solid"/><line x1="430.0" y1="56.0" x2="452.0" y2="56.0" class="ce"/><text x="460.0" y="60.0" class="sm te">5000 K : λ<tspan class="sub" dy="3.6">max</tspan><tspan dy="-3.6"> = 0,58 µm</tspan></text><polyline points="92.8,240.0 94.7,240.0 96.5,240.0 98.4,240.0 100.2,240.0 102.1,240.0 103.9,240.0 105.8,240.0 107.6,239.9 109.5,239.9 111.4,239.8 113.2,239.6 115.1,239.4 116.9,239.1 118.8,238.7 120.6,238.2 122.5,237.6 124.3,236.9 126.2,236.0 128.1,235.0 129.9,233.9 131.8,232.6 133.6,231.2 135.5,229.6 137.3,228.0 139.2,226.2 141.0,224.4 142.9,222.4 144.8,220.4 146.6,218.4 148.5,216.4 150.3,214.3 152.2,212.2 154.0,210.1 155.9,208.0 157.7,206.0 159.6,204.0 161.5,202.1 163.3,200.2 165.2,198.4 167.0,196.7 168.9,195.0 170.7,193.5 172.6,192.0 174.4,190.6 176.3,189.2 178.2,188.0 180.0,186.9 181.9,185.8 183.7,184.8 185.6,184.0 187.4,183.2 189.3,182.5 191.2,181.8 193.0,181.3 194.9,180.8 196.7,180.4 198.6,180.1 200.4,179.8 202.3,179.6 204.1,179.5 206.0,179.4 207.9,179.4 209.7,179.4 211.6,179.5 213.4,179.6 215.3,179.8 217.1,180.0 219.0,180.3 220.8,180.6 222.7,180.9 224.6,181.2 226.4,181.6 228.3,182.0 230.1,182.5 232.0,182.9 233.8,183.4 235.7,183.9 237.5,184.4 239.4,184.9 241.3,185.5 243.1,186.0 245.0,186.6 246.8,187.2 248.7,187.8 250.5,188.4 252.4,189.0 254.2,189.6 256.1,190.2 258.0,190.8 259.8,191.4 261.7,192.0 263.5,192.7 265.4,193.3 267.2,193.9 269.1,194.5 270.9,195.1 272.8,195.7 274.7,196.3 276.5,197.0 278.4,197.6 280.2,198.2 282.1,198.8 283.9,199.3 285.8,199.9 287.6,200.5 289.5,201.1 291.4,201.7 293.2,202.2 295.1,202.8 296.9,203.3 298.8,203.9 300.6,204.4 302.5,205.0 304.3,205.5 306.2,206.0 308.1,206.5 309.9,207.0 311.8,207.5 313.6,208.0 315.5,208.5 317.3,209.0 319.2,209.5 321.0,209.9 322.9,210.4 324.8,210.8 326.6,211.3 328.5,211.7 330.3,212.2 332.2,212.6 334.0,213.0 335.9,213.4 337.7,213.8 339.6,214.2 341.5,214.6 343.3,215.0 345.2,215.4 347.0,215.8 348.9,216.1 350.7,216.5 352.6,216.9 354.4,217.2 356.3,217.6 358.2,217.9 360.0,218.3 361.9,218.6 363.7,218.9 365.6,219.2 367.4,219.5 369.3,219.9 371.1,220.2 373.0,220.5 374.9,220.8 376.7,221.0 378.6,221.3 380.4,221.6 382.3,221.9 384.1,222.2 386.0,222.4 387.9,222.7 389.7,222.9 391.6,223.2 393.4,223.4 395.3,223.7 397.1,223.9 399.0,224.2 400.8,224.4 402.7,224.6 404.6,224.8 406.4,225.1 408.3,225.3 410.1,225.5 412.0,225.7 413.8,225.9 415.7,226.1 417.5,226.3 419.4,226.5 421.3,226.7 423.1,226.9 425.0,227.1 426.8,227.3 428.7,227.4 430.5,227.6 432.4,227.8 434.2,228.0 436.1,228.1 438.0,228.3 439.8,228.5 441.7,228.6 443.5,228.8 445.4,228.9 447.2,229.1 449.1,229.3 450.9,229.4 452.8,229.5 454.7,229.7 456.5,229.8 458.4,230.0 460.2,230.1 462.1,230.2 463.9,230.4 465.8,230.5 467.6,230.6 469.5,230.8 471.4,230.9 473.2,231.0 475.1,231.1 476.9,231.2 478.8,231.4 480.6,231.5 482.5,231.6 484.3,231.7 486.2,231.8 488.1,231.9 489.9,232.0 491.8,232.1 493.6,232.2 495.5,232.3 497.3,232.4 499.2,232.5 501.0,232.6 502.9,232.7 504.8,232.8 506.6,232.9 508.5,233.0 510.3,233.1 512.2,233.2 514.0,233.3 515.9,233.3 517.7,233.4 519.6,233.5 521.5,233.6 523.3,233.7 525.2,233.7 527.0,233.8 528.9,233.9 530.7,234.0 532.6,234.0 534.4,234.1 536.3,234.2 538.2,234.3 540.0,234.3 541.9,234.4 543.7,234.5 545.6,234.5 547.4,234.6 549.3,234.7 551.1,234.7 553.0,234.8 554.9,234.9 556.7,234.9 558.6,235.0 560.4,235.0 562.3,235.1 564.1,235.2 566.0,235.2 567.9,235.3 569.7,235.3 571.6,235.4 573.4,235.4 575.3,235.5 577.1,235.5 579.0,235.6 580.8,235.6 582.7,235.7 584.6,235.7 586.4,235.8 588.3,235.8 590.1,235.9 592.0,235.9 593.8,236.0 595.7,236.0 597.5,236.1 599.4,236.1 601.3,236.2 603.1,236.2 605.0,236.2 606.8,236.3 608.7,236.3 610.5,236.4 612.4,236.4 614.2,236.4 616.1,236.5 618.0,236.5 619.8,236.6 621.7,236.6 623.5,236.6 625.4,236.7 627.2,236.7 629.1,236.7 630.9,236.8 632.8,236.8 634.7,236.8 636.5,236.9 638.4,236.9 640.2,236.9 642.1,237.0 643.9,237.0 645.8,237.0 647.6,237.1 649.5,237.1" class="cd"/><circle cx="207.7" cy="179.4" r="2.7" class="solid"/><line x1="430.0" y1="74.0" x2="452.0" y2="74.0" class="cd"/><text x="460.0" y="78.0" class="sm td">4000 K : λ<tspan class="sub" dy="3.6">max</tspan><tspan dy="-3.6"> = 0,72 µm</tspan></text><polyline points="92.8,240.0 94.7,240.0 96.5,240.0 98.4,240.0 100.2,240.0 102.1,240.0 103.9,240.0 105.8,240.0 107.6,240.0 109.5,240.0 111.4,240.0 113.2,240.0 115.1,240.0 116.9,240.0 118.8,240.0 120.6,240.0 122.5,240.0 124.3,240.0 126.2,239.9 128.1,239.9 129.9,239.9 131.8,239.8 133.6,239.8 135.5,239.7 137.3,239.6 139.2,239.5 141.0,239.4 142.9,239.2 144.8,239.1 146.6,238.9 148.5,238.7 150.3,238.5 152.2,238.3 154.0,238.0 155.9,237.7 157.7,237.5 159.6,237.2 161.5,236.9 163.3,236.5 165.2,236.2 167.0,235.9 168.9,235.5 170.7,235.2 172.6,234.8 174.4,234.4 176.3,234.1 178.2,233.7 180.0,233.3 181.9,232.9 183.7,232.6 185.6,232.2 187.4,231.9 189.3,231.5 191.2,231.2 193.0,230.8 194.9,230.5 196.7,230.2 198.6,229.9 200.4,229.6 202.3,229.3 204.1,229.0 206.0,228.7 207.9,228.5 209.7,228.2 211.6,228.0 213.4,227.8 215.3,227.5 217.1,227.3 219.0,227.2 220.8,227.0 222.7,226.8 224.6,226.7 226.4,226.5 228.3,226.4 230.1,226.3 232.0,226.2 233.8,226.1 235.7,226.0 237.5,225.9 239.4,225.8 241.3,225.8 243.1,225.7 245.0,225.7 246.8,225.7 248.7,225.6 250.5,225.6 252.4,225.6 254.2,225.6 256.1,225.6 258.0,225.6 259.8,225.7 261.7,225.7 263.5,225.7 265.4,225.7 267.2,225.8 269.1,225.8 270.9,225.9 272.8,225.9 274.7,226.0 276.5,226.1 278.4,226.1 280.2,226.2 282.1,226.3 283.9,226.4 285.8,226.4 287.6,226.5 289.5,226.6 291.4,226.7 293.2,226.8 295.1,226.9 296.9,227.0 298.8,227.1 300.6,227.2 302.5,227.3 304.3,227.4 306.2,227.5 308.1,227.6 309.9,227.7 311.8,227.8 313.6,227.9 315.5,228.0 317.3,228.1 319.2,228.2 321.0,228.4 322.9,228.5 324.8,228.6 326.6,228.7 328.5,228.8 330.3,228.9 332.2,229.0 334.0,229.1 335.9,229.2 337.7,229.3 339.6,229.4 341.5,229.6 343.3,229.7 345.2,229.8 347.0,229.9 348.9,230.0 350.7,230.1 352.6,230.2 354.4,230.3 356.3,230.4 358.2,230.5 360.0,230.6 361.9,230.7 363.7,230.8 365.6,230.9 367.4,231.0 369.3,231.1 371.1,231.2 373.0,231.3 374.9,231.4 376.7,231.5 378.6,231.6 380.4,231.7 382.3,231.8 384.1,231.9 386.0,232.0 387.9,232.1 389.7,232.2 391.6,232.3 393.4,232.3 395.3,232.4 397.1,232.5 399.0,232.6 400.8,232.7 402.7,232.8 404.6,232.9 406.4,232.9 408.3,233.0 410.1,233.1 412.0,233.2 413.8,233.3 415.7,233.3 417.5,233.4 419.4,233.5 421.3,233.6 423.1,233.6 425.0,233.7 426.8,233.8 428.7,233.9 430.5,233.9 432.4,234.0 434.2,234.1 436.1,234.1 438.0,234.2 439.8,234.3 441.7,234.3 443.5,234.4 445.4,234.5 447.2,234.5 449.1,234.6 450.9,234.7 452.8,234.7 454.7,234.8 456.5,234.8 458.4,234.9 460.2,235.0 462.1,235.0 463.9,235.1 465.8,235.1 467.6,235.2 469.5,235.2 471.4,235.3 473.2,235.3 475.1,235.4 476.9,235.4 478.8,235.5 480.6,235.5 482.5,235.6 484.3,235.6 486.2,235.7 488.1,235.7 489.9,235.8 491.8,235.8 493.6,235.9 495.5,235.9 497.3,236.0 499.2,236.0 501.0,236.1 502.9,236.1 504.8,236.2 506.6,236.2 508.5,236.2 510.3,236.3 512.2,236.3 514.0,236.4 515.9,236.4 517.7,236.4 519.6,236.5 521.5,236.5 523.3,236.6 525.2,236.6 527.0,236.6 528.9,236.7 530.7,236.7 532.6,236.7 534.4,236.8 536.3,236.8 538.2,236.8 540.0,236.9 541.9,236.9 543.7,236.9 545.6,237.0 547.4,237.0 549.3,237.0 551.1,237.1 553.0,237.1 554.9,237.1 556.7,237.2 558.6,237.2 560.4,237.2 562.3,237.3 564.1,237.3 566.0,237.3 567.9,237.3 569.7,237.4 571.6,237.4 573.4,237.4 575.3,237.4 577.1,237.5 579.0,237.5 580.8,237.5 582.7,237.6 584.6,237.6 586.4,237.6 588.3,237.6 590.1,237.7 592.0,237.7 593.8,237.7 595.7,237.7 597.5,237.7 599.4,237.8 601.3,237.8 603.1,237.8 605.0,237.8 606.8,237.9 608.7,237.9 610.5,237.9 612.4,237.9 614.2,237.9 616.1,238.0 618.0,238.0 619.8,238.0 621.7,238.0 623.5,238.0 625.4,238.1 627.2,238.1 629.1,238.1 630.9,238.1 632.8,238.1 634.7,238.2 636.5,238.2 638.4,238.2 640.2,238.2 642.1,238.2 643.9,238.2 645.8,238.3 647.6,238.3 649.5,238.3" class="ch"/><circle cx="253.5" cy="225.6" r="2.7" class="solid"/><line x1="430.0" y1="92.0" x2="452.0" y2="92.0" class="ch"/><text x="460.0" y="96.0" class="sm th">3000 K : λ<tspan class="sub" dy="3.6">max</tspan><tspan dy="-3.6"> = 0,97 µm</tspan></text><text x="362.0" y="278.0" class="sm mut" text-anchor="middle">longueur d’onde λ (µm)</text><text x="24.0" y="140.0" class="sm mut" text-anchor="middle" transform="rotate(-90 24 140)">du/dλ</text><text x="430.0" y="130.0" class="sm">sommet : λ<tspan class="sub" dy="3.6">max</tspan><tspan dy="-3.6">T = 2,9 × 10</tspan><tspan class="sub" dy="-5.0">−3</tspan><tspan dy="5.0"> m K</tspan></text><text x="430.0" y="148.0" class="sm">aire sous la courbe : u = aT<tspan class="sub" dy="-5.0">4</tspan></text><text x="430.0" y="166.0" class="sm">T double : sommet à λ/2, aire × 16</text></svg><figcaption>Figure 3 - Loi de Planck pour trois températures. Le Soleil (5800 K) a son sommet dans le visible ; un filament de 3000 K rayonne surtout dans l'infrarouge.</figcaption></figure>
+<div class="box warn"><span class="label">Pièges</span>
+  <ul>
+    <li>\(T^4\) avec \(T\) en <strong>kelvins</strong>. Doubler \(T\) multiplie le flux par 16 et divise \(\lambda_{max}\) par 2.</li>
+    <li>\(u\) est une énergie par volume (J/m³), \(J\) un flux (W/m²), \(P = JA\) une puissance (W). Sphère : \(A = 4\pi R^2\).</li>
+    <li>Le potentiel chimique des photons est nul parce que leur nombre n'est pas conservé.</li>
+    <li>Le maximum en longueur d'onde (\(hc/\lambda_{max} \approx 5kT\)) et le maximum en énergie (\(\varepsilon_{max} = 2{,}82\,kT\)) ne tombent pas au même endroit.</li>
+    <li>Bon absorbeur = bon émetteur : la même émissivité sert à l'émission et à l'absorption.</li>
+    <li>Méthode du TD4 : le rapport des intensités à deux longueurs d'onde ne dépend que de \(T\). Quand \(hc/\lambda kT \gg 1\), on néglige le \(-1\) de Planck et on isole \(T\) avec un logarithme.</li>
+  </ul>
+</div>
+<p class="small">Pour revoir : <a href="cours8.html">page du cours 8</a> | <a href="formulaire.html">formulaire, section cours 8</a>.</p>
+
+<h3>3.3 Cours 9 - Propriétés électriques de la matière</h3>
+<p><strong>L'idée.</strong> Dans un solide, les niveaux des atomes s'élargissent en bandes. Tout dépend de la position du niveau de Fermi \(\mu\) : dans une bande, c'est un métal ; dans une bande interdite, un semiconducteur ou un isolant. Dans un semiconducteur, les porteurs sont les électrons de la bande de conduction et les trous de la bande de valence. Le dopage choisit lequel des deux domine, et les porteurs se déplacent par dérive (champ) ou par diffusion (gradient).</p>
+<div class="formula"><div class="title">À savoir écrire sans hésiter</div>
+\[n_e = N_C\,e^{-(\varepsilon_c - \mu)/kT}, \qquad n_h = N_V\,e^{-(\mu - \varepsilon_v)/kT}\]
+\[n_en_h = n_i^2 = N_CN_V\,e^{-\varepsilon_{gap}/kT}\]
+\[\text{type N : } n_e \approx N_D,\ n_h = \frac{n_i^2}{N_D} \qquad \text{type P : } n_h \approx N_A,\ n_e = \frac{n_i^2}{N_A}\]
+\[\sigma = \frac{1}{\rho} = q\,(n_e\mu_e + n_h\mu_h), \qquad R = \frac{\rho L}{A}, \qquad J = \sigma E, \qquad \frac{D}{\mu} = \frac{kT}{q}\]
+<div class="cond">Niveau de Fermi : \(\mu = \varepsilon_c - kT\ln(N_C/N_D)\) en type N, \(\mu = \varepsilon_v + kT\ln(N_V/N_A)\) en type P. Courant de diffusion : \(J = qD\,dn/dx\). Dans la troisième ligne, \(\mu_e\) et \(\mu_h\) sont des <strong>mobilités</strong>.</div>
+</div>
+<figure class="fig"><svg viewBox="0 0 690 280" width="690" height="280" role="img" aria-label="Diagrammes de bandes d’un semiconducteur intrinsèque, de type N et de type P : le niveau de Fermi est au milieu de la bande interdite, près de la bande de conduction ou près de la bande de valence"><text x="145.0" y="24.0" class="b" text-anchor="middle">intrinsèque</text><rect x="60.0" y="40.0" width="170.0" height="40.0" class="band-empty"/><rect x="60.0" y="180.0" width="170.0" height="40.0" class="band-full"/><rect x="60.0" y="80.0" width="170.0" height="100.0" class="gap"/><line x1="60.0" y1="80.0" x2="230.0" y2="80.0" class="bedge"/><line x1="60.0" y1="180.0" x2="230.0" y2="180.0" class="bedge"/><line x1="60.0" y1="130.0" x2="230.0" y2="130.0" class="cf"/><circle cx="108.5" cy="63.9" r="3.4" class="fe"/><circle cx="181.5" cy="61.9" r="3.4" class="fe"/><circle cx="108.5" cy="205.6" r="3.4" class="hole"/><circle cx="181.5" cy="197.4" r="3.4" class="hole"/><text x="145.0" y="244.0" class="sm" text-anchor="middle">n<tspan class="sub" dy="3.6">e</tspan><tspan dy="-3.6"> = n</tspan><tspan class="sub" dy="3.6">h</tspan><tspan dy="-3.6"> = n</tspan><tspan class="sub" dy="3.6">i</tspan></text><text x="360.0" y="24.0" class="b" text-anchor="middle">type N (donneurs)</text><rect x="275.0" y="40.0" width="170.0" height="40.0" class="band-empty"/><rect x="275.0" y="180.0" width="170.0" height="40.0" class="band-full"/><rect x="275.0" y="80.0" width="170.0" height="100.0" class="gap"/><line x1="275.0" y1="80.0" x2="445.0" y2="80.0" class="bedge"/><line x1="275.0" y1="180.0" x2="445.0" y2="180.0" class="bedge"/><line x1="275.0" y1="98.0" x2="445.0" y2="98.0" class="cf"/><line x1="285.0" y1="88.0" x2="435.0" y2="88.0" class="cd thin dsh"/><circle cx="295.1" cy="62.9" r="3.4" class="fe"/><circle cx="311.3" cy="61.4" r="3.4" class="fe"/><circle cx="327.6" cy="68.7" r="3.4" class="fe"/><circle cx="343.8" cy="62.8" r="3.4" class="fe"/><circle cx="360.0" cy="60.7" r="3.4" class="fe"/><circle cx="376.2" cy="57.7" r="3.4" class="fe"/><circle cx="392.4" cy="70.3" r="3.4" class="fe"/><circle cx="408.7" cy="66.5" r="3.4" class="fe"/><circle cx="424.9" cy="70.4" r="3.4" class="fe"/><circle cx="360.0" cy="203.6" r="3.4" class="hole"/><text x="360.0" y="244.0" class="sm" text-anchor="middle">n<tspan class="sub" dy="3.6">e</tspan><tspan dy="-3.6"> ≈ N</tspan><tspan class="sub" dy="3.6">D</tspan><tspan dy="-3.6"> ; n</tspan><tspan class="sub" dy="3.6">h</tspan><tspan dy="-3.6"> = n</tspan><tspan class="sub" dy="3.6">i</tspan><tspan class="sub" dy="-8.6">2</tspan><tspan dy="5.0">/N</tspan><tspan class="sub" dy="3.6">D</tspan></text><text x="575.0" y="24.0" class="b" text-anchor="middle">type P (accepteurs)</text><rect x="490.0" y="40.0" width="170.0" height="40.0" class="band-empty"/><rect x="490.0" y="180.0" width="170.0" height="40.0" class="band-full"/><rect x="490.0" y="80.0" width="170.0" height="100.0" class="gap"/><line x1="490.0" y1="80.0" x2="660.0" y2="80.0" class="bedge"/><line x1="490.0" y1="180.0" x2="660.0" y2="180.0" class="bedge"/><line x1="490.0" y1="162.0" x2="660.0" y2="162.0" class="cf"/><line x1="500.0" y1="172.0" x2="650.0" y2="172.0" class="cw-thin dsh"/><circle cx="575.0" cy="59.5" r="3.4" class="fe"/><circle cx="510.1" cy="189.8" r="3.4" class="hole"/><circle cx="526.3" cy="206.7" r="3.4" class="hole"/><circle cx="542.6" cy="206.4" r="3.4" class="hole"/><circle cx="558.8" cy="200.8" r="3.4" class="hole"/><circle cx="575.0" cy="200.1" r="3.4" class="hole"/><circle cx="591.2" cy="191.8" r="3.4" class="hole"/><circle cx="607.4" cy="189.3" r="3.4" class="hole"/><circle cx="623.7" cy="198.5" r="3.4" class="hole"/><circle cx="639.9" cy="190.1" r="3.4" class="hole"/><text x="575.0" y="244.0" class="sm" text-anchor="middle">n<tspan class="sub" dy="3.6">h</tspan><tspan dy="-3.6"> ≈ N</tspan><tspan class="sub" dy="3.6">A</tspan><tspan dy="-3.6"> ; n</tspan><tspan class="sub" dy="3.6">e</tspan><tspan dy="-3.6"> = n</tspan><tspan class="sub" dy="3.6">i</tspan><tspan class="sub" dy="-8.6">2</tspan><tspan dy="5.0">/N</tspan><tspan class="sub" dy="3.6">A</tspan></text><text x="54.0" y="84.0" class="sm" text-anchor="end">ε<tspan class="sub" dy="3.6">C</tspan></text><text x="54.0" y="184.0" class="sm" text-anchor="end">ε<tspan class="sub" dy="3.6">V</tspan></text><text x="54.0" y="134.0" class="sm tw" text-anchor="end">µ</text><text x="345.0" y="268.0" class="sm mut" text-anchor="middle">Le niveau de Fermi µ (trait mixte) monte vers ε<tspan class="sub" dy="3.6">C</tspan><tspan dy="-3.6"> en type N et descend vers ε</tspan><tspan class="sub" dy="3.6">V</tspan><tspan dy="-3.6"> en type P.</tspan></text></svg><figcaption>Figure 4 - Position du niveau de Fermi selon le dopage. Tirets verts : niveau des donneurs ; tirets orange : niveau des accepteurs.</figcaption></figure>
+<div class="box warn"><span class="label">Pièges</span>
+  <ul>
+    <li>La lettre \(\mu\) sert à deux choses : le niveau de Fermi (une énergie) et la mobilité (cm²/(V s)).</li>
+    <li>La loi d'action de masse \(n_en_h = n_i^2\) reste vraie dans un matériau dopé, à l'équilibre. Les minoritaires valent \(n_i^2/N\), pas \(n_i\).</li>
+    <li>Unités : \(1\ \text{cm}^{-3} = 10^{6}\ \text{m}^{-3}\). Rester en cm quand les mobilités sont en cm²/(V s).</li>
+    <li>\(n_i\) dépend énormément de la température (\(e^{-\varepsilon_{gap}/2kT}\)) : dans le silicium il double tous les 9 K environ.</li>
+    <li>Donneur : 5 électrons de valence (P, As), type N, \(\mu\) monte vers \(\varepsilon_c\). Accepteur : 3 électrons (B), type P, \(\mu\) descend vers \(\varepsilon_v\).</li>
+    <li>Trois régimes en température pour un matériau dopé : ionisation, extrinsèque (\(n \approx N_D\), le régime utile), intrinsèque (\(n_i \gt N_D\)).</li>
+  </ul>
+</div>
+<p class="small">Pour revoir : <a href="cours9.html">page du cours 9</a> | <a href="formulaire.html">formulaire, section cours 9</a>.</p>
+
+<h3>3.4 Cours 10A - La jonction PN</h3>
+<p><strong>L'idée.</strong> Au contact, les électrons du côté N et les trous du côté P diffusent et se recombinent près de la frontière. Il reste des ions fixes : c'est la zone désertée, avec son champ et sa barrière de potentiel \(V_B\). À l'équilibre, diffusion et dérive se compensent. Une tension externe abaisse la barrière (polarisation avant, le courant croît exponentiellement) ou la relève (polarisation inverse, il ne reste que le petit courant \(I_S\) des minoritaires).</p>
+<div class="formula"><div class="title">À savoir écrire sans hésiter</div>
+\[\frac{d^2V}{dx^2} = -\frac{Q(x)}{\epsilon_s}, \qquad E = -\frac{dV}{dx}, \qquad N_Dw_n = N_Aw_p\]
+\[V_B = \frac{kT}{q}\ln\frac{N_AN_D}{n_i^2}, \qquad W = \sqrt{\frac{2\epsilon_s\,(V_B - V_D)}{q}\left(\frac{1}{N_A} + \frac{1}{N_D}\right)}\]
+\[E_{max} = \frac{qN_Dw_n}{\epsilon_s} = \frac{2\,(V_B - V_D)}{W}, \qquad C_d = \frac{\epsilon_sA}{W}\]
+\[I_D = I_S\left(e^{qV_D/kT} - 1\right)\]
+<div class="cond">\(V_D\) : tension appliquée, positive en polarisation avant (borne + du côté P) ; en inverse, \(V_D = -V_R\). Minoritaires aux frontières de la zone désertée : multipliés par \(e^{qV_D/kT}\). \(I_S \propto n_i^2\).</div>
+</div>
+<figure class="fig"><svg viewBox="0 0 690 352" width="690" height="352" role="img" aria-label="Jonction PN abrupte, côté N à gauche : charge constante positive du côté N et négative du côté P, champ électrique triangulaire maximal à la frontière, potentiel en deux arcs de parabole dont la différence totale est V B"><line x1="180.0" y1="20.0" x2="180.0" y2="326.0" class="dash"/><line x1="250.0" y1="20.0" x2="250.0" y2="326.0" class="dash"/><line x1="390.0" y1="20.0" x2="390.0" y2="326.0" class="dash"/><text x="130.0" y="16.0" class="sm b" text-anchor="middle">côté N</text><text x="455.0" y="16.0" class="sm b" text-anchor="middle">côté P</text><text x="320.0" y="16.0" class="sm mut" text-anchor="middle">zone désertée</text><rect x="180.0" y="30.0" width="70.0" height="56.0" class="fd-soft"/><rect x="250.0" y="86.0" width="140.0" height="28.0" class="fw-soft"/><line x1="80.0" y1="86.0" x2="520.0" y2="86.0" class="ax"/><text x="74.0" y="60.0" class="b" text-anchor="end">Q(x)</text><text x="174.0" y="50.0" class="sm td" text-anchor="end">+qN<tspan class="sub" dy="3.6">D</tspan></text><text x="396.0" y="106.0" class="sm tw">−qN<tspan class="sub" dy="3.6">A</tspan></text><polygon points="180.0,206.0 250.0,142.0 390.0,206.0" class="fe-soft"/><line x1="80.0" y1="206.0" x2="520.0" y2="206.0" class="ax"/><text x="74.0" y="180.0" class="b" text-anchor="end">E(x)</text><text x="258.0" y="144.0" class="sm te">E<tspan class="sub" dy="3.6">max</tspan></text><path d="M80,262 L180,262 Q215,262 250,282 Q320,322 390,322 L520,322" class="ce"/><line x1="80.0" y1="322.0" x2="520.0" y2="322.0" class="ax"/><text x="74.0" y="296.0" class="b" text-anchor="end">V(x)</text><line x1="110.0" y1="264.0" x2="110.0" y2="320.0" class="ln" marker-end="url(#ah)" marker-start="url(#ah)"/><text x="117.0" y="296.0" class="sm">V<tspan class="sub" dy="3.6">B</tspan></text><text x="180.0" y="342.0" class="sm" text-anchor="middle">−w<tspan class="sub" dy="3.6">n</tspan></text><text x="250.0" y="342.0" class="sm" text-anchor="middle">0</text><text x="390.0" y="342.0" class="sm" text-anchor="middle">w<tspan class="sub" dy="3.6">p</tspan></text><text x="540.0" y="52.0" class="sm">neutralité :</text><text x="540.0" y="69.0" class="sm b">N<tspan class="sub" dy="3.6">D</tspan><tspan dy="-3.6">w</tspan><tspan class="sub" dy="3.6">n</tspan><tspan dy="-3.6"> = N</tspan><tspan class="sub" dy="3.6">A</tspan><tspan dy="-3.6">w</tspan><tspan class="sub" dy="3.6">p</tspan></text><text x="540.0" y="164.0" class="sm">dE/dx = Q/ε</text><text x="540.0" y="181.0" class="sm b">E<tspan class="sub" dy="3.6">max</tspan><tspan dy="-3.6"> = qN</tspan><tspan class="sub" dy="3.6">D</tspan><tspan dy="-3.6">w</tspan><tspan class="sub" dy="3.6">n</tspan><tspan dy="-3.6">/ε</tspan></text><text x="540.0" y="282.0" class="sm">E = −dV/dx</text><text x="540.0" y="299.0" class="sm b">V<tspan class="sub" dy="3.6">B</tspan><tspan dy="-3.6"> = aire sous E(x)</tspan></text><text x="540.0" y="316.0" class="sm b">= E<tspan class="sub" dy="3.6">max</tspan><tspan dy="-3.6">W/2</tspan></text></svg><figcaption>Figure 5 - Les trois dessins à savoir refaire pour une jonction abrupte : charge, champ, potentiel. Convention du cours : côté N à gauche.</figcaption></figure>
+<figure class="fig"><svg viewBox="0 0 690 276" width="690" height="276" role="img" aria-label="Diagrammes de bandes de la jonction PN à l’équilibre, en polarisation avant et en polarisation inverse : la barrière vaut q V B, puis diminue de q V D, puis augmente de q V R ; la zone désertée rétrécit en avant et s’élargit en inverse"><text x="125.0" y="22.0" class="b" text-anchor="middle">équilibre</text><text x="56.0" y="40.0" class="sm b" text-anchor="middle">N</text><text x="194.0" y="40.0" class="sm b" text-anchor="middle">P</text><path d="M30.0,114.0 L108.0,114.0 C125.0,114.0 125.0,70.0 142.0,70.0 L220.0,70.0" class="bedge"/><path d="M30.0,174.0 L108.0,174.0 C125.0,174.0 125.0,130.0 142.0,130.0 L220.0,130.0" class="bedge"/><line x1="30.0" y1="122.0" x2="220.0" y2="122.0" class="cf"/><circle cx="40.5" cy="101.6" r="3.4" class="fe"/><circle cx="54.2" cy="99.6" r="3.4" class="fe"/><circle cx="67.0" cy="99.8" r="3.4" class="fe"/><circle cx="77.1" cy="104.3" r="3.4" class="fe"/><circle cx="93.8" cy="102.5" r="3.4" class="fe"/><circle cx="211.6" cy="137.1" r="3.4" class="hole"/><circle cx="196.9" cy="138.5" r="3.4" class="hole"/><circle cx="184.2" cy="141.7" r="3.4" class="hole"/><circle cx="169.1" cy="138.2" r="3.4" class="hole"/><circle cx="157.1" cy="145.2" r="3.4" class="hole"/><line x1="229.0" y1="71.0" x2="229.0" y2="113.0" class="ln" marker-end="url(#ah)" marker-start="url(#ah)"/><text x="125.0" y="250.0" class="sm" text-anchor="middle">barrière qV<tspan class="sub" dy="3.6">B</tspan></text><text x="125.0" y="266.0" class="sm mut" text-anchor="middle">diffusion = dérive</text><text x="347.0" y="22.0" class="b" text-anchor="middle">polarisation avant</text><text x="278.0" y="40.0" class="sm b" text-anchor="middle">N</text><text x="416.0" y="40.0" class="sm b" text-anchor="middle">P</text><path d="M252.0,92.0 L336.0,92.0 C347.0,92.0 347.0,70.0 358.0,70.0 L442.0,70.0" class="bedge"/><path d="M252.0,152.0 L336.0,152.0 C347.0,152.0 347.0,130.0 358.0,130.0 L442.0,130.0" class="bedge"/><line x1="252.0" y1="100.0" x2="336.0" y2="100.0" class="cf"/><line x1="358.0" y1="122.0" x2="442.0" y2="122.0" class="cf"/><circle cx="263.1" cy="85.4" r="3.4" class="fe"/><circle cx="276.2" cy="85.6" r="3.4" class="fe"/><circle cx="288.5" cy="85.7" r="3.4" class="fe"/><circle cx="299.0" cy="78.3" r="3.4" class="fe"/><circle cx="312.8" cy="84.8" r="3.4" class="fe"/><circle cx="433.9" cy="144.7" r="3.4" class="hole"/><circle cx="418.2" cy="145.6" r="3.4" class="hole"/><circle cx="406.2" cy="142.8" r="3.4" class="hole"/><circle cx="391.8" cy="145.4" r="3.4" class="hole"/><circle cx="380.8" cy="145.7" r="3.4" class="hole"/><line x1="451.0" y1="70.0" x2="451.0" y2="92.0" class="ln"/><line x1="447.0" y1="70.0" x2="455.0" y2="70.0" class="ln"/><line x1="447.0" y1="92.0" x2="455.0" y2="92.0" class="ln"/><text x="347.0" y="250.0" class="sm" text-anchor="middle">barrière q(V<tspan class="sub" dy="3.6">B</tspan><tspan dy="-3.6"> − V</tspan><tspan class="sub" dy="3.6">D</tspan><tspan dy="-3.6">)</tspan></text><text x="347.0" y="266.0" class="sm mut" text-anchor="middle">la diffusion l’emporte</text><text x="569.0" y="22.0" class="b" text-anchor="middle">polarisation inverse</text><text x="500.0" y="40.0" class="sm b" text-anchor="middle">N</text><text x="638.0" y="40.0" class="sm b" text-anchor="middle">P</text><path d="M474.0,158.0 L542.0,158.0 C569.0,158.0 569.0,70.0 596.0,70.0 L664.0,70.0" class="bedge"/><path d="M474.0,218.0 L542.0,218.0 C569.0,218.0 569.0,130.0 596.0,130.0 L664.0,130.0" class="bedge"/><line x1="474.0" y1="166.0" x2="542.0" y2="166.0" class="cf"/><line x1="596.0" y1="122.0" x2="664.0" y2="122.0" class="cf"/><circle cx="485.6" cy="150.0" r="3.4" class="fe"/><circle cx="496.4" cy="151.3" r="3.4" class="fe"/><circle cx="508.6" cy="152.3" r="3.4" class="fe"/><circle cx="522.2" cy="147.0" r="3.4" class="fe"/><circle cx="534.0" cy="146.2" r="3.4" class="fe"/><circle cx="653.4" cy="139.1" r="3.4" class="hole"/><circle cx="642.3" cy="140.8" r="3.4" class="hole"/><circle cx="627.3" cy="140.8" r="3.4" class="hole"/><circle cx="615.8" cy="136.6" r="3.4" class="hole"/><circle cx="603.9" cy="136.2" r="3.4" class="hole"/><line x1="673.0" y1="71.0" x2="673.0" y2="157.0" class="ln" marker-end="url(#ah)" marker-start="url(#ah)"/><text x="569.0" y="250.0" class="sm" text-anchor="middle">barrière q(V<tspan class="sub" dy="3.6">B</tspan><tspan dy="-3.6"> + V</tspan><tspan class="sub" dy="3.6">R</tspan><tspan dy="-3.6">)</tspan></text><text x="569.0" y="266.0" class="sm mut" text-anchor="middle">il reste I<tspan class="sub" dy="3.6">S</tspan><tspan dy="-3.6"> (dérive)</tspan></text></svg><figcaption>Figure 6 - La barrière vue par les porteurs majoritaires, dans les trois états de la jonction. Le trait mixte est le niveau de Fermi de chaque côté.</figcaption></figure>
+<div class="box warn"><span class="label">Pièges</span>
+  <ul>
+    <li>La zone désertée s'étend surtout du côté le <strong>moins</strong> dopé.</li>
+    <li>Tout en centimètres : \(\epsilon_s = 1{,}04\times10^{-12}\) F/cm, dopages en cm⁻³, \(W\) en cm (\(1\ \mu\text{m} = 10^{-4}\) cm), champ en V/cm.</li>
+    <li>En inverse, \(W\) augmente et \(C_d\) diminue comme \(1/\sqrt{V_B + V_R}\) (jonction abrupte).</li>
+    <li>En avant, le courant est multiplié par 10 tous les 59,5 mV à 300 K. En inverse, \(I_D \to -I_S\).</li>
+    <li>À l'équilibre le niveau de Fermi est plat ; sous tension, les niveaux des deux côtés sont décalés de \(qV_D\).</li>
+    <li>Le formulaire officiel donne \(C_d\) et \(W\) pour un dopage uniforme. Pour un autre profil de charge (TD5), repartir de Poisson : neutralité, puis \(E\), puis \(V\), et \(C = \epsilon_sA/W\) reste vrai.</li>
+  </ul>
+</div>
+<p class="small">Pour revoir : <a href="cours10.html">page du cours 10A</a> | <a href="formulaire.html">formulaire, section cours 10</a>.</p>
+
+<h3>3.5 Cours 10B - Applications de la jonction PN</h3>
+<p><strong>L'idée.</strong> Chaque application exploite une propriété de la jonction. La capacité qui dépend de la tension donne la <strong>diode varicap</strong>. Un photon d'énergie supérieure à la bande interdite crée une paire électron-trou, que le champ de la zone désertée sépare : c'est la <strong>photodiode</strong> si on polarise en inverse, la <strong>cellule solaire</strong> si on branche une charge sans source. À l'inverse, des porteurs injectés en polarisation avant qui se recombinent en émettant un photon donnent la <strong>LED</strong>.</p>
+<div class="formula"><div class="title">À savoir par cœur (rien de ceci n'est sur le formulaire officiel)</div>
+\[E\,(\text{eV}) = \frac{1240}{\lambda\,(\text{nm})}, \qquad \text{absorption si } h\nu \gt \varepsilon_{gap}, \qquad I(x) = I_0\,e^{-\alpha x}\]
+\[C = \frac{\epsilon A}{W}, \qquad f = \frac{1}{2\pi\sqrt{LC}}\]
+\[I = I_{th}\left(e^{qV/kT} - 1\right) - I_{op}, \qquad I_{op} = qAW\,g_{op}\]
+\[V_{oc} \cong \frac{kT}{q}\ln\frac{g_{op}}{g_{th}}, \qquad P_{max} = FF\;V_{oc}\,I_{sc}, \qquad \eta = \frac{P_{max}}{P_{lumière}}\]
+<div class="cond">\(I_{th}\) : le courant de saturation \(I_S\) ; \(g_{op}\) : paires créées par cm³ et par seconde ; \(FF\) : facteur de forme, 0,7 à 0,85. LED : \(\lambda\,(\text{nm}) \approx 1240/\varepsilon_{gap}\,(\text{eV})\), largeur de raie de 2 à 3 \(kT\).</div>
+</div>
+<figure class="fig"><svg viewBox="0 0 690 284" width="690" height="284" role="img" aria-label="Plan courant tension d’une jonction PN : courbe dans l’obscurité et courbe éclairée décalée vers le bas du courant optique ; la LED travaille en polarisation avant, la photodiode et la varicap en inverse, la cellule solaire dans le quatrième quadrant"><line x1="50.0" y1="140.0" x2="644.0" y2="140.0" class="ax" marker-end="url(#ah)"/><line x1="330.0" y1="272.0" x2="330.0" y2="22.0" class="ax" marker-end="url(#ah)"/><text x="644.0" y="132.0" class="b" text-anchor="end">V</text><text x="322.0" y="30.0" class="b" text-anchor="end">I</text><polyline points="60.0,148.0 63.0,148.0 66.0,148.0 69.0,148.0 72.0,148.0 75.0,148.0 78.0,148.0 81.0,148.0 84.0,148.0 87.0,148.0 90.0,148.0 93.0,148.0 96.0,148.0 99.0,148.0 102.0,148.0 105.0,148.0 108.0,148.0 111.0,148.0 114.0,148.0 117.0,148.0 120.0,148.0 123.0,148.0 126.0,148.0 129.0,148.0 132.0,148.0 135.0,148.0 138.0,148.0 141.0,148.0 144.0,148.0 147.0,148.0 150.0,148.0 153.0,148.0 156.0,148.0 159.0,148.0 162.0,148.0 165.0,148.0 168.0,148.0 171.0,148.0 174.0,148.0 177.0,148.0 180.0,148.0 183.0,148.0 186.0,148.0 189.0,148.0 192.0,148.0 195.0,148.0 198.0,148.0 201.0,148.0 204.0,148.0 207.0,148.0 210.0,148.0 213.0,148.0 216.0,148.0 219.0,147.9 222.0,147.9 225.0,147.9 228.0,147.9 231.0,147.9 234.0,147.9 237.0,147.9 240.0,147.9 243.0,147.8 246.0,147.8 249.0,147.8 252.0,147.8 255.0,147.7 258.0,147.7 261.0,147.7 264.0,147.6 267.0,147.5 270.0,147.5 273.0,147.4 276.0,147.3 279.0,147.2 282.0,147.1 285.0,147.0 288.0,146.8 291.0,146.6 294.0,146.4 297.0,146.2 300.0,146.0 303.0,145.7 306.0,145.3 309.0,144.9 312.0,144.5 315.0,144.0 318.0,143.4 321.0,142.7 324.0,141.9 327.0,141.0 330.0,140.0 333.0,138.8 336.0,137.5 339.0,136.0 342.0,134.2 345.0,132.2 348.0,129.9 351.0,127.2 354.0,124.2 357.0,120.7 360.0,116.7 363.0,112.1 366.0,106.9 369.0,100.9 372.0,94.0 375.0,86.1 378.0,77.1 381.0,66.7 384.0,54.9 387.0,41.3 390.0,25.7 393.0,7.8 396.0,-12.7 399.0,-36.2 402.0,-63.1" class="ce"/><polyline points="60.0,210.0 63.0,210.0 66.0,210.0 69.0,210.0 72.0,210.0 75.0,210.0 78.0,210.0 81.0,210.0 84.0,210.0 87.0,210.0 90.0,210.0 93.0,210.0 96.0,210.0 99.0,210.0 102.0,210.0 105.0,210.0 108.0,210.0 111.0,210.0 114.0,210.0 117.0,210.0 120.0,210.0 123.0,210.0 126.0,210.0 129.0,210.0 132.0,210.0 135.0,210.0 138.0,210.0 141.0,210.0 144.0,210.0 147.0,210.0 150.0,210.0 153.0,210.0 156.0,210.0 159.0,210.0 162.0,210.0 165.0,210.0 168.0,210.0 171.0,210.0 174.0,210.0 177.0,210.0 180.0,210.0 183.0,210.0 186.0,210.0 189.0,210.0 192.0,210.0 195.0,210.0 198.0,210.0 201.0,210.0 204.0,210.0 207.0,210.0 210.0,210.0 213.0,210.0 216.0,210.0 219.0,209.9 222.0,209.9 225.0,209.9 228.0,209.9 231.0,209.9 234.0,209.9 237.0,209.9 240.0,209.9 243.0,209.8 246.0,209.8 249.0,209.8 252.0,209.8 255.0,209.7 258.0,209.7 261.0,209.7 264.0,209.6 267.0,209.5 270.0,209.5 273.0,209.4 276.0,209.3 279.0,209.2 282.0,209.1 285.0,209.0 288.0,208.8 291.0,208.6 294.0,208.4 297.0,208.2 300.0,208.0 303.0,207.7 306.0,207.3 309.0,206.9 312.0,206.5 315.0,206.0 318.0,205.4 321.0,204.7 324.0,203.9 327.0,203.0 330.0,202.0 333.0,200.8 336.0,199.5 339.0,198.0 342.0,196.2 345.0,194.2 348.0,191.9 351.0,189.2 354.0,186.2 357.0,182.7 360.0,178.7 363.0,174.1 366.0,168.9 369.0,162.9 372.0,156.0 375.0,148.1 378.0,139.1 381.0,128.7 384.0,116.9 387.0,103.3 390.0,87.7 393.0,69.8 396.0,49.3 399.0,25.8 402.0,-1.1 405.0,-31.9 408.0,-67.2 411.0,-107.7 414.0,-154.2" class="cw"/><circle cx="330.0" cy="202.0" r="2.7" class="solid"/><text x="322.0" y="218.0" class="sm tw" text-anchor="end">I<tspan class="sub" dy="3.6">sc</tspan></text><circle cx="377.7" cy="140.0" r="2.7" class="solid"/><text x="384.7" y="156.0" class="sm tw">V<tspan class="sub" dy="3.6">oc</tspan></text><text x="70.0" y="128.0" class="sm te">obscurité : −I<tspan class="sub" dy="3.6">S</tspan></text><text x="70.0" y="202.0" class="sm tw">éclairée : −I<tspan class="sub" dy="3.6">S</tspan><tspan dy="-3.6"> − I</tspan><tspan class="sub" dy="3.6">op</tspan></text><text x="420.0" y="52.0" class="sm b">LED et diode</text><text x="420.0" y="68.0" class="sm">polarisation avant : V &gt; 0, I &gt; 0</text><text x="420.0" y="84.0" class="sm">recombinaison, photon hν ≈ ε<tspan class="sub" dy="3.6">gap</tspan></text><text x="70.0" y="236.0" class="sm b">photodiode (et varicap)</text><text x="70.0" y="252.0" class="sm">polarisation inverse : I ≈ −I<tspan class="sub" dy="3.6">op</tspan><tspan dy="-3.6">,</tspan></text><text x="70.0" y="268.0" class="sm">proportionnel à la lumière</text><text x="420.0" y="236.0" class="sm b">cellule solaire</text><text x="420.0" y="252.0" class="sm">4<tspan class="sub" dy="-5.0">e</tspan><tspan dy="5.0"> quadrant : V &gt; 0, I &lt; 0,</tspan></text><text x="420.0" y="268.0" class="sm">elle fournit de la puissance</text></svg><figcaption>Figure 7 - Où travaille chaque application dans le plan courant-tension.</figcaption></figure>
+<table>
+  <tr><th>Matériau</th><th>Bande interdite</th><th>Absorbe jusqu'à \(\lambda = 1240/\varepsilon_{gap}\)</th><th>À retenir</th></tr>
+  <tr><td>Ge</td><td class="num">0,67 eV</td><td class="num">1850 nm</td><td>Infrarouge des télécommunications.</td></tr>
+  <tr><td>Si</td><td class="num">1,12 eV</td><td class="num">1107 nm</td><td>Visible et proche infrarouge ; gap indirect, donc mauvais émetteur.</td></tr>
+  <tr><td>GaAs</td><td class="num">1,42 eV</td><td class="num">873 nm</td><td>Gap direct : LED et lasers.</td></tr>
+</table>
+<div class="box warn"><span class="label">Pièges</span>
+  <ul>
+    <li>Un photon d'énergie <strong>inférieure</strong> à la bande interdite traverse le matériau : il est transparent pour cette longueur d'onde.</li>
+    <li>Photodiode : en inverse, le courant est proportionnel à la lumière. Cellule solaire : 4<sup>e</sup> quadrant (\(V \gt 0\), \(I \lt 0\)), la puissance \(VI\) est négative, donc fournie.</li>
+    <li>Si la lumière double, \(I_{sc}\) double mais \(V_{oc}\) ne gagne que \((kT/q)\ln 2 = 18\) mV.</li>
+    <li>Photodiode PIN : la couche intrinsèque épaisse absorbe mieux et donne une capacité faible, indépendante de la tension, donc un détecteur rapide.</li>
+    <li>LED : polarisation avant, semiconducteur à gap direct. Le gap fixe la couleur. Le blanc vient d'une LED bleue et d'un phosphore.</li>
+    <li>Le lumen pondère la puissance par la sensibilité de l'œil (maximum à 555 nm) ; le lux est un flux par m². Incandescence : 15 lm/W ; LED : 80 à 100 lm/W.</li>
+  </ul>
+</div>
+<p class="small">Pour revoir : <a href="cours10b.html">page du cours 10B</a> | <a href="formulaire.html">formulaire, section cours 10B</a>.</p>
+
+<h2>4. Valeurs et conversions à connaître</h2>
+<table>
+  <tr><th>Grandeur</th><th>Valeur</th><th>Sert à</th></tr>
+  <tr><td>Constante de Boltzmann \(k\)</td><td>\(1{,}381\times10^{-23}\) J/K = \(8{,}617\times10^{-5}\) eV/K</td><td>Tous les \(e^{-\varepsilon/kT}\).</td></tr>
+  <tr><td>\(kT\) à 300 K</td><td>0,0259 eV ; \(kT/q = 25{,}85\) mV</td><td>Occupation, \(V_B\), diode. Une décade de courant : 59,5 mV.</td></tr>
+  <tr><td>Charge élémentaire \(q\)</td><td>\(1{,}602\times10^{-19}\) C ; 1 eV = \(1{,}602\times10^{-19}\) J</td><td>Conversions d'énergie, courants.</td></tr>
+  <tr><td>\(hc\)</td><td>1240 eV nm</td><td>\(E\,(\text{eV}) = 1240/\lambda\,(\text{nm})\).</td></tr>
+  <tr><td>Stefan-Boltzmann \(\sigma\)</td><td>\(5{,}67\times10^{-8}\) W/(m² K⁴)</td><td>\(J = \sigma T^4\).</td></tr>
+  <tr><td>Constante de rayonnement \(a\)</td><td>\(7{,}56\times10^{-16}\) J/(m³ K⁴)</td><td>\(u = aT^4\).</td></tr>
+  <tr><td>Constante de Wien</td><td>\(2{,}90\times10^{-3}\) m K</td><td>\(\lambda_{max}\) : 500 nm à 5800 K, 10 µm à 290 K.</td></tr>
+  <tr><td>Silicium à 300 K</td><td>\(\varepsilon_{gap} = 1{,}12\) eV ; \(n_i = 1{,}5\times10^{10}\) cm⁻³</td><td>Action de masse, \(V_B\).</td></tr>
+  <tr><td>Permittivité du silicium</td><td>\(\epsilon_s = 11{,}8\,\epsilon_0 = 1{,}04\times10^{-12}\) F/cm</td><td>\(W\), \(E_{max}\), \(C_d\).</td></tr>
+  <tr><td>Mobilités du silicium</td><td>\(\mu_n = 1350\), \(\mu_p = 480\) cm²/(V s)</td><td>Conductivité ; \(D = \mu kT/q\) : 35 et 12,5 cm²/s.</td></tr>
+  <tr><td>Conversions</td><td>\(1\ \text{cm}^{-3} = 10^{6}\ \text{m}^{-3}\) ; \(1\ \mu\text{m} = 10^{-4}\) cm ; 1 V/cm = 100 V/m ; \(T(\text{K}) = T(°\text{C}) + 273{,}15\)</td><td>Éviter les erreurs d'unité.</td></tr>
+</table>
+<p class="small">Les constantes sont normalement rappelées dans l'énoncé ou sur le formulaire. Ce qu'il faut vraiment avoir en tête, ce sont les ordres de grandeur et les conversions.</p>
+
+<h2>5. Méthodes types</h2>
+<p>Huit calculs qui couvrent l'essentiel des exercices courts. Pour chacun : la marche à suivre, puis où s'exercer.</p>
+
+<div class="box method"><span class="label">Méthode 1 - Probabilités de Boltzmann sur des niveaux discrets</span>
+  <ol>
+    <li>Lister les niveaux avec leur énergie \(\varepsilon_s\) et leur nombre d'états \(n_s\). Prendre le plus bas comme zéro.</li>
+    <li>Calculer \(kT\) dans l'unité des énergies, puis chaque poids \(n_s\,e^{-\varepsilon_s/kT}\).</li>
+    <li>Rapport de deux niveaux : rapport de leurs poids. Probabilité d'un niveau : son poids divisé par la somme des poids.</li>
+    <li>Énergie moyenne : \(\bar\varepsilon = \sum_s P_s\varepsilon_s\).</li>
+  </ol>
+  <p class="small">S'exercer : examen blanc B1 ; <a href="cours7.html#dev-c7">exercices du cours 7</a>.</p>
+</div>
+
+<div class="box method"><span class="label">Méthode 2 - Nombre d'occupation</span>
+  <ol>
+    <li>Calculer \(x = (\varepsilon - \mu)/kT\), sans dimension.</li>
+    <li>Fermions : \(1/(e^x + 1)\). Bosons : \(1/(e^x - 1)\). Classique : \(e^{-x}\).</li>
+    <li>Vérifier : fermions entre 0 et 1 ; pour \(x \gt 3\), les trois valeurs sont presque égales.</li>
+  </ol>
+  <p class="small">S'exercer : examen blanc B2.</p>
+</div>
+
+<div class="box method"><span class="label">Méthode 3 - Corps noir : température, couleur, puissance</span>
+  <ol>
+    <li>Température en kelvins. \(\lambda_{max} = 2{,}90\times10^{-3}/T\), en mètres.</li>
+    <li>Flux émis : \(J = e\sigma T^4\) en W/m². Puissance : \(P = JA\), avec la bonne surface.</li>
+    <li>Échange avec l'environnement : \(P_{net} = e\sigma A\,(T^4 - T_{env}^4)\).</li>
+    <li>Température d'équilibre d'un objet éclairé : écrire puissance absorbée = puissance émise, puis isoler \(T\).</li>
+  </ol>
+  <p class="small">S'exercer : examen blanc B3 ; <a href="cours8.html#dev-c8">exercices du cours 8</a>.</p>
+</div>
+
+<div class="box method"><span class="label">Méthode 4 - Température à partir de deux longueurs d'onde (TD4)</span>
+  <ol>
+    <li>Écrire le rapport \(R\) des densités spectrales de Planck aux deux longueurs d'onde (\(\lambda_1\) au numérateur) : le préfacteur \(8\pi hc\) s'élimine.</li>
+    <li>Si \(hc/\lambda kT \gg 1\), négliger les \(-1\) : \(R = (\lambda_2/\lambda_1)^5\,\exp\!\left[\dfrac{hc}{kT}\left(\dfrac{1}{\lambda_2} - \dfrac{1}{\lambda_1}\right)\right]\).</li>
+    <li>Pour trouver \(T\) à partir de \(R\) mesuré : prendre le logarithme et isoler \(T\).</li>
+  </ol>
+  <p class="small">S'exercer : examen blanc B3 (c), et refaire le TD4 à la main.</p>
+</div>
+
+<div class="box method"><span class="label">Méthode 5 - Semiconducteur dopé</span>
+  <ol>
+    <li>Identifier le type : donneurs (N) ou accepteurs (P). Majoritaires \(\approx\) dopage.</li>
+    <li>Minoritaires par la loi d'action de masse : \(n_i^2/N\).</li>
+    <li>Niveau de Fermi : \(\varepsilon_c - \mu = kT\ln(N_C/N_D)\) ou \(\mu - \varepsilon_v = kT\ln(N_V/N_A)\).</li>
+    <li>Conductivité : \(\sigma = q\,n\,\mu\) avec les majoritaires ; résistance \(R = L/(\sigma A)\), toutes longueurs en cm.</li>
+  </ol>
+  <p class="small">S'exercer : examen blanc B4 ; <a href="cours9.html#dev-c9">exercices du cours 9</a>.</p>
+</div>
+
+<div class="box method"><span class="label">Méthode 6 - Jonction abrupte</span>
+  <ol>
+    <li>\(V_B = (kT/q)\ln(N_AN_D/n_i^2)\).</li>
+    <li>\(W\) avec la formule en racine, en remplaçant \(V_B\) par \(V_B - V_D\) sous tension (\(V_B + V_R\) en inverse).</li>
+    <li>Partage : \(w_n = W\,N_A/(N_A + N_D)\) et \(w_p = W\,N_D/(N_A + N_D)\).</li>
+    <li>\(E_{max} = 2(V_B - V_D)/W\) et \(C_d = \epsilon_sA/W\).</li>
+    <li>Courant : \(I_D = I_S(e^{qV_D/kT} - 1)\).</li>
+  </ol>
+  <p class="small">S'exercer : examen blanc B5 ; les <a href="cours10.html#sugg-c10">cinq exercices des notes</a> du cours 10A.</p>
+</div>
+
+<div class="box method"><span class="label">Méthode 7 - Équation de Poisson pour un profil de charge quelconque (TD5)</span>
+  <ol>
+    <li><strong>Neutralité :</strong> l'intégrale de \(Q(x)\) sur toute la zone désertée est nulle. Elle donne la largeur inconnue.</li>
+    <li><strong>Champ :</strong> \(E(x) = \dfrac{1}{\epsilon_s}\displaystyle\int Q\,dx\), avec \(E = 0\) aux deux bords de la zone désertée. Vérifier la continuité à la frontière.</li>
+    <li><strong>Potentiel :</strong> \(V(x) = -\displaystyle\int E\,dx\). La différence entre les deux bords est \(V_B\).</li>
+    <li><strong>Capacité :</strong> \(C = \epsilon_sA/W\), quel que soit le profil.</li>
+    <li>Sous tension inverse, la zone désertée s'élargit et la capacité diminue.</li>
+  </ol>
+  <p class="small">S'exercer : examen blanc, partie C, et refaire le TD5 à la main.</p>
+</div>
+
+<div class="box method"><span class="label">Méthode 8 - Photons et jonction</span>
+  <ol>
+    <li>Convertir la longueur d'onde en énergie : \(1240/\lambda\,(\text{nm})\) en eV. Comparer à la bande interdite.</li>
+    <li>Photodiode : \(I \approx -I_{op}\) en inverse. Cellule solaire : \(P_{max} = FF\,V_{oc}I_{sc}\), rendement \(= P_{max}/(\text{éclairement} \times \text{surface})\).</li>
+    <li>LED : \(\lambda = 1240/\varepsilon_{gap}\) ; rendement externe = puissance optique divisée par \(IV\).</li>
+    <li>Varicap : \(C(V_R) = C(0)/\sqrt{1 + V_R/V_B}\), puis \(f = 1/(2\pi\sqrt{LC})\).</li>
+  </ol>
+  <p class="small">S'exercer : examen blanc B6 ; <a href="cours10b.html#dev-c10b">exercices du cours 10B</a>.</p>
+</div>
+
+<h2 id="banque-titre">6. Banque de questions de compréhension</h2>
+<p>La moitié de l'examen porte sur des questions simples de compréhension. En voici 42, avec une réponse courte. Deux façons de les utiliser : le mode rafale ci-dessous, ou la liste complète plus bas, à déplier.</p>
+<div class="widget" data-widget="flashcards" data-source="#banque" data-key="final"></div>
+
+<div id="banque">
+<h3>6.1 Cours 7</h3>
+<details class="qa" data-theme="Cours 7"><summary><span>Que représente le facteur de Boltzmann \(e^{-\varepsilon/kT}\) ?</span></summary><div class="body"><p>La probabilité relative d'un état d'énergie \(\varepsilon\) pour un petit système en contact avec un réservoir à la température \(T\). Il vient du réservoir : lui prendre l'énergie \(\varepsilon\) divise son nombre d'états accessibles par \(e^{\varepsilon/kT}\).</p></div></details>
+<details class="qa" data-theme="Cours 7"><summary><span>Deux niveaux ont la même énergie, mais l'un regroupe trois états. Quel est le rapport de leurs probabilités ?</span></summary><div class="body"><p>Trois. Chaque état a la même probabilité ; un niveau dégénéré \(n_s\) fois est \(n_s\) fois plus probable.</p></div></details>
+<details class="qa" data-theme="Cours 7"><summary><span>Quelle est la différence entre un fermion et un boson ? Donner deux exemples de chacun.</span></summary><div class="body"><p>Fermion : spin demi-entier, au plus une particule par état (électron, proton, neutron, trou). Boson : spin entier, nombre quelconque de particules par état (photon, hélium 4).</p></div></details>
+<details class="qa" data-theme="Cours 7"><summary><span>Que vaut le nombre d'occupation d'un état de fermions en \(\varepsilon = \mu\), bien en dessous et bien au-dessus ?</span></summary><div class="body"><p>1/2 en \(\varepsilon = \mu\) ; presque 1 quelques \(kT\) en dessous ; \(e^{-(\varepsilon - \mu)/kT}\), presque 0, quelques \(kT\) au-dessus.</p></div></details>
+<details class="qa" data-theme="Cours 7"><summary><span>Pourquoi le potentiel chimique d'un gaz de bosons doit-il rester sous l'énergie du niveau le plus bas ?</span></summary><div class="body"><p>Parce que \(\bar n = 1/(e^{(\varepsilon - \mu)/kT} - 1)\) deviendrait infini en \(\varepsilon = \mu\) et négatif au-delà.</p></div></details>
+<details class="qa" data-theme="Cours 7"><summary><span>Quand peut-on utiliser la statistique classique à la place des statistiques quantiques ?</span></summary><div class="body"><p>Quand il y a beaucoup plus d'états accessibles que de particules, donc quand chaque état est rarement occupé : \(\varepsilon - \mu \gg kT\), ou \(rp/h \gg 1\). C'est vrai pour les gaz ordinaires, faux pour les électrons d'un métal.</p></div></details>
+<details class="qa" data-theme="Cours 7"><summary><span>Énoncer le théorème d'équipartition et l'appliquer à un gaz monoatomique.</span></summary><div class="body"><p>Chaque degré de liberté dont l'énergie est quadratique reçoit en moyenne \(\tfrac12kT\). Trois translations : \(\tfrac32kT\) par atome, d'où \(v_{rms} = \sqrt{3kT/m}\).</p></div></details>
+<details class="qa" data-theme="Cours 7"><summary><span>Qu'est-ce que la température d'excitation d'un degré de liberté ?</span></summary><div class="body"><p>\(T_e = \Delta\varepsilon/k\), où \(\Delta\varepsilon\) est l'écart entre le niveau fondamental et le premier niveau excité. Bien en dessous de \(T_e\), le degré de liberté est gelé et ne contribue pas à la capacité thermique.</p></div></details>
+
+<h3>6.2 Cours 8</h3>
+<details class="qa" data-theme="Cours 8"><summary><span>Pourquoi le potentiel chimique des photons est-il nul ?</span></summary><div class="body"><p>Leur nombre n'est pas conservé : les parois en émettent et en absorbent librement. À l'équilibre, l'entropie est maximale par rapport au nombre de photons, ce qui impose \(\mu = 0\).</p></div></details>
+<details class="qa" data-theme="Cours 8"><summary><span>Qu'est-ce qu'un corps noir ?</span></summary><div class="body"><p>Un corps qui absorbe tout le rayonnement qu'il reçoit (émissivité 1). Son émission ne dépend que de sa température : c'est la loi de Planck.</p></div></details>
+<details class="qa" data-theme="Cours 8"><summary><span>Que dit la loi de Wien ? Que devient la couleur d'un corps qu'on chauffe ?</span></summary><div class="body"><p>\(\lambda_{max} = 2{,}9\times10^{-3}\ \text{m K}/T\). Le maximum se déplace vers les courtes longueurs d'onde : infrarouge, puis rouge, puis blanc.</p></div></details>
+<details class="qa" data-theme="Cours 8"><summary><span>Que dit la loi de Stefan-Boltzmann ? Que se passe-t-il si la température double ?</span></summary><div class="body"><p>Le flux émis par un corps noir vaut \(J = \sigma T^4\). Si \(T\) double, il est multiplié par 16.</p></div></details>
+<details class="qa" data-theme="Cours 8"><summary><span>Pourquoi un bon absorbeur est-il aussi un bon émetteur ?</span></summary><div class="body"><p>À l'équilibre avec le rayonnement, un corps doit réémettre à chaque longueur d'onde ce qu'il absorbe, sinon sa température changerait. La même émissivité sert donc dans les deux sens.</p></div></details>
+<details class="qa" data-theme="Cours 8"><summary><span>On glisse \(n\) feuilles minces entre une surface chaude et une surface froide. Que devient le flux de chaleur rayonné ?</span></summary><div class="body"><p>Il est divisé par \(n + 1\). C'est le principe des isolants multicouches et des vêtements en couches.</p></div></details>
+<details class="qa" data-theme="Cours 8"><summary><span>Expliquer l'effet de serre en deux phrases.</span></summary><div class="body"><p>L'atmosphère laisse passer la lumière visible du Soleil mais absorbe une partie de l'infrarouge émis par le sol, et en renvoie la moitié vers le bas. Le sol doit donc être plus chaud pour évacuer le même flux : \(T_{sol} = T_0\,[2/(2 - x)]^{1/4}\).</p></div></details>
+<details class="qa" data-theme="Cours 8"><summary><span>Comment la densité d'états \(g(\varepsilon)\) varie-t-elle pour un gaz ordinaire ? Pour des photons ?</span></summary><div class="body"><p>Comme \(\sqrt{\varepsilon}\) pour des particules non relativistes (\(\varepsilon = p^2/2m\)) ; comme \(\varepsilon^2\) pour des photons (\(\varepsilon = pc\)).</p></div></details>
+
+<h3>6.3 Cours 9</h3>
+<details class="qa" data-theme="Cours 9"><summary><span>Qu'est-ce qui distingue un métal, un semiconducteur et un isolant ?</span></summary><div class="body"><p>La position du niveau de Fermi. Dans une bande partiellement remplie : métal. Dans une bande interdite : semiconducteur si elle est étroite (environ 1 eV), isolant si elle est large (plusieurs eV).</p></div></details>
+<details class="qa" data-theme="Cours 9"><summary><span>Qu'est-ce qu'un trou ?</span></summary><div class="body"><p>Un état vide dans la bande de valence. Il se comporte comme un porteur de charge \(+q\), qui se déplace quand un électron voisin vient le combler.</p></div></details>
+<details class="qa" data-theme="Cours 9"><summary><span>Énoncer la loi d'action de masse. Reste-t-elle vraie dans un semiconducteur dopé ?</span></summary><div class="body"><p>\(n_en_h = n_i^2\). Oui, tant que le matériau est à l'équilibre thermique : le dopage change la répartition entre électrons et trous, pas leur produit.</p></div></details>
+<details class="qa" data-theme="Cours 9"><summary><span>Quel est l'effet d'un dopage par des donneurs sur \(n_e\), sur \(n_h\) et sur le niveau de Fermi ?</span></summary><div class="body"><p>\(n_e \approx N_D\) augmente, \(n_h = n_i^2/N_D\) diminue, et le niveau de Fermi monte vers la bande de conduction.</p></div></details>
+<details class="qa" data-theme="Cours 9"><summary><span>Pourquoi \(n_i\) augmente-t-il si vite avec la température ?</span></summary><div class="body"><p>À cause du facteur \(e^{-\varepsilon_{gap}/2kT}\) : franchir la bande interdite demande une énergie très supérieure à \(kT\). Dans le silicium, \(n_i\) double tous les 9 K environ.</p></div></details>
+<details class="qa" data-theme="Cours 9"><summary><span>Quels sont les trois régimes d'un semiconducteur dopé quand on le chauffe à partir de très basse température ?</span></summary><div class="body"><p>Ionisation (les donneurs libèrent peu à peu leurs électrons), extrinsèque (\(n \approx N_D\), stable, le régime d'utilisation), intrinsèque (\(n_i\) dépasse le dopage).</p></div></details>
+<details class="qa" data-theme="Cours 9"><summary><span>Quelle est la différence entre un courant de dérive et un courant de diffusion ? Quelle relation les lie ?</span></summary><div class="body"><p>Dérive : les porteurs sont entraînés par un champ, \(J = \sigma E\). Diffusion : ils vont des régions denses vers les régions pauvres, \(J = qD\,dn/dx\). Relation d'Einstein : \(D/\mu = kT/q\).</p></div></details>
+<details class="qa" data-theme="Cours 9"><summary><span>Quand on chauffe, la résistance d'un métal augmente et celle d'un semiconducteur intrinsèque diminue. Pourquoi ?</span></summary><div class="body"><p>Métal : le nombre de porteurs est fixe et leur mobilité diminue (plus de collisions). Semiconducteur intrinsèque : le nombre de porteurs \(n_i\) croît exponentiellement, ce qui l'emporte.</p></div></details>
+
+<h3>6.4 Cours 10A</h3>
+<details class="qa" data-theme="Cours 10A"><summary><span>Comment la zone désertée se forme-t-elle ?</span></summary><div class="body"><p>Les majoritaires diffusent à travers la frontière et se recombinent. Il reste des ions fixes, positifs du côté N et négatifs du côté P. Leur champ s'oppose à la diffusion et l'arrête.</p></div></details>
+<details class="qa" data-theme="Cours 10A"><summary><span>De quel côté la zone désertée s'étend-elle le plus ? Pourquoi ?</span></summary><div class="body"><p>Du côté le moins dopé. Les charges des deux côtés doivent être égales, \(N_Dw_n = N_Aw_p\) : là où il y a peu d'ions par unité de volume, il faut en découvrir sur une plus grande épaisseur.</p></div></details>
+<details class="qa" data-theme="Cours 10A"><summary><span>Quelles sont les formes de la charge, du champ et du potentiel dans une jonction abrupte ?</span></summary><div class="body"><p>Charge constante de chaque côté ; champ triangulaire, maximal à la frontière ; potentiel en deux arcs de parabole, dont la différence totale est \(V_B\).</p></div></details>
+<details class="qa" data-theme="Cours 10A"><summary><span>Que peut-on dire du niveau de Fermi d'une jonction à l'équilibre ? Et sous tension ?</span></summary><div class="body"><p>À l'équilibre il est plat : c'est ce qui courbe les bandes de \(qV_B\). Sous une tension \(V_D\), les niveaux de Fermi des deux côtés sont décalés de \(qV_D\).</p></div></details>
+<details class="qa" data-theme="Cours 10A"><summary><span>Pourquoi aucun courant ne circule-t-il à l'équilibre, alors que des porteurs diffusent ?</span></summary><div class="body"><p>Le courant de diffusion des majoritaires qui franchissent la barrière est exactement compensé par le courant de dérive des minoritaires qui la dévalent.</p></div></details>
+<details class="qa" data-theme="Cours 10A"><summary><span>Comment polarise-t-on une jonction en avant ? Que devient la barrière ?</span></summary><div class="body"><p>Borne positive du côté P. La barrière passe de \(qV_B\) à \(q(V_B - V_D)\) : beaucoup plus de majoritaires la franchissent et le courant croît comme \(e^{qV_D/kT}\).</p></div></details>
+<details class="qa" data-theme="Cours 10A"><summary><span>D'où vient le courant de saturation \(I_S\) ? Pourquoi dépend-il si fortement de la température ?</span></summary><div class="body"><p>Des porteurs minoritaires créés thermiquement près de la zone désertée, que le champ emporte. Leur concentration vaut \(n_i^2/N\), donc \(I_S \propto n_i^2\).</p></div></details>
+<details class="qa" data-theme="Cours 10A"><summary><span>Comment varient la largeur de la zone désertée et la capacité quand on augmente la tension inverse ?</span></summary><div class="body"><p>\(W\) augmente comme \(\sqrt{V_B + V_R}\) (jonction abrupte) et \(C_d = \epsilon_sA/W\) diminue.</p></div></details>
+<details class="qa" data-theme="Cours 10A"><summary><span>Que représentent \(C_d\), \(C_s\) et \(r_S\) dans le modèle dynamique de la diode ?</span></summary><div class="body"><p>\(C_d\) : capacité de la zone désertée, dominante en inverse. \(C_s\) : capacité de diffusion, due aux porteurs stockés en polarisation avant. \(r_S\) : résistance des zones neutres, en série.</p></div></details>
+
+<h3>6.5 Cours 10B</h3>
+<details class="qa" data-theme="Cours 10B"><summary><span>Comment une diode varicap permet-elle de changer de station de radio ?</span></summary><div class="body"><p>Polarisée en inverse, elle est un condensateur dont la capacité \(\epsilon A/W\) se règle avec la tension. Placée dans un circuit LC, elle en fixe la fréquence d'accord \(f = 1/(2\pi\sqrt{LC})\).</p></div></details>
+<details class="qa" data-theme="Cours 10B"><summary><span>À quelle condition un photon est-il absorbé par un semiconducteur ? Que se passe-t-il sinon ?</span></summary><div class="body"><p>Il faut \(h\nu \gt \varepsilon_{gap}\), soit \(\lambda \lt 1240/\varepsilon_{gap}\) en nm. Sinon le photon traverse : le matériau est transparent à cette longueur d'onde.</p></div></details>
+<details class="qa" data-theme="Cours 10B"><summary><span>Pourquoi utilise-t-on une photodiode en polarisation inverse ?</span></summary><div class="body"><p>Le courant d'obscurité y est très faible et constant ; le courant créé par la lumière s'y ajoute et lui est proportionnel. De plus, la zone désertée est plus large et la capacité plus faible, donc le détecteur est plus rapide.</p></div></details>
+<details class="qa" data-theme="Cours 10B"><summary><span>Quel est l'avantage d'une photodiode PIN ?</span></summary><div class="body"><p>La couche intrinsèque épaisse élargit la zone où les photons sont absorbés et utiles, et donne une capacité faible, indépendante de la tension : détecteur sensible et rapide.</p></div></details>
+<details class="qa" data-theme="Cours 10B"><summary><span>Dans quel quadrant du plan courant-tension une cellule solaire travaille-t-elle ? Pourquoi fournit-elle de l'énergie ?</span></summary><div class="body"><p>Dans le quatrième : tension positive, courant négatif. Le produit \(VI\) est négatif : la jonction donne de la puissance au circuit au lieu d'en recevoir.</p></div></details>
+<details class="qa" data-theme="Cours 10B"><summary><span>Que deviennent \(I_{sc}\) et \(V_{oc}\) d'une cellule solaire quand l'éclairement double ?</span></summary><div class="body"><p>\(I_{sc}\) double (proportionnel à la lumière). \(V_{oc}\) n'augmente que de \((kT/q)\ln 2 = 18\) mV (logarithmique).</p></div></details>
+<details class="qa" data-theme="Cours 10B"><summary><span>Qu'est-ce qui fixe la couleur d'une LED ? Pourquoi n'y a-t-il pas de LED au silicium ?</span></summary><div class="body"><p>La bande interdite : \(\lambda \approx 1240/\varepsilon_{gap}\). Le silicium a un gap indirect : la recombinaison y est non radiative, l'énergie part en chaleur.</p></div></details>
+<details class="qa" data-theme="Cours 10B"><summary><span>Comment obtient-on de la lumière blanche avec des LED ?</span></summary><div class="body"><p>Avec une LED bleue recouverte d'un phosphore qui convertit une partie du bleu en jaune ; le mélange paraît blanc.</p></div></details>
+<details class="qa" data-theme="Cours 10B"><summary><span>Quelle est la différence entre un watt de lumière et un lumen ? Qu'est-ce qu'un lux ?</span></summary><div class="body"><p>Le lumen pondère la puissance par la sensibilité de l'œil, maximale à 555 nm. Le lux est un flux lumineux par surface : 1 lux = 1 lm/m². Une ampoule à incandescence donne 15 lm/W, une LED 80 à 100.</p></div></details>
+</div>
+
+<h2 id="blanc">7. Examen blanc</h2>
+<p>Un examen d'entraînement bâti sur le format annoncé : 20 points de compréhension, 15 points d'exercices courts, 5 points pour un exercice long, soit 40 points. Compter deux heures, sur papier, avec le formulaire. Se corriger ensuite comme le correcteur : tout ou rien, et une unité manquante vaut zéro.</p>
+<div class="box def"><span class="label">Données communes</span>
+  <p>\(k = 1{,}381\times10^{-23}\) J/K \(= 8{,}617\times10^{-5}\) eV/K ; \(q = 1{,}602\times10^{-19}\) C ; \(hc = 1240\) eV nm ; \(hc/k = 1{,}439\times10^{7}\) nm K ; \(\sigma = 5{,}67\times10^{-8}\) W/(m² K⁴) ; constante de Wien \(2{,}90\times10^{-3}\) m K. Silicium à 300 K : \(kT/q = 25{,}85\) mV, \(n_i = 1{,}5\times10^{10}\) cm⁻³, \(\varepsilon_{gap} = 1{,}12\) eV, \(\epsilon_s = 1{,}04\times10^{-12}\) F/cm.</p>
+</div>
+
+<section class="quiz" data-quiz-id="final" id="quiz-final">
+<h3 id="partie-a" style="margin-top:.2em">Partie A - Questions de compréhension (20 points)</h3>
+<p class="small">Une seule bonne réponse par question, 1 point chacune. À l'examen, des questions de ce genre peuvent aussi demander une phrase de justification.</p>
+
+<div class="q" data-answer="0">
+  <p class="q-text">À 300 K, deux états non dégénérés sont séparés de 0,0259 eV. Que vaut le rapport des probabilités, état du haut sur état du bas ?</p>
+  <ul class="choices"><li>0,37</li><li>0,50</li><li>1,0</li><li>2,7</li></ul>
+  <div class="explain">\(kT = 0{,}0259\) eV à 300 K, donc \(e^{-\Delta\varepsilon/kT} = e^{-1} = 0{,}37\).</div>
+</div>
+<div class="q" data-answer="1">
+  <p class="q-text">Que vaut le nombre d'occupation moyen d'un état de fermions dont l'énergie est égale au potentiel chimique ?</p>
+  <ul class="choices"><li>0</li><li>1/2</li><li>1</li><li>Cela dépend de la température</li></ul>
+  <div class="explain">\(1/(e^{0} + 1) = 1/2\), quelle que soit la température.</div>
+</div>
+<div class="q" data-answer="2">
+  <p class="q-text">Laquelle de ces particules est un boson ?</p>
+  <ul class="choices"><li>L'électron</li><li>Le proton</li><li>Le photon</li><li>Le neutron</li></ul>
+  <div class="explain">Le photon a un spin entier. Les trois autres ont un spin 1/2 : ce sont des fermions.</div>
+</div>
+<div class="q" data-answer="3">
+  <p class="q-text">Quand la statistique classique de Boltzmann est-elle une bonne approximation ?</p>
+  <ul class="choices"><li>À très basse température</li><li>Quand les particules sont des bosons</li><li>Quand la densité de particules est très élevée</li><li>Quand les états sont rarement occupés, \(\varepsilon - \mu \gg kT\)</li></ul>
+  <div class="explain">Les trois statistiques ne diffèrent que par le comptage des occupations multiples. Si chaque état est presque toujours vide, la question ne se pose pas.</div>
+</div>
+<div class="q" data-answer="1">
+  <p class="q-text">On multiplie par 4 la température absolue d'un gaz. Par combien la vitesse quadratique moyenne de ses molécules est-elle multipliée ?</p>
+  <ul class="choices"><li>\(\sqrt2\)</li><li>2</li><li>4</li><li>16</li></ul>
+  <div class="explain">\(v_{rms} = \sqrt{3kT/m}\) varie comme \(\sqrt T\).</div>
+</div>
+<div class="q" data-answer="2">
+  <p class="q-text">Pourquoi le potentiel chimique d'un gaz de photons est-il nul ?</p>
+  <ul class="choices"><li>Parce que les photons n'ont pas de masse</li><li>Parce que les photons sont des fermions</li><li>Parce que le nombre de photons n'est pas conservé</li><li>Parce que leur énergie est nulle à l'équilibre</li></ul>
+  <div class="explain">Les parois créent et absorbent des photons librement : à l'équilibre, l'entropie est maximale par rapport à leur nombre, d'où \(\mu = 0\).</div>
+</div>
+<div class="q" data-answer="0">
+  <p class="q-text">La température absolue d'un corps noir double. Que deviennent \(\lambda_{max}\) et la puissance rayonnée ?</p>
+  <ul class="choices"><li>\(\lambda_{max}\) est divisée par 2, la puissance multipliée par 16</li><li>\(\lambda_{max}\) est multipliée par 2, la puissance par 16</li><li>\(\lambda_{max}\) est divisée par 2, la puissance multipliée par 4</li><li>\(\lambda_{max}\) ne change pas, la puissance est multipliée par 2</li></ul>
+  <div class="explain">Wien : \(\lambda_{max} \propto 1/T\). Stefan-Boltzmann : \(J \propto T^4\), et \(2^4 = 16\).</div>
+</div>
+<div class="q" data-answer="3">
+  <p class="q-text">On glisse trois feuilles minces entre une surface chaude et une surface froide. Par combien le flux de chaleur rayonné est-il divisé ?</p>
+  <ul class="choices"><li>1,5</li><li>2</li><li>3</li><li>4</li></ul>
+  <div class="explain">\(n\) feuilles divisent le flux par \(n + 1\).</div>
+</div>
+<div class="q" data-answer="1">
+  <p class="q-text">Le spectre du Soleil (5800 K) a son maximum à 500 nm. Où est le maximum pour un corps à 290 K ?</p>
+  <ul class="choices"><li>25 nm</li><li>10 µm</li><li>1 µm</li><li>500 nm aussi</li></ul>
+  <div class="explain">La température est divisée par 20, donc \(\lambda_{max}\) est multipliée par 20 : 10 000 nm. Les objets à température ambiante rayonnent dans l'infrarouge.</div>
+</div>
+<div class="q" data-answer="2">
+  <p class="q-text">Où se trouve le niveau de Fermi d'un semiconducteur intrinsèque ?</p>
+  <ul class="choices"><li>Dans la bande de conduction</li><li>Juste sous la bande de conduction</li><li>Près du milieu de la bande interdite</li><li>Dans la bande de valence</li></ul>
+  <div class="explain">Il y a autant d'électrons que de trous : \(\mu\) est à égale distance des deux bandes, à un petit terme près dû aux masses effectives.</div>
+</div>
+<div class="q" data-answer="0">
+  <p class="q-text">Du silicium à 300 K est dopé avec \(N_D = 10^{16}\) cm⁻³ de donneurs. Quelle est la concentration de trous ?</p>
+  <ul class="choices"><li>\(2{,}25\times10^{4}\) cm⁻³</li><li>\(1{,}5\times10^{10}\) cm⁻³</li><li>\(10^{16}\) cm⁻³</li><li>\(1{,}5\times10^{6}\) cm⁻³</li></ul>
+  <div class="explain">Loi d'action de masse : \(n_h = n_i^2/N_D = (1{,}5\times10^{10})^2/10^{16}\).</div>
+</div>
+<div class="q" data-answer="3">
+  <p class="q-text">On dope du silicium avec du bore, qui a trois électrons de valence. Que se passe-t-il ?</p>
+  <ul class="choices"><li>Type N, le niveau de Fermi monte vers \(\varepsilon_c\)</li><li>Type N, le niveau de Fermi descend vers \(\varepsilon_v\)</li><li>Type P, le niveau de Fermi monte vers \(\varepsilon_c\)</li><li>Type P, le niveau de Fermi descend vers \(\varepsilon_v\)</li></ul>
+  <div class="explain">Le bore est un accepteur : il capte un électron de la bande de valence et y laisse un trou. Les trous deviennent majoritaires.</div>
+</div>
+<div class="q" data-answer="1">
+  <p class="q-text">Quel courant apparaît dès qu'il existe un gradient de concentration de porteurs, même sans champ électrique ?</p>
+  <ul class="choices"><li>Le courant de dérive</li><li>Le courant de diffusion</li><li>Le courant de saturation</li><li>Le courant de déplacement</li></ul>
+  <div class="explain">\(J = qD\,dn/dx\). Le courant de dérive, lui, demande un champ : \(J = \sigma E\).</div>
+</div>
+<div class="q" data-answer="0">
+  <p class="q-text">Quand on chauffe un semiconducteur intrinsèque, sa conductivité :</p>
+  <ul class="choices"><li>augmente fortement, parce que \(n_i\) croît exponentiellement</li><li>diminue, parce que la mobilité diminue</li><li>ne change pas</li><li>augmente linéairement avec \(T\)</li></ul>
+  <div class="explain">\(n_i \propto e^{-\varepsilon_{gap}/2kT}\) l'emporte largement sur la baisse de mobilité. C'est l'inverse d'un métal.</div>
+</div>
+<div class="q" data-answer="2">
+  <p class="q-text">Dans une jonction PN, le côté P est cent fois plus dopé que le côté N. Où se trouve la zone désertée ?</p>
+  <ul class="choices"><li>Presque entièrement du côté P</li><li>Moitié de chaque côté</li><li>Presque entièrement du côté N</li><li>Il n'y a pas de zone désertée</li></ul>
+  <div class="explain">\(N_Dw_n = N_Aw_p\) : \(w_n = 100\,w_p\). Elle s'étend du côté le moins dopé.</div>
+</div>
+<div class="q" data-answer="1">
+  <p class="q-text">On multiplie par 10 les deux dopages d'une jonction abrupte à 300 K. Que devient le potentiel de barrière ?</p>
+  <ul class="choices"><li>Il est multiplié par 100</li><li>Il augmente de 119 mV</li><li>Il augmente de 59,5 mV</li><li>Il ne change pas</li></ul>
+  <div class="explain">\(V_B = (kT/q)\ln(N_AN_D/n_i^2)\) : le produit est multiplié par 100, donc \(\Delta V_B = 0{,}02585\times\ln 100 = 0{,}119\) V.</div>
+</div>
+<div class="q" data-answer="3">
+  <p class="q-text">On augmente la tension inverse aux bornes d'une jonction PN. Que se passe-t-il ?</p>
+  <ul class="choices"><li>La zone désertée rétrécit et la capacité augmente</li><li>La zone désertée s'élargit et la capacité augmente</li><li>Rien ne change tant que la jonction ne conduit pas</li><li>La zone désertée s'élargit et la capacité diminue</li></ul>
+  <div class="explain">La barrière passe à \(V_B + V_R\) : il faut plus de charges fixes, donc une zone plus large, et \(C_d = \epsilon_sA/W\) diminue. C'est le principe de la varicap.</div>
+</div>
+<div class="q" data-answer="0">
+  <p class="q-text">Le courant d'une diode idéale à 300 K passe de 1 mA à 10 mA. De combien la tension a-t-elle augmenté ?</p>
+  <ul class="choices"><li>59,5 mV</li><li>25,85 mV</li><li>0,7 V</li><li>Elle a été multipliée par 10</li></ul>
+  <div class="explain">\(\Delta V = (kT/q)\ln 10 = 25{,}85\ \text{mV}\times2{,}303\).</div>
+</div>
+<div class="q" data-answer="2">
+  <p class="q-text">De la lumière de longueur d'onde 1300 nm arrive sur du silicium (\(\varepsilon_{gap} = 1{,}12\) eV). Que se passe-t-il ?</p>
+  <ul class="choices"><li>Chaque photon crée une paire électron-trou</li><li>Elle est absorbée dans le premier micromètre</li><li>Elle traverse : l'énergie des photons, 0,95 eV, est inférieure à la bande interdite</li><li>Elle est réfléchie en totalité</li></ul>
+  <div class="explain">\(1240/1300 = 0{,}95\) eV. Le silicium n'absorbe que jusqu'à 1107 nm.</div>
+</div>
+<div class="q" data-answer="1">
+  <p class="q-text">Dans quel quadrant du plan courant-tension une cellule solaire éclairée, branchée sur une charge, fonctionne-t-elle ?</p>
+  <ul class="choices"><li>Le premier : \(V \gt 0\), \(I \gt 0\)</li><li>Le quatrième : \(V \gt 0\), \(I \lt 0\)</li><li>Le troisième : \(V \lt 0\), \(I \lt 0\)</li><li>À l'origine</li></ul>
+  <div class="explain">Le produit \(VI\) est négatif : la jonction fournit de la puissance. Le troisième quadrant est celui de la photodiode, le premier celui de la LED.</div>
+</div>
+</section>
+
+<h3 id="partie-b">Partie B - Exercices courts (15 points)</h3>
+<div class="exo-tools" data-scope="blanc-list">
+  <button class="btn secondary" type="button" data-action="open-all">Tout ouvrir</button>
+  <button class="btn secondary" type="button" data-action="close-all">Tout fermer</button>
+  <div class="progress-bar"><span></span></div><span class="progress-label small"></span>
+</div>
+<div id="blanc-list">
+
+<article class="exo" data-exo-id="final-b1">
+  <header><span class="tag">2 points</span><span class="tag theme">Cours 7</span><h4>B1. Niveau excité dégénéré</h4></header>
+  <div class="enonce"><p>Un atome possède un niveau fondamental formé d'un seul état et un premier niveau excité, situé 0,10 eV plus haut, formé de trois états de même énergie. On ignore les niveaux supérieurs. Le gaz est à 600 K. (a) Calculer le rapport de la probabilité du niveau excité à celle du niveau fondamental. (b) Calculer la probabilité de trouver l'atome dans le niveau excité. (c) Calculer la température d'excitation.</p></div>
+  <details class="sol"><summary>Corrigé</summary><div class="body">
+    <ol class="steps">
+      <li>\(kT = 8{,}617\times10^{-5}\times600 = 0{,}0517\) eV, donc \(\Delta\varepsilon/kT = 1{,}934\).</li>
+      <li>(a) \(P_1/P_0 = 3\,e^{-1{,}934} = 3\times0{,}1445 = 0{,}434\).</li>
+      <li>(b) \(P_1 = 0{,}434/(1 + 0{,}434) = 0{,}302\).</li>
+      <li>(c) \(T_e = \Delta\varepsilon/k = 0{,}10/8{,}617\times10^{-5} = 1160\) K.</li>
+    </ol>
+    <p class="answer">(a) 0,434 | (b) 0,302 | (c) 1160 K</p>
+  </div></details>
+</article>
+
+<article class="exo" data-exo-id="final-b2">
+  <header><span class="tag">2 points</span><span class="tag theme">Cours 7</span><h4>B2. Nombre d'occupation</h4></header>
+  <div class="enonce"><p>À 300 K, un état se trouve 0,050 eV au-dessus du potentiel chimique. Calculer son nombre d'occupation moyen si les particules sont (a) des fermions, (b) des bosons, (c) des particules classiques. (d) Reprendre (a) pour un état situé 0,050 eV sous le potentiel chimique.</p></div>
+  <details class="sol"><summary>Corrigé</summary><div class="body">
+    <ol class="steps">
+      <li>\(x = 0{,}050/0{,}02585 = 1{,}934\) et \(e^{x} = 6{,}92\).</li>
+      <li>(a) \(1/(6{,}92 + 1) = 0{,}126\). (b) \(1/(6{,}92 - 1) = 0{,}169\). (c) \(e^{-x} = 0{,}145\).</li>
+      <li>(d) \(x = -1{,}934\) : \(1/(e^{-1{,}934} + 1) = 1/1{,}145 = 0{,}874\). C'est \(1 - 0{,}126\) : la fonction de Fermi est symétrique autour de \(\mu\).</li>
+    </ol>
+    <p class="small">On retrouve l'ordre bosons, classique, fermions.</p>
+    <p class="answer">(a) 0,126 | (b) 0,169 | (c) 0,145 | (d) 0,874</p>
+  </div></details>
+</article>
+
+<article class="exo" data-exo-id="final-b3">
+  <header><span class="tag">3 points</span><span class="tag theme">Cours 8 et TD4</span><h4>B3. La lave d'un volcan</h4></header>
+  <div class="enonce"><p>Un spectromètre infrarouge trouve le maximum d'émission de la lave d'un volcan à \(\lambda_{max} = 2{,}2\) µm. On traite la lave comme un corps noir. (a) Quelle est sa température ? (b) Quelle puissance rayonne-t-elle par mètre carré ? (c) Calculer le rapport des densités spectrales \(du/d\lambda\) à 650 nm (rouge) et à 525 nm (vert), en négligeant le \(-1\) de la loi de Planck. Pourquoi la lave paraît-elle rouge ?</p></div>
+  <details class="hint"><summary>Indice</summary><div class="body"><p>Pour (c) : \(R = (\lambda_v/\lambda_r)^5\,\exp\!\left[(hc/kT)(1/\lambda_v - 1/\lambda_r)\right]\), avec \(hc/k = 1{,}439\times10^{7}\) nm K.</p></div></details>
+  <details class="sol"><summary>Corrigé</summary><div class="body">
+    <ol class="steps">
+      <li>(a) \(T = 2{,}90\times10^{-3}/2{,}2\times10^{-6} = 1318\) K, environ 1045 °C.</li>
+      <li>(b) \(J = \sigma T^4 = 5{,}67\times10^{-8}\times(1318)^4 = 1{,}71\times10^{5}\) W/m².</li>
+      <li>(c) \(hc/kT = 1{,}439\times10^{7}/1318 = 1{,}092\times10^{4}\) nm ; \(1/525 - 1/650 = 3{,}663\times10^{-4}\) nm⁻¹ ; l'exposant vaut 4,00.</li>
+      <li>\(R = (525/650)^5\times e^{4{,}00} = 0{,}344\times54{,}5 = 18{,}7\).</li>
+    </ol>
+    <p class="small">La lave émet environ 19 fois plus dans le rouge que dans le vert : elle paraît rouge. L'approximation est justifiée : \(hc/\lambda kT\) vaut 16,8 à 650 nm, donc \(e^{16{,}8} \gg 1\). Le TD4 faisait le chemin inverse : mesurer \(R\) pour trouver \(T\).</p>
+    <p class="answer">(a) 1318 K | (b) \(1{,}71\times10^{5}\) W/m² | (c) \(R \approx 19\)</p>
+  </div></details>
+</article>
+
+<article class="exo" data-exo-id="final-b4">
+  <header><span class="tag">3 points</span><span class="tag theme">Cours 9</span><h4>B4. Barreau de silicium dopé</h4></header>
+  <div class="enonce"><p>Un barreau de silicium à 300 K est dopé avec \(N_D = 2\times10^{16}\) cm⁻³ d'arsenic. Données : \(N_C = 2{,}51\times10^{19}\) cm⁻³, \(\mu_n = 1350\) cm²/(V s). (a) Calculer les concentrations d'électrons et de trous. (b) À quelle distance sous la bande de conduction le niveau de Fermi se trouve-t-il ? (c) Calculer la conductivité, puis la résistance du barreau s'il mesure 1 mm de long pour une section de 0,01 mm².</p></div>
+  <details class="sol"><summary>Corrigé</summary><div class="body">
+    <ol class="steps">
+      <li>(a) \(n_e \approx N_D = 2\times10^{16}\) cm⁻³ ; \(n_h = n_i^2/N_D = 2{,}25\times10^{20}/2\times10^{16} = 1{,}13\times10^{4}\) cm⁻³.</li>
+      <li>(b) \(\varepsilon_c - \mu = kT\ln(N_C/N_D) = 0{,}02585\times\ln(1255) = 0{,}184\) eV.</li>
+      <li>(c) Les trous sont négligeables : \(\sigma = q\,n_e\,\mu_n = 1{,}602\times10^{-19}\times2\times10^{16}\times1350 = 4{,}33\) S/cm, soit \(\rho = 0{,}231\ \Omega\) cm.</li>
+      <li>\(L = 0{,}1\) cm et \(A = 10^{-4}\) cm² : \(R = \rho L/A = 0{,}231\times0{,}1/10^{-4} = 231\ \Omega\).</li>
+    </ol>
+    <p class="answer">(a) \(2\times10^{16}\) et \(1{,}13\times10^{4}\) cm⁻³ | (b) 0,184 eV | (c) 4,33 S/cm ; 231 Ω</p>
+  </div></details>
+</article>
+
+<article class="exo" data-exo-id="final-b5">
+  <header><span class="tag">3 points</span><span class="tag theme">Cours 10A</span><h4>B5. Jonction abrupte</h4></header>
+  <div class="enonce"><p>Une jonction PN abrupte au silicium, à 300 K, a pour dopages \(N_A = 5\times10^{17}\) cm⁻³ et \(N_D = 1\times10^{16}\) cm⁻³. Sa section est \(A = 10^{-3}\) cm². (a) Calculer le potentiel de barrière. (b) Calculer la largeur de la zone désertée à l'équilibre et sa répartition entre les deux côtés. (c) Calculer le champ maximal. (d) Calculer la capacité de la jonction sans tension, puis sous une tension inverse de 5 V.</p></div>
+  <details class="sol"><summary>Corrigé</summary><div class="body">
+    <ol class="steps">
+      <li>(a) \(V_B = 0{,}02585\times\ln\!\left(\dfrac{5\times10^{17}\times10^{16}}{2{,}25\times10^{20}}\right) = 0{,}794\) V.</li>
+      <li>(b) \(W = \sqrt{\dfrac{2\times1{,}04\times10^{-12}\times0{,}794}{1{,}602\times10^{-19}}\left(2\times10^{-18} + 10^{-16}\right)} = 3{,}24\times10^{-5}\) cm, soit 0,324 µm.</li>
+      <li>\(w_n = W\,N_A/(N_A + N_D) = 0{,}318\) µm du côté N, le moins dopé ; \(w_p = 0{,}006\) µm du côté P.</li>
+      <li>(c) \(E_{max} = 2V_B/W = 2\times0{,}794/3{,}24\times10^{-5} = 4{,}90\times10^{4}\) V/cm.</li>
+      <li>(d) \(C_d(0) = \epsilon_sA/W = 1{,}04\times10^{-12}\times10^{-3}/3{,}24\times10^{-5} = 32{,}1\) pF. Sous 5 V : \(C_d = 32{,}1/\sqrt{1 + 5/0{,}794} = 11{,}9\) pF.</li>
+    </ol>
+    <p class="answer">(a) 0,794 V | (b) 0,324 µm, dont 0,318 µm côté N | (c) \(4{,}90\times10^{4}\) V/cm | (d) 32,1 pF et 11,9 pF</p>
+  </div></details>
+</article>
+
+<article class="exo" data-exo-id="final-b6">
+  <header><span class="tag">2 points</span><span class="tag theme">Cours 10B</span><h4>B6. Cellule solaire, LED et photodiode</h4></header>
+  <div class="enonce"><p>(a) Une cellule solaire de 100 cm², sous un éclairement de 1000 W/m², a un courant de court-circuit de 3,5 A, une tension en circuit ouvert de 0,60 V et un facteur de forme de 0,78. Calculer sa puissance maximale et son rendement. (b) L'éclairement est divisé par deux. Que deviennent \(I_{sc}\) et \(V_{oc}\) à 300 K ? (c) Une LED émet à 470 nm. Quelle est la bande interdite de son matériau ? (d) Une photodiode au silicium peut-elle détecter le signal à 1550 nm d'une fibre optique ?</p></div>
+  <details class="sol"><summary>Corrigé</summary><div class="body">
+    <ol class="steps">
+      <li>(a) \(P_{max} = FF\,V_{oc}I_{sc} = 0{,}78\times0{,}60\times3{,}5 = 1{,}64\) W. Puissance reçue : \(1000\ \text{W/m}^2\times0{,}01\ \text{m}^2 = 10\) W. Rendement : 16,4 %.</li>
+      <li>(b) \(I_{sc}\) est proportionnel à la lumière : 1,75 A. \(V_{oc}\) perd \((kT/q)\ln 2 = 18\) mV : 0,582 V.</li>
+      <li>(c) \(\varepsilon_{gap} \approx 1240/470 = 2{,}64\) eV.</li>
+      <li>(d) Non : \(1240/1550 = 0{,}80\) eV, inférieur à 1,12 eV. Le silicium est transparent à 1550 nm ; il faut du germanium ou de l'InGaAs.</li>
+    </ol>
+    <p class="answer">(a) 1,64 W ; 16,4 % | (b) 1,75 A ; 0,582 V | (c) 2,64 eV | (d) non</p>
+  </div></details>
+</article>
+
+<h3 id="partie-c">Partie C - Exercice long (5 points)</h3>
+
+<article class="exo" data-exo-id="final-c">
+  <header><span class="tag">5 points</span><span class="tag theme">Cours 10A et TD5</span><span class="tag hard">Exercice long</span><h4>C. Jonction à gradient linéaire</h4></header>
+  <div class="enonce"><p>Dans une jonction obtenue par diffusion, le dopage ne change pas brusquement : il passe progressivement du type N au type P. On modélise la charge de la zone désertée par</p>
+  \[Q(x) = -q\,a\,x \qquad \text{pour } -\frac{W}{2} \le x \le \frac{W}{2}\]
+  <p>avec le côté N à gauche (\(x \lt 0\)), \(a = 1{,}0\times10^{20}\) cm⁻⁴ et \(W = 0{,}80\) µm. La jonction est en silicium, de section \(A = 0{,}5\) mm².</p>
+  <p>(a) Vérifier que la zone désertée est neutre, et calculer la charge par unité de surface portée par chaque côté. (b) Trouver l'expression du champ \(E(x)\) et calculer sa valeur maximale. (c) En déduire le potentiel de barrière \(V_B\). (d) Calculer la capacité de la jonction. (e) Quelle tension inverse faut-il appliquer pour doubler la largeur de la zone désertée ? Que vaut alors la capacité ?</p></div>
+  <details class="hint"><summary>Indice</summary><div class="body"><p>Méthode 7 : \(E(x) = (1/\epsilon_s)\int_{-W/2}^{x}Q\,dx'\), puis \(V_B = \int_{-W/2}^{W/2}E\,dx\). Pour (e), regarder comment \(V_B\) dépend de \(W\).</p></div></details>
+  <details class="sol"><summary>Corrigé</summary><div class="body">
+    <ol class="steps">
+      <li>(a) \(Q(x)\) est une fonction impaire : son intégrale de \(-W/2\) à \(W/2\) est nulle. Côté N : \(\displaystyle\int_{-W/2}^{0}(-qax)\,dx = \frac{qaW^2}{8} = \frac{1{,}602\times10^{-19}\times10^{20}\times(8\times10^{-5})^2}{8} = 1{,}28\times10^{-8}\) C/cm². Côté P : la même valeur, négative.</li>
+      <li>(b) \(E(x) = \dfrac{1}{\epsilon_s}\displaystyle\int_{-W/2}^{x}(-qax')\,dx' = \dfrac{qa}{2\epsilon_s}\left(\dfrac{W^2}{4} - x^2\right)\). Le champ est nul aux deux bords, positif (dirigé de N vers P) et parabolique. Son maximum, en \(x = 0\) : \(E_{max} = \dfrac{qaW^2}{8\epsilon_s} = \dfrac{1{,}28\times10^{-8}}{1{,}04\times10^{-12}} = 1{,}23\times10^{4}\) V/cm.</li>
+      <li>(c) \(V_B = \displaystyle\int_{-W/2}^{W/2}E\,dx = \dfrac{qa}{2\epsilon_s}\left(\dfrac{W^3}{4} - \dfrac{W^3}{12}\right) = \dfrac{qaW^3}{12\epsilon_s} = \dfrac{1{,}602\times10^{-19}\times10^{20}\times(8\times10^{-5})^3}{12\times1{,}04\times10^{-12}} = 0{,}657\) V.</li>
+      <li>(d) \(A = 5\times10^{-3}\) cm² : \(C = \epsilon_sA/W = 1{,}04\times10^{-12}\times5\times10^{-3}/8\times10^{-5} = 65\) pF.</li>
+      <li>(e) La tension totale aux bornes de la zone désertée varie comme \(W^3\). Doubler \(W\) demande \(V_B + V_R = 8\,V_B\), soit \(V_R = 7\times0{,}657 = 4{,}6\) V. La capacité est divisée par 2 : 32,5 pF.</li>
+    </ol>
+    <p class="small">Vérifications : \(V_B = \tfrac23E_{max}W\), l'aire d'un arc de parabole. Pour une jonction abrupte, \(V \propto W^2\) : la même tension aurait divisé la capacité par \(\sqrt8 = 2{,}8\). Une jonction graduelle est donc une varicap moins sensible.</p>
+    <p class="answer">(a) \(\pm1{,}28\times10^{-8}\) C/cm² | (b) \(E_{max} = 1{,}23\times10^{4}\) V/cm | (c) 0,657 V | (d) 65 pF | (e) 4,6 V ; 32,5 pF</p>
+  </div></details>
+</article>
+
+</div>
+
+<h3>Autocorrection</h3>
+<p>Un point n'est accordé que si la valeur <strong>et</strong> l'unité sont justes. Pour les exercices, répartir les points également entre les sous-questions.</p>
+<table>
+  <tr><th>Partie</th><th>Contenu</th><th>Points</th><th>Ma note</th></tr>
+  <tr><td>A</td><td>20 questions de compréhension</td><td class="num">20</td><td></td></tr>
+  <tr><td>B1, B2</td><td>Statistique quantique</td><td class="num">4</td><td></td></tr>
+  <tr><td>B3</td><td>Corps noir</td><td class="num">3</td><td></td></tr>
+  <tr><td>B4</td><td>Semiconducteur dopé</td><td class="num">3</td><td></td></tr>
+  <tr><td>B5</td><td>Jonction abrupte</td><td class="num">3</td><td></td></tr>
+  <tr><td>B6</td><td>Applications</td><td class="num">2</td><td></td></tr>
+  <tr><td>C</td><td>Poisson, jonction graduelle</td><td class="num">5</td><td></td></tr>
+  <tr><th colspan="2">Total</th><th class="num">40</th><th></th></tr>
+</table>
+<p class="small">Sous 24 sur 40 : reprendre les fiches des parties ratées avant de refaire des exercices. Les points perdus sur une unité ou une conversion sont les plus faciles à récupérer.</p>
+
+<h2 id="cumulatif">8. Si l'examen est cumulatif : cours 1 à 6</h2>
+<p>La matière de l'intra a sa propre page d'entraînement : l'<a href="intra.html">intra 2021 avec corrigé</a>. L'essentiel en six lignes :</p>
+<ul class="summary-list">
+  <li><strong><a href="cours1.html">Cours 1</a> :</strong> loi binomiale \(P_N(n) = \dfrac{N!}{n!\,(N - n)!}\,p^nq^{N-n}\), moyenne \(\bar n = Np\), écart type \(\sigma = \sqrt{Npq}\) ; gaussienne pour les grands \(N\).</li>
+  <li><strong><a href="cours2.html">Cours 2</a> :</strong> équipartition \(E = \tfrac{\nu}{2}NkT\) ; premier principe \(\Delta E = \Delta Q - \Delta W + \mu\Delta N\) ; le nombre d'états croît énormément avec l'énergie.</li>
+  <li><strong><a href="cours3.html">Cours 3</a> :</strong> entropie \(S = k\ln\Omega\) ; deuxième principe ; \(1/T = \partial S/\partial E\) ; \(\Delta S = \Delta Q/T\) pour un échange réversible.</li>
+  <li><strong><a href="cours4.html">Cours 4</a> :</strong> processus isobare, isochore, isotherme, adiabatique (\(pV^\gamma\) constant) ; conduction de la chaleur.</li>
+  <li><strong><a href="cours5.html">Cours 5</a> :</strong> machines thermiques, rendement \(W/Q_h\), limite de Carnot \(1 - T_c/T_h\), cycles.</li>
+  <li><strong><a href="cours6.html">Cours 6</a> :</strong> résistances thermiques \(L/kA\) et \(1/hA\), en série et en parallèle ; \(\Delta T = R\,P\).</li>
+</ul>
+<p class="small">Le <a href="formulaire.html">formulaire</a> reprend toutes les formules de ces cours, dans l'ordre du formulaire officiel.</p>
+
+<h2>9. Plan de révision</h2>
+<ol class="steps">
+  <li><strong>Les fiches.</strong> Lire les cinq fiches de la section 3. Refaire à la main, sans regarder, les trois dessins de la jonction (charge, champ, potentiel) et les trois diagrammes de bandes (équilibre, avant, inverse).</li>
+  <li><strong>La compréhension.</strong> Mode rafale de la section 6, jusqu'à ce que toutes les cartes soient marquées comme sues. Refaire le lendemain celles qui ont posé problème.</li>
+  <li><strong>Les calculs.</strong> Un exercice par méthode type (section 5). Refaire à la main le TD4 (température de la lave) et le TD5 (Poisson) : l'examen annonce des exercices proches de ceux vus en TD.</li>
+  <li><strong>L'examen blanc.</strong> Deux heures, sur papier, sans corrigé. Se noter avec la règle du tout ou rien.</li>
+  <li><strong>La veille.</strong> Relire les encadrés « Pièges » et le tableau de la section 4. Préparer calculatrice, stylos et formulaire.</li>
+</ol>
+
+</article>
+</main>
+<footer class="footer">ELE2307 - page de révision personnelle. Les fiches résument les pages de cours du site ; l'examen blanc n'est pas un document officiel. Vérifiez la matière de l'examen sur Moodle.</footer>
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/app.js?v=4"></script>
+<script defer src="assets/widgets.js?v=6"></script>
+<script defer src="assets/widgets8.js?v=1"></script>
+</body>
+</html>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Errata | ELE2307</title>
 <link rel="stylesheet" href="assets/katex/katex.min.css">
-<link rel="stylesheet" href="assets/style.css?v=13">
+<link rel="stylesheet" href="assets/style.css?v=14">
 </head>
 <body>
 <header class="site-header">
@@ -23,8 +23,10 @@
     <a href="cours9.html">Cours 9</a>
     <a href="cours10.html">Cours 10A</a>
     <a href="cours10b.html">Cours 10B</a>
+    <a href="cours11.html">Cours 11</a>
     <a href="formulaire.html">Formulaire</a>
     <a href="intra.html">Intra</a>
+    <a href="final.html">Final</a>
     <a href="errata.html">Errata</a>
     <button class="theme-btn" type="button">Thème</button>
   </nav>
@@ -35,9 +37,9 @@
 <article class="content">
 
 <div class="course-hero">
-  <div class="kicker">Errata - documents des cours 1 à 10</div>
+  <div class="kicker">Errata - documents des cours 1 à 11</div>
   <h1>Erreurs et points à vérifier dans les documents du cours</h1>
-  <p class="meta">Diapos, notes et corrigés du professeur (texte et manuscrits), liste d'exercices suggérés, formulaire, manuel de Stowe | État au 24 novembre 2026</p>
+  <p class="meta">Diapos, notes et corrigés du professeur (texte et manuscrits), liste d'exercices suggérés, formulaire, manuel de Stowe | État au 7 décembre 2026</p>
   <p>Chaque entrée indique ce qui est écrit dans le document, ce que le calcul donne, l'impact sur le résultat final et un niveau de confiance. Tout a été recalculé à partir des énoncés du manuel et des formules du cours ; les valeurs sont reprises dans les corrigés du site.</p>
   <p><span class="tag conf-certain">Certain</span> recalculé sans ambiguïté &nbsp; <span class="tag conf-probable">Probable</span> très vraisemblable, mais l'intention du corrigé peut différer &nbsp; <span class="tag conf-verif">À vérifier</span> lecture du manuscrit incertaine ou désaccord mineur &nbsp; <span class="tag theme">Remarque</span> pas une erreur, mais un point à connaître</p>
   <p class="small">Conseil : avant l'intra, faites confirmer les entrées « Certain » et « Probable » au professeur ou au chargé de TD, surtout celles qui touchent la méthode (ex. 6 du chap. 5, ex. 38 du chap. 12, ex. 10 du chap. 5).</p>
@@ -58,6 +60,7 @@
   <tr><td>Corrigés cours 9 (chap. 23)</td><td class="num">4</td><td>Ex. 26 (a) : bande interdite de 1,0 eV et non 0,41 eV ; ex. 22 (b) et (c)</td></tr>
   <tr><td>Notes et corrigé du cours 10 (jonction PN)</td><td class="num">7</td><td>Notes : l'isolant du condensateur est la zone désertée (p. 2), sens du courant de dérive (p. 6), numéros d'équation décalés</td></tr>
   <tr><td>Diapos du cours 10B (applications)</td><td class="num">6</td><td>Couche N d'une cellule solaire : 0,2 µm et non 0,2 mm (diapo 11) ; « efficacité quantique » et rendement de conversion (diapo 14)</td></tr>
+  <tr><td>Notes et diapos du cours 11 (transistor, hors examen)</td><td class="num">5</td><td>Résistance de sortie \(R_{outTR}\) : 5,2 MΩ et non 4,73 MΩ (sans effet sur \(R_{out}\))</td></tr>
   <tr><td>Liste d'exercices suggérés</td><td class="num">1</td><td>Exercice 13 du chap. 5 listé deux fois</td></tr>
   <tr><td>Manuel (Stowe)</td><td class="num">11</td><td>Formule de la gaussienne et dérivation de σ (corrigées par le prof)</td></tr>
   <tr><td>Sujet d'intra 2021 (pratique)</td><td class="num">1</td><td>QCM 9 : deux réponses défendables</td></tr>
@@ -440,7 +443,39 @@
   <p>Le fichier « Exercices Cours 10 B.pdf » est identique, octet pour octet, à « Exercices Cours 10.pdf » : c'est le corrigé manuscrit des cinq exercices des notes sur la jonction PN. Il n'existe donc pas d'exercices officiels propres aux applications ; ceux de la page du cours 10B sont des exercices d'entraînement construits à partir des diapos.</p>
 </article>
 
-<h2>13. Liste d'exercices suggérés</h2>
+<h2>13. Notes et diapos du cours 11 (le transistor bipolaire, hors examen)</h2>
+<p class="small">Le cours 11 n'est pas à l'examen final. Les notes de 18 pages n'ont pas de corrigé ; les entrées ci-dessous viennent de la vérification de leur exemple numérique et de la comparaison avec les diapos.</p>
+
+<article class="err">
+  <header><span class="tag">Notes ch. 11, équation (11.14)</span><span class="tag conf-certain">Certain</span><h4>Résistance de sortie du transistor : 5,2 MΩ et non 4,73 MΩ</h4></header>
+  <p><strong>Écrit :</strong> \(R_{outTR} = \dfrac{1}{h_{oe}}\left(\dfrac{h_{fe}R_E}{R_E + h_{ie}} + 1\right) + \dfrac{R_Eh_{ie}}{R_E + h_{ie}} = 4{,}73\) MΩ.</p>
+  <p><strong>Calcul :</strong> avec les valeurs des notes (\(1/h_{oe} = 81{,}6\) kΩ, \(h_{fe} = 100\), \(R_E = 4\) kΩ, \(h_{ie} = 2{,}36\) kΩ), la formule donne \(81{,}6\times(400/6{,}36 + 1) + 4\times2{,}36/6{,}36 = 5{,}21\times10^{3}\) kΩ, soit 5,2 MΩ. On retrouve 4,73 MΩ en remplaçant \(h_{ie}\) par \(h_{ie} + R_B\) (avec \(R_B = 667\ \Omega\)), ce qui correspond à une entrée laissée ouverte, alors que le texte et la figure 11.12 court-circuitent l'entrée.</p>
+  <p><strong>Impact :</strong> aucun sur le résultat final. Dans les deux cas \(R_{out} = R_{outTR} \parallel R_C \approx 4{,}00\) kΩ.</p>
+</article>
+
+<article class="err">
+  <header><span class="tag">Cours 11, diapo 5</span><span class="tag conf-probable">Probable</span><h4>Année du µA741</h4></header>
+  <p><strong>Écrit :</strong> « Opérationnel (µA741) 1966 Fairchild Semiconductor ».</p>
+  <p><strong>À lire :</strong> 1968. Le µA741, conçu par Dave Fullagar chez Fairchild, est daté de 1968 par le Computer History Museum ; son prédécesseur, le µA709, est de 1965.</p>
+  <p><strong>Impact :</strong> aucun pour le cours.</p>
+</article>
+
+<article class="err">
+  <header><span class="tag">Notes ch. 11, p. 1 ; diapos 2 et 6</span><span class="tag theme">Remarque</span><h4>Date de l'invention du transistor</h4></header>
+  <p>Les notes parlent d'une « invention en 1949 par Bardeen, Brattain et Schokley », la diapo 2 d'un composant « inventé en 1948 » chez Bell. Les deux dates se défendent selon l'événement retenu : le premier transistor, à pointes, a fonctionné en décembre 1947 (Bardeen et Brattain) et a été annoncé en 1948 ; le transistor à jonction, celui du chapitre, a été imaginé par Shockley au début de 1948 et annoncé par Bell en 1951. Le nom s'écrit Shockley. Le prix Nobel de 1956, cité à la diapo 6, est exact.</p>
+</article>
+
+<article class="err">
+  <header><span class="tag">Notes ch. 11, p. 1, 3, 5, 10 et 14</span><span class="tag theme">Remarque</span><h4>Renvois à la numérotation d'un autre cours</h4></header>
+  <p>Les notes renvoient au « chapitre 9 » pour la jonction PN (c'est le chapitre 10 d'ELE2307), aux « équations 11.19 » pour la concentration de minoritaires à la frontière de la zone désertée (la relation \(n_p = n_{pe}\,e^{qV_D/kT}\) des notes sur la jonction PN), à un « chapitre 6 » sur les fréquences de coupure et à une annexe sur les amplificateurs, qui ne font pas partie du cours.</p>
+</article>
+
+<article class="err">
+  <header><span class="tag">Notes ch. 11, exercices et figure 11.15</span><span class="tag theme">Remarque</span><h4>Coquilles dans les énoncés</h4></header>
+  <p>Exercice 6 : la section est donnée en « cm⁻² » (lire cm²) et l'émetteur est appelé « émetteur collecteur ». Exercice 1 : les questions (c) et (e) demandent la même chose, puisque 0,1 mA est justement le courant de base du montage ; la réponse est 6 V dans les deux cas. Exercice 5 : la tension de 50 V donne un champ de \(1{,}2\times10^{6}\) V/cm, supérieur au champ de claquage du silicium ; c'est un exercice de calcul, pas une situation réaliste. Figure 11.15 : la première graduation de l'axe des fréquences est notée 100 deux fois (lire 10).</p>
+</article>
+
+<h2>14. Liste d'exercices suggérés</h2>
 
 <article class="err">
   <header><span class="tag">Liste d'exercices suggérés, cours 2, chapitre 5</span><span class="tag conf-probable">Probable</span><h4>Exercice 13 listé deux fois</h4></header>
@@ -448,7 +483,7 @@
   <p><strong>À lire :</strong> le second est vraisemblablement l'exercice 16 (combustion du carbone, p. 94-95), seul exercice de la section C qui traite d'une réaction. C'est celui qui est corrigé dans le cours 2 du site.</p>
 </article>
 
-<h2>14. Manuel de Stowe : erreurs signalées par le professeur ou constatées</h2>
+<h2>15. Manuel de Stowe : erreurs signalées par le professeur ou constatées</h2>
 
 <article class="err">
   <header><span class="tag">Manuel, p. 42 (chap. 3)</span><span class="tag conf-certain">Certain, corrigé par le prof</span><h4>Dérivation de l'écart type du critère unique</h4></header>
@@ -509,7 +544,7 @@
   <p>La question demande les densités de porteurs du côté P « à 320 K ». La réponse du manuel (\(2{,}0\times10^{22}\) et \(1{,}9\times10^{11}\) m⁻³) suppose que le niveau de Fermi reste à 0,2 eV du bord de la bande de valence. Dans un matériau dont le nombre de dopants est fixe, ce sont les majoritaires qui resteraient à \(8{,}0\times10^{21}\) m⁻³ et le niveau de Fermi qui se déplacerait ; les minoritaires vaudraient alors \(n_i^2/n_h = 4{,}5\times10^{11}\) m⁻³. Les deux lectures sont données dans le corrigé du cours 10 (D11).</p>
 </article>
 
-<h2>15. Remarques diverses</h2>
+<h2>16. Remarques diverses</h2>
 
 <article class="err">
   <header><span class="tag">TD1, énoncé PDF</span><span class="tag theme">Remarque</span><h4>Phrase cachée destinée aux outils d'IA</h4></header>
