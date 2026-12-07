@@ -40,6 +40,10 @@
   }
 
   /* ===================== Spectre de Planck ===================== */
+  function niceStep(raw, mult) {
+    const p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p;
+    return (mult.find(v => v >= m - 1e-9) || 10) * p;
+  }
   function widgetPlanck(c0) {
     header(c0, 'Spectre du corps noir : loi de Planck, loi de Wien, catastrophe ultraviolette',
       'Densité spectrale d’énergie du gaz de photons à la température T, en longueur d’onde (du/dλ) ou en énergie (du/dε). La courbe grise est la prédiction classique de Rayleigh-Jeans, qui diverge aux courtes longueurs d’onde. La bande colorée est le visible (380 à 750 nm).');
@@ -52,10 +56,10 @@
     function update() {
       const t = val(T.input), kT = k * t, lamMax = h * c / (4.965 * kT), epsMax = 2.821 * kT;
       const { ctx, w, h: hh } = setupCanvas(canvas, 300);
-      const box = { x0: 60, y0: 12, x1: w - 12, y1: hh - 42 };
+      const box = { x0: 60, y0: 12, x1: w - 26, y1: hh - 42 };
       const N = 360;
       if (mode.input.value === 'lambda') {
-        const lmax = 6 * lamMax, pts = [], ptsRJ = [];
+        const lmax = 6e-9 * niceStep(lamMax * 1e9, [1, 2, 2.5, 3, 4, 5, 6, 8, 10]), pts = [], ptsRJ = [];
         const f = l => 8 * Math.PI * h * c * Math.pow(l, -5) / (Math.exp(h * c / (l * kT)) - 1);
         const peak = f(lamMax);
         for (let i = 1; i <= N; i++) { const l = lmax * i / N; pts.push([l * 1e9, f(l) / peak]); ptsRJ.push([l * 1e9, 8 * Math.PI * kT * Math.pow(l, -4) / peak]); }
@@ -68,7 +72,7 @@
         ctx.fillStyle = PALETTE[3]; ctx.textAlign = 'left'; ctx.fillText('λ_max = ' + fr(lamMax * 1e9, 0) + ' nm', sx(lamMax * 1e9) + 4, box.y0 + 16);
         legend(ctx, [['Planck', PALETTE[1]], ['Rayleigh-Jeans (classique)', cssVar('--muted'), [5, 4]]], box.x1 - 200, box.y0 + 14);
       } else {
-        const emax = 12 * kT, pts = [], ptsRJ = [];
+        const emax = 6 * eV * niceStep(2 * kT / eV, [1, 2, 3, 4, 5, 6, 8, 10]), pts = [], ptsRJ = [];
         const f = e => Math.pow(e, 3) / (Math.exp(e / kT) - 1);
         const peak = f(epsMax);
         for (let i = 1; i <= N; i++) { const e = emax * i / N; pts.push([e / eV, f(e) / peak]); ptsRJ.push([e / eV, e * e * kT / peak]); }

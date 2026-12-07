@@ -113,13 +113,16 @@
       const t = val(T.input), de = val(d.input), a = Math.max(1, Math.round(val(g0.input)) || 1), b = Math.max(1, Math.round(val(g1.input)) || 1);
       const kT = kB * t, r = Math.exp(-de / kT), C = 1 / (a + b * r);
       const { ctx, w, h: hh } = setupCanvas(canvas, 260);
-      const box = { x0: 52, y0: 12, x1: w - 12, y1: hh - 42 };
+      const box = { x0: 52, y0: 12, x1: w - 24, y1: hh - 42 };
       const { sx, sy } = drawAxes(ctx, box, [0, 3000], [0, 1], { nx: 6, ny: 5, xfmt: v => fr(v, 0), yfmt: v => fr(v, 1), xlabel: 'température T (K)', ylabel: 'fraction au niveau excité' });
       const pts = []; for (let i = 1; i <= 200; i++) { const tt = 3000 * i / 200; pts.push([tt, fracExc(tt, de, a, b)]); }
       polyline(ctx, pts, sx, sy, PALETTE[0]);
       const lim = b / (a + b);
       ctx.strokeStyle = cssVar('--muted'); ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(box.x0, sy(lim)); ctx.lineTo(box.x1, sy(lim)); ctx.stroke(); ctx.setLineDash([]);
-      ctx.fillStyle = cssVar('--muted'); ctx.font = '12px sans-serif'; ctx.textAlign = 'right'; ctx.textBaseline = 'bottom'; ctx.fillText('limite T → ∞ : g1/(g0 + g1) = ' + fr(lim, 3), box.x1 - 4, sy(lim) - 2);
+      const limTxt = 'limite T → ∞ : g1/(g0 + g1) = ' + fr(lim, 3); ctx.font = '12px sans-serif';
+      const limW = ctx.measureText(limTxt).width, limUp = sy(lim) - 20 > box.y0, limY = limUp ? sy(lim) - 4 : sy(lim) + 18;
+      ctx.fillStyle = cssVar('--surface-2'); ctx.fillRect(box.x1 - 10 - limW, limY - 14, limW + 10, 16);
+      ctx.fillStyle = cssVar('--muted'); ctx.textAlign = 'right'; ctx.textBaseline = 'bottom'; ctx.fillText(limTxt, box.x1 - 5, limY);
       const Te = de / kB;
       if (Te <= 3000) { ctx.setLineDash([2, 4]); ctx.strokeStyle = PALETTE[3]; ctx.beginPath(); ctx.moveTo(sx(Te), box.y0); ctx.lineTo(sx(Te), box.y1); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = PALETTE[3]; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillText('T_e = Δε/k', sx(Te) + 4, box.y0 + 2); }
       ctx.fillStyle = cssVar('--bad'); ctx.beginPath(); ctx.arc(sx(t), sy(fracExc(t, de, a, b)), 5, 0, 2 * Math.PI); ctx.fill();
